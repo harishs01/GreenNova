@@ -1,0 +1,22 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# React
+node_modules/
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Firebase private credentials
+firebase-key.json
+
+# IDE
+.vscode/
+
+# Logs
+*.log
