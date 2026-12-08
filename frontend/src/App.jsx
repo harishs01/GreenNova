@@ -1,32 +1,53 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+} from "react-router-dom";
 
-function App() {
+import Home from "./pages/Home";
+import Login from "./pages/auth/Login";
+import Register from "./pages/auth/Register";
 
-  const [data, setData] = useState(null);
+import "./App.css";
 
-  useEffect(() => {
-
-    axios.get("http://localhost:8000/")
-      .then(response => {
-        setData(response.data);
-      })
-      .catch(error => {
-        console.log(error);
-      });
-
-  }, []);
-
+function Placeholder({ title }) {
   return (
-    <div>
-      <h1>AGRILOOP AI</h1>
-      <h2>Team GreenNova</h2>
+    <div className="placeholder-page">
 
-      <p>
-        {data ? data.status : "Connecting..."}
-      </p>
+      <h1>{title}</h1>
+
+      <p>This page is under development.</p>
+
+      <Link to="/" className="primary-button">
+        Back to Home
+      </Link>
+
     </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter>
+
+      <Routes>
+
+        <Route path="/" element={<Home />} />
+
+        <Route path="/login" element={<Login />} />
+
+        <Route path="/register" element={<Register />} />
+
+        <Route
+          path="/forgot-password"
+          element={
+            <Placeholder title="Reset your password" />
+          }
+        />
+
+      </Routes>
+
+    </BrowserRouter>
+  );
+}
