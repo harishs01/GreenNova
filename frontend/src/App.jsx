@@ -1,9 +1,15 @@
+import AuthTest from "./pages/AuthTest";
+import ProtectedRoute from "./components/ProtectedRoute";
+import PublicRoute from "./components/PublicRoute";
+
 import {
   BrowserRouter,
   Routes,
   Route,
   Link,
 } from "react-router-dom";
+
+import "./config/firebase";
 
 import Home from "./pages/Home";
 import Login from "./pages/auth/Login";
@@ -35,9 +41,23 @@ export default function App() {
 
         <Route path="/" element={<Home />} />
 
-        <Route path="/login" element={<Login />} />
+        <Route
+  path="/login"
+  element={
+    <PublicRoute>
+      <Login />
+    </PublicRoute>
+  }
+/>
 
-        <Route path="/register" element={<Register />} />
+<Route
+  path="/register"
+  element={
+    <PublicRoute>
+      <Register />
+    </PublicRoute>
+  }
+/>
 
         <Route
           path="/forgot-password"
@@ -45,7 +65,51 @@ export default function App() {
             <Placeholder title="Reset your password" />
           }
         />
+        <Route path="/auth-test" element={<AuthTest />} />
+         {/* GROWER DASHBOARD */}
 
+<Route
+  path="/grower/dashboard"
+  element={
+    <ProtectedRoute allowedRoles={["grower"]}>
+      <Placeholder title="Grower Dashboard" />
+    </ProtectedRoute>
+  }
+/>
+
+
+{/* CONSUMER DASHBOARD */}
+
+<Route
+  path="/consumer/dashboard"
+  element={
+    <ProtectedRoute allowedRoles={["consumer"]}>
+      <Placeholder title="Consumer Dashboard" />
+    </ProtectedRoute>
+  }
+/>
+
+
+{/* COORDINATOR DASHBOARD */}
+
+<Route
+  path="/coordinator/dashboard"
+  element={
+    <ProtectedRoute allowedRoles={["coordinator"]}>
+      <Placeholder title="Coordinator Dashboard" />
+    </ProtectedRoute>
+  }
+/>
+
+
+{/* UNAUTHORIZED PAGE */}
+
+<Route
+  path="/unauthorized"
+  element={
+    <Placeholder title="403 - Access Denied" />
+  }
+/>
       </Routes>
 
     </BrowserRouter>

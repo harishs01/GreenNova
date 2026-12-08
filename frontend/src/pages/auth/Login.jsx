@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link,useNavigate } from "react-router-dom";
 import {
   Leaf,
   ArrowLeft,
@@ -9,37 +9,83 @@ import {
   Mail,
   Lock,
 } from "lucide-react";
+import { getDashboardRoute } from "../../utils/roleRoutes";
+import { useAuth } from "../../context/AuthContext";
+import { loginUser } from "../../services/authService";
 
 import "../../styles/auth.css";
 
 export default function Login() {
+  const { refreshProfile } = useAuth();
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+  
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    setError("");
-    setMessage("");
+  if (loading) return;
 
-    if (!email.trim() || !password) {
-      setError("Please fill in all fields.");
-      return;
-    }
+  setError("");
+  setMessage("");
 
-    if (password.length < 6) {
-      setError("Password must contain at least 6 characters.");
-      return;
-    }
+  if (!email.trim() || !password) {
+    setError("Please fill in all fields.");
+    return;
+  }
 
-    // Firebase authentication will be integrated later.
-    setMessage(
-      "Form validated. Authentication is not connected yet."
+  setLoading(true);
+
+  try {
+
+    const response = await loginUser(
+      email.trim(),
+      password
     );
-  };
+    await refreshProfile();
+
+    setMessage(response.message || "Login successful!");
+    const role = response.user.role;
+    const dashboardRoute = getDashboardRoute(role);
+    navigate(dashboardRoute, { replace: true });
+
+
+  } catch (err) {
+
+    if (
+      err.code === "auth/invalid-credential" ||
+      err.code === "auth/wrong-password" ||
+      err.code === "auth/user-not-found"
+    ) {
+      setError("Invalid email or password.");
+
+    } else if (err.code === "auth/invalid-email") {
+      setError("Please enter a valid email address.");
+
+    } else if (err.code === "auth/too-many-requests") {
+      setError("Too many attempts. Please try again later.");
+
+    } else if (err.code === "auth/network-request-failed") {
+      setError("Network error. Check your internet connection.");
+
+    } else if (typeof err.response?.data?.detail === "string") {
+      setError(err.response.data.detail);
+
+    } else {
+      setError("Login failed. Please try again.");
+    }
+
+  } finally {
+
+    setLoading(false);
+
+  }
+};
 
   return (
     <main className="auth-page">
@@ -206,12 +252,14 @@ export default function Login() {
             {/* SUBMIT BUTTON */}
 
             <button
-              type="submit"
-              className="auth-submit"
-            >
-              Sign in
-              <ArrowRight size={19} />
-            </button>
+  type="submit"
+  className="auth-submit"
+  disabled={loading}
+>
+  {loading ? "Signing in..." : "Sign in"}
+
+  {!loading && <ArrowRight size={19} />}
+</button>
 
           </form>
 

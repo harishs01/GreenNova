@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
+import { registerUser } from "../../services/authService";
+import { useAuth } from "../../context/AuthContext";
+
 import {
   Leaf,
   ArrowLeft,
@@ -18,6 +21,8 @@ import {
 import "../../styles/auth.css";
 
 export default function Register() {
+  const { refreshProfile } = useAuth();
+
   const [role, setRole] = useState("grower");
 
   const [formData, setFormData] = useState({
@@ -26,6 +31,7 @@ export default function Register() {
     password: "",
     confirmPassword: "",
   });
+  
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] =
@@ -33,6 +39,8 @@ export default function Register() {
 
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData((previous) => ({
@@ -44,52 +52,122 @@ export default function Register() {
     setMessage("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
+
     e.preventDefault();
+
+    if (loading) return;
 
     setError("");
     setMessage("");
 
     const {
-      name,
-      email,
-      password,
-      confirmPassword,
+        name,
+        email,
+        password,
+        confirmPassword
     } = formData;
+    
+
+    // 1. Required fields validation
 
     if (
-      !name.trim() ||
-      !email.trim() ||
-      !password ||
-      !confirmPassword
+        !name.trim() ||
+        !email.trim() ||
+        !password ||
+        !confirmPassword
     ) {
-      setError("Please complete all fields.");
-      return;
+        setError("Please complete all fields.");
+        return;
     }
+
+
+    // 2. Password length validation
 
     if (password.length < 8) {
-      setError(
-        "Password must contain at least 8 characters."
-      );
-      return;
+        setError(
+            "Password must contain at least 8 characters."
+        );
+        return;
     }
+
+
+    // 3. Confirm password validation
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match.");
-      return;
+        setError("Passwords do not match.");
+        return;
     }
+
+
+    // 4. Role validation
 
     if (!["grower", "consumer"].includes(role)) {
-      setError("Please select a valid account type.");
-      return;
+        setError("Please select a valid account type.");
+        return;
     }
 
-    // Firebase registration will be integrated later.
 
-    setMessage(
-      "Form validated successfully. Registration will be enabled after Firebase integration."
-    );
-  };
+    // 5. Start registration
+
+    try {
+
+        setLoading(true);
+
+        const response = await registerUser(
+            name.trim(),
+            email.trim(),
+            password,
+            role
+        );
+        await refreshProfile();
+        setMessage(response.message);
+
+    } catch (err) {
+
+        const detail = err.response?.data?.detail;
+
+        if (err.code === "auth/email-already-in-use") {
+
+            setError(
+                "This email is already registered. Please sign in."
+            );
+
+        } else if (err.code === "auth/invalid-email") {
+
+            setError("Please enter a valid email address.");
+
+        } else if (err.code === "auth/weak-password") {
+
+            setError("Please choose a stronger password.");
+
+        } else if (err.code === "auth/network-request-failed") {
+
+            setError("Network error. Please try again.");
+
+        } else if (typeof detail === "string") {
+
+            setError(detail);
+
+        } else if (err.response?.status === 422) {
+
+            setError("Please check your registration details.");
+
+        } else {
+
+            setError(
+                "Registration failed. Please try again."
+            );
+
+        }
+
+    } finally {
+
+        setLoading(false);
+
+    }
+
+};
 
   return (
     <main className="auth-page register-page">
@@ -400,12 +478,14 @@ export default function Register() {
             {/* REGISTER BUTTON */}
 
             <button
-              type="submit"
-              className="auth-submit"
-            >
-              Create my account
-              <ArrowRight size={19} />
-            </button>
+    type="submit"
+    className="auth-submit"
+    disabled={loading}
+>
+    {loading ? "Creating account..." : "Create my account"}
+
+    {!loading && <ArrowRight size={19} />}
+</button>
 
           </form>
 

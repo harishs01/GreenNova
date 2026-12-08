@@ -11,6 +11,8 @@ dist/
 .env
 .env.*
 !.env.example
+.env.local
+
 
 # Firebase private credentials
 firebase-key.json
@@ -20,3 +22,9 @@ firebase-key.json
 
 # Logs
 *.log
+
+#frontend
+frontend/users.json
+
+#backend
+backend/inspect_user.py
