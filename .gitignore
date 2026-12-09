@@ -52,6 +52,11 @@ frontend/users.json
 backend/inspect_user.py
 
 # ==============================
+# AI / ML Model Weights
+# ==============================
+*.pt
+
+# ==============================
 # Local Database Files
 # ==============================
 *.db
@@ -93,3 +98,4 @@ Desktop.ini
 *.tmp
 *.temp
 *.bak
+temp_uploads/

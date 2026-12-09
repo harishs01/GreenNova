@@ -1,0 +1,208 @@
+{
+  "Tomato": {
+    "soil_mix": "40% Red Soil + 40% Coco Peat + 20% Vermicompost + 1 handful Neem Cake powder.",
+    "planting_steps": [
+      "Sow seeds 0.5 cm deep in a seedling tray or small cup and keep moist.",
+      "Transplant seedlings into a 12x12 inch grow bag once they reach 10-12 cm height (around Day 15).",
+      "Insert a bamboo stick or trellis beside the stem for support as the plant grows."
+    ],
+    "watering_schedule": "Water deeply once daily in the morning (approx. 500-700 ml per pot). In peak summer (>35°C), water lightly in the evening too.",
+    "organic_fertilizer": "Add 2 handfuls of Vermicompost every 15 days. Spray diluted buttermilk (1:10 with water) during flowering to boost fruit set.",
+    "pest_control": "Spray 5 ml Neem Oil + 2 ml mild liquid soap mixed in 1 liter of water once every 10 days to prevent whiteflies and leaf curl.",
+    "risk_analysis": [
+      "High Heat (>36°C): Flowers may drop; use a 50% green shade net during peak afternoon.",
+      "Leaf Curl Virus: Transmitted by whiteflies; remove infected leaves immediately."
+    ]
+  },
+  "Green Chilli": {
+    "soil_mix": "40% Garden Soil + 35% Coco Peat + 25% Vermicompost.",
+    "planting_steps": [
+      "Soak seeds in water for 6 hours before sowing 0.5 cm deep.",
+      "Transplant healthy seedlings after 20 days into a 9x9 or 12x12 inch grow bag.",
+      "Pinch the top tip after 30 days to encourage bushier growth and more chillies."
+    ],
+    "watering_schedule": "Water every alternate day (300-400 ml per pot). Avoid waterlogging, which causes root rot.",
+    "organic_fertilizer": "Apply Vermicompost every 20 days. Spray sour buttermilk diluted with water (1:10) to prevent flower drop.",
+    "pest_control": "Neem oil foliar spray every 10 days against aphids and mites. Plant Marigold nearby as a trap crop.",
+    "risk_analysis": [
+      "Overwatering: Causes yellowing of leaves and root fungal infection.",
+      "Thrips/Mites: Leaves curl upward; treat early with neem oil spray."
+    ]
+  },
+  "Coriander": {
+    "soil_mix": "50% Coco Peat + 30% Vermicompost + 20% Fine Soil (needs loose, well-draining mix).",
+    "planting_steps": [
+      "Gently crush whole coriander seeds into two halves using a rolling pin.",
+      "Soak seeds for 8 hours, then broadcast evenly across a wide 9x9 inch pot.",
+      "Cover lightly with 1 cm of coco peat and mist gently with water."
+    ],
+    "watering_schedule": "Mist daily in the morning (150-200 ml) to keep topsoil moist without washing away shallow roots.",
+    "organic_fertilizer": "No heavy feeding needed; top-dress lightly with Vermicompost at Day 15.",
+    "pest_control": "Generally pest-free. Ensure good airflow to prevent fungal damping-off.",
+    "risk_analysis": [
+      "Direct harsh afternoon sun (>34°C) causes premature bolting (flowering); keep in partial shade.",
+      "Heavy watering flattens delicate stems."
+    ]
+  },
+  "Mint (Pudina)": {
+    "soil_mix": "50% Coco Peat + 30% Garden Soil + 20% Vermicompost.",
+    "planting_steps": [
+      "Take 4-5 inch healthy stems from fresh market mint and remove lower leaves.",
+      "Plant stems horizontally or at a 45-degree angle 2 inches deep in moist soil.",
+      "Keep in indirect sunlight for the first 5 days until new leaves sprout."
+    ],
+    "watering_schedule": "Water daily (250-350 ml); mint loves consistently moist soil.",
+    "organic_fertilizer": "Add 1 handful of Vermicompost after every major harvest trim.",
+    "pest_control": "Spray mild neem oil solution if tiny caterpillars or aphids appear on undersides of leaves.",
+    "risk_analysis": [
+      "Invasive roots: Always grow in its own separate pot so it does not choke other plants.",
+      "Drying out completely kills roots quickly."
+    ]
+  },
+  "Spinach (Palak)": {
+    "soil_mix": "40% Garden Soil + 40% Coco Peat + 20% Vermicompost.",
+    "planting_steps": [
+      "Sow seeds 1 cm deep, spaced 3 inches apart in a wide container.",
+      "Keep soil moist; germination takes 5-7 days.",
+      "Harvest outer mature leaves first using scissors so the center keeps producing."
+    ],
+    "watering_schedule": "Water every 1-2 days (250 ml per pot) depending on heat.",
+    "organic_fertilizer": "Rich nitrogen feeder—add Vermicompost or seaweed extract every 12 days.",
+    "pest_control": "Check under leaves for leaf miners; pinch off affected leaves and spray neem oil.",
+    "risk_analysis": [
+      "Excessive heat (>33°C) makes leaves bitter and triggers early bolting."
+    ]
+  },
+  "Okra (Bhindi)": {
+    "soil_mix": "45% Garden Soil + 35% Coco Peat + 20% Vermicompost.",
+    "planting_steps": [
+      "Soak seeds overnight in warm water for faster germination.",
+      "Sow 2 seeds directly 1.5 cm deep in a 12x12 inch grow bag (thin out the weaker seedling later).",
+      "Harvest pods while tender (3-4 inches long) every 2 days."
+    ],
+    "watering_schedule": "Water every 1-2 days (400-500 ml) ensuring water drains out from the bottom.",
+    "organic_fertilizer": "Feed Vermicompost every 15 days once flowering starts.",
+    "pest_control": "Spray Neem Oil weekly to prevent fruit borers and aphids.",
+    "risk_analysis": [
+      "Low sunlight (<5 hrs) drastically reduces pod formation.",
+      "Late harvesting makes pods woody and inedible."
+    ]
+  },
+  "Brinjal (Eggplant)": {
+    "soil_mix": "40% Red Soil + 35% Coco Peat + 25% Vermicompost + Neem Cake.",
+    "planting_steps": [
+      "Raise seedlings in small cups for 20 days, then transplant 1 plant per 12x12 inch bag.",
+      "Provide a small support stake when fruits start weighing down branches."
+    ],
+    "watering_schedule": "Water every 1-2 days (450-600 ml per pot).",
+    "organic_fertilizer": "Apply Vermicompost + 1 tsp wood ash (for potassium) every 15 days.",
+    "pest_control": "Weekly Neem Oil spray is essential to prevent shoot/fruit borer and mealybugs.",
+    "risk_analysis": [
+      "Mealybugs: Wipe off white cottony clusters with soapy water or neem spray immediately."
+    ]
+  },
+  "Fenugreek (Methi)": {
+    "soil_mix": "50% Coco Peat + 30% Soil + 20% Vermicompost.",
+    "planting_steps": [
+      "Soak seeds for 4 hours, sprinkle evenly over moist soil, and cover with 0.5 cm soil.",
+      "Germinates in 3 days; harvest by cutting stems above soil level at Day 25."
+    ],
+    "watering_schedule": "Light daily spray (150 ml) to keep topsoil damp.",
+    "organic_fertilizer": "Initial compost in soil mix is sufficient for the short 25-day cycle.",
+    "pest_control": "Rarely affected by pests due to fast harvest cycle.",
+    "risk_analysis": [
+      "Overwatering causes fungal stem rot (damping off)."
+    ]
+  },
+  "Curry Leaves": {
+    "soil_mix": "50% Red Soil + 30% Coco Peat + 20% Vermicompost.",
+    "planting_steps": [
+      "Start with a nursery sapling in a 14-inch or 12x12 inch deep grow bag.",
+      "Prune top tips after 3 months to encourage dense side branches."
+    ],
+    "watering_schedule": "Water every 2-3 days (400 ml); allow topsoil to dry slightly between waterings.",
+    "organic_fertilizer": "Feed diluted sour buttermilk once a month + Vermicompost every 30 days.",
+    "pest_control": "Neem oil spray once every 15 days for citrus butterfly caterpillars and scale insects.",
+    "risk_analysis": [
+      "Poor drainage causes yellowing leaves."
+    ]
+  },
+  "Amaranthus (Keerai)": {
+    "soil_mix": "40% Soil + 40% Coco Peat + 20% Vermicompost.",
+    "planting_steps": [
+      "Mix tiny seeds with fine sand for even spreading, scatter on top, and press gently.",
+      "Harvest at 25-30 days by trimming 2 inches above soil for a second regrowth harvest."
+    ],
+    "watering_schedule": "Water daily (250 ml) in morning.",
+    "organic_fertilizer": "Top-dress with Vermicompost after first cutting.",
+    "pest_control": "Neem oil spray if leaf-eating caterpillars appear.",
+    "risk_analysis": [
+      "Crowded sowing reduces leaf size; thin seedlings if too dense."
+    ]
+  },
+  "Cherry Tomato": {
+    "soil_mix": "40% Soil + 40% Coco Peat + 20% Vermicompost.",
+    "planting_steps": [
+      "Transplant 15-day seedling into 12x12 inch bag with a tall 4-foot bamboo stake.",
+      "Prune lower suckers below the first flower cluster for better airflow."
+    ],
+    "watering_schedule": "Consistent daily watering (500 ml); irregular watering splits ripe fruits.",
+    "organic_fertilizer": "Vermicompost every 15 days + Seaweed extract spray during flowering.",
+    "pest_control": "Preventive Neem Oil spray every 10 days.",
+    "risk_analysis": [
+      "Fruit cracking happens if dry soil is suddenly flooded with water."
+    ]
+  },
+  "Radish": {
+    "soil_mix": "50% Coco Peat + 30% Sand/Loose Soil + 20% Vermicompost (must be soft for root growth).",
+    "planting_steps": [
+      "Sow seeds directly 1.5 cm deep, spaced 4 inches apart in a deep grow bag.",
+      "Do not transplant; harvest at 30-35 days when root shoulders push above soil."
+    ],
+    "watering_schedule": "Keep evenly moist (300 ml daily) so roots stay tender and non-spicy.",
+    "organic_fertilizer": "Initial compost mix is enough; avoid excess nitrogen.",
+    "pest_control": "Neem oil spray for flea beetles on leaves.",
+    "risk_analysis": [
+      "Hard/compacted soil causes forked or stunted roots."
+    ]
+  },
+  "Spring Onion": {
+    "soil_mix": "45% Coco Peat + 35% Soil + 20% Vermicompost.",
+    "planting_steps": [
+      "Plant small onion bulbs or white root ends from kitchen scallions 2 inches deep.",
+      "Snip green shoots as needed; bulbs regrow multiple times."
+    ],
+    "watering_schedule": "Water every 2 days (200 ml).",
+    "organic_fertilizer": "Light Vermicompost every 20 days.",
+    "pest_control": "Naturally pest-repellent; great companion plant.",
+    "risk_analysis": [
+      "Soggy soil rots bulbs quickly."
+    ]
+  },
+  "Marigold": {
+    "soil_mix": "45% Soil + 35% Coco Peat + 20% Vermicompost.",
+    "planting_steps": [
+      "Sow seeds 0.5 cm deep or transplant seedlings into 9x9 inch bags.",
+      "Place around vegetable pots to attract pollinators and repel pests."
+    ],
+    "watering_schedule": "Water every 2 days (250 ml).",
+    "organic_fertilizer": "Vermicompost once every 20 days.",
+    "pest_control": "Acts as a natural pest deterrent for the entire balcony.",
+    "risk_analysis": [
+      "Powdery mildew on leaves if watered late at night."
+    ]
+  },
+  "Lemon Grass": {
+    "soil_mix": "50% Soil + 30% Coco Peat + 20% Vermicompost.",
+    "planting_steps": [
+      "Root store-bought stalks in a glass of water for 5 days, then plant in a 12x12 inch bag.",
+      "Cut outer stalks near the base once clumps thicken."
+    ],
+    "watering_schedule": "Water every 2 days (350 ml).",
+    "organic_fertilizer": "Vermicompost once a month.",
+    "pest_control": "Naturally repels mosquitoes and garden pests.",
+    "risk_analysis": [
+      "Needs at least 5 hours of sun to produce strong aroma oils."
+    ]
+  }
+}

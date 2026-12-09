@@ -1,0 +1,11 @@
+item_id,item_name,category,unit,unit_price_inr,capacity_per_unit,notes
+MAT01,HDPE Grow Bag (12x12 inch),Container,1 Bag,65,1 pot,Ideal for Tomato/Brinjal/Okra/Chilli
+MAT02,HDPE Grow Bag (9x9 inch),Container,1 Bag,45,1 pot,Ideal for Herbs/Leafy Greens
+MAT03,Coco Peat Block,Growing Medium,1 kg,80,2 pots,Retains moisture and keeps soil lightweight
+MAT04,Vermicompost,Organic Fertilizer,5 kg,150,4 pots,Primary nutrient source for chemical-free growth
+MAT05,Red Soil / Garden Soil,Growing Medium,10 kg,120,3 pots,Base potting structure
+MAT06,Cold-Pressed Neem Oil,Pest Control,100 ml,110,10 pots,Organic spray for aphids/whiteflies
+MAT07,Organic Seed Packet (Assorted),Seeds,1 Packet,40,5 pots,High germination open-pollinated seeds
+MAT08,Seaweed Extract Liquid,Organic Booster,100 ml,130,10 pots,Improves root strength and flowering
+MAT09,Hand Trowel & Pruner Set,Tools,1 Set,250,1 garden,One-time basic gardening tool kit
+MAT10,Drip/Spray Watering Can (2L),Tools,1 Can,180,1 garden,Controlled watering without washing away seeds

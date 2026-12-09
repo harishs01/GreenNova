@@ -1,0 +1,16 @@
+crop_name,category,min_sunlight_hrs,water_need,min_temp_c,max_temp_c,pot_diameter_cm,plants_per_pot,harvest_days,yield_per_pot_kg,difficulty
+Tomato,Fruit Vegetable,6,High,18,35,30,1,70,2.5,Beginner
+Green Chilli,Spice,5,Medium,20,38,25,1,65,0.8,Beginner
+Coriander,Herb,3,Medium,15,32,20,15,35,0.2,Beginner
+Mint (Pudina),Herb,3,High,15,35,25,5,40,0.3,Beginner
+Spinach (Palak),Leafy Green,4,Medium,15,32,25,8,35,0.4,Beginner
+Okra (Bhindi),Vegetable,6,Medium,22,40,30,1,55,1.2,Beginner
+Brinjal (Eggplant),Fruit Vegetable,6,Medium,20,38,30,1,75,2.0,Experienced
+Fenugreek (Methi),Leafy Green,3,Low,12,32,20,20,25,0.25,Beginner
+Curry Leaves,Perennial Herb,5,Low,18,40,35,1,90,0.5,Beginner
+Amaranthus (Keerai),Leafy Green,4,Medium,20,38,25,12,30,0.45,Beginner
+Cherry Tomato,Fruit Vegetable,6,High,18,34,30,1,65,1.8,Experienced
+Radish,Root Vegetable,5,Medium,15,30,25,4,35,0.6,Beginner
+Spring Onion,Herb,4,Medium,15,32,20,8,40,0.3,Beginner
+Marigold,Companion Flower,5,Low,15,38,20,1,50,0.2,Beginner
+Lemon Grass,Perennial Herb,5,Low,20,40,30,1,80,0.4,Beginner
