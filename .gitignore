@@ -20,3 +20,5 @@ firebase-key.json
 
 # Logs
 *.log
+*.pt
+temp_uploads/
