@@ -1,0 +1,109 @@
+
+Model: V1
+Dataset: PlantVillage
+Accuracy: 0.8961
+Balanced Accuracy: 0.8868
+Macro F1: 0.8862
+
+                                               precision    recall  f1-score   support
+
+                Pepper,_bell___Bacterial_spot       0.87      0.99      0.92       166
+                       Pepper,_bell___healthy       0.99      0.96      0.97       283
+                        Potato___Early_blight       0.95      0.98      0.97       164
+                         Potato___Late_blight       0.95      0.87      0.91       212
+                             Potato___healthy       0.97      0.94      0.95        32
+                      Tomato___Bacterial_spot       0.83      0.97      0.89       436
+                        Tomato___Early_blight       0.89      0.55      0.68       215
+                         Tomato___Late_blight       0.93      0.90      0.91       375
+                           Tomato___Leaf_Mold       0.88      0.85      0.86       172
+                  Tomato___Septoria_leaf_spot       0.90      0.82      0.86       337
+Tomato___Spider_mites Two-spotted_spider_mite       0.83      0.80      0.81       320
+                         Tomato___Target_Spot       0.61      0.94      0.74       288
+       Tomato___Tomato_Yellow_Leaf_Curl_Virus       1.00      0.92      0.96      1100
+                 Tomato___Tomato_mosaic_virus       0.90      0.85      0.88        66
+                             Tomato___healthy       0.96      0.97      0.97       330
+
+                                     accuracy                           0.90      4496
+                                    macro avg       0.90      0.89      0.89      4496
+                                 weighted avg       0.91      0.90      0.90      4496
+
+
+Model: V1
+Dataset: PlantDoc
+Accuracy: 0.2941
+Balanced Accuracy: 0.2656
+Macro F1: 0.2066
+
+                                        precision    recall  f1-score   support
+
+         Pepper,_bell___Bacterial_spot       0.33      0.78      0.47         9
+                Pepper,_bell___healthy       1.00      0.12      0.22         8
+                 Potato___Early_blight       0.33      0.25      0.29         8
+                  Potato___Late_blight       0.00      0.00      0.00         8
+               Tomato___Bacterial_spot       0.50      0.22      0.31         9
+                 Tomato___Early_blight       0.26      0.67      0.38         9
+                  Tomato___Late_blight       0.20      0.60      0.30        10
+                    Tomato___Leaf_Mold       0.00      0.00      0.00         6
+           Tomato___Septoria_leaf_spot       0.50      0.55      0.52        11
+Tomato___Tomato_Yellow_Leaf_Curl_Virus       0.00      0.00      0.00         6
+          Tomato___Tomato_mosaic_virus       0.00      0.00      0.00        10
+                      Tomato___healthy       0.00      0.00      0.00         8
+
+                              accuracy                           0.29       102
+                             macro avg       0.26      0.27      0.21       102
+                          weighted avg       0.27      0.29      0.23       102
+
+
+Model: V2
+Dataset: PlantVillage
+Accuracy: 0.8859
+Balanced Accuracy: 0.8587
+Macro F1: 0.8612
+
+                                               precision    recall  f1-score   support
+
+                Pepper,_bell___Bacterial_spot       0.91      0.96      0.94       166
+                       Pepper,_bell___healthy       0.94      0.99      0.97       283
+                        Potato___Early_blight       0.94      0.98      0.96       164
+                         Potato___Late_blight       0.94      0.85      0.89       212
+                             Potato___healthy       1.00      0.81      0.90        32
+                      Tomato___Bacterial_spot       0.87      0.96      0.91       436
+                        Tomato___Early_blight       0.97      0.39      0.55       215
+                         Tomato___Late_blight       0.87      0.94      0.90       375
+                           Tomato___Leaf_Mold       0.81      0.90      0.85       172
+                  Tomato___Septoria_leaf_spot       0.87      0.78      0.82       337
+Tomato___Spider_mites Two-spotted_spider_mite       0.80      0.89      0.84       320
+                         Tomato___Target_Spot       0.61      0.93      0.74       288
+       Tomato___Tomato_Yellow_Leaf_Curl_Virus       0.99      0.93      0.96      1100
+                 Tomato___Tomato_mosaic_virus       0.84      0.71      0.77        66
+                             Tomato___healthy       0.99      0.85      0.92       330
+
+                                     accuracy                           0.89      4496
+                                    macro avg       0.89      0.86      0.86      4496
+                                 weighted avg       0.90      0.89      0.88      4496
+
+
+Model: V2
+Dataset: PlantDoc
+Accuracy: 0.4020
+Balanced Accuracy: 0.3979
+Macro F1: 0.3828
+
+                                        precision    recall  f1-score   support
+
+         Pepper,_bell___Bacterial_spot       0.40      0.67      0.50         9
+                Pepper,_bell___healthy       0.36      0.62      0.45         8
+                 Potato___Early_blight       0.21      0.38      0.27         8
+                  Potato___Late_blight       0.38      0.38      0.38         8
+               Tomato___Bacterial_spot       0.25      0.11      0.15         9
+                 Tomato___Early_blight       0.57      0.44      0.50         9
+                  Tomato___Late_blight       0.29      0.50      0.37        10
+                    Tomato___Leaf_Mold       0.25      0.33      0.29         6
+           Tomato___Septoria_leaf_spot       0.88      0.64      0.74        11
+Tomato___Tomato_Yellow_Leaf_Curl_Virus       0.67      0.33      0.44         6
+          Tomato___Tomato_mosaic_virus       0.00      0.00      0.00        10
+                      Tomato___healthy       0.75      0.38      0.50         8
+
+                              accuracy                           0.40       102
+                             macro avg       0.42      0.40      0.38       102
+                          weighted avg       0.42      0.40      0.39       102

@@ -1,5 +1,7 @@
-# Logs
-logs
+# ==========================================
+# LOGS
+# ==========================================
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -7,18 +9,156 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
 
-# Editor directories and files
+# ==========================================
+# FRONTEND - REACT / VITE / NODE
+# ==========================================
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+.vite/
+*.local
+.npm/
+.eslintcache
+
+
+# ==========================================
+# PYTHON / FASTAPI
+# ==========================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+
+# ==========================================
+# PYTHON VIRTUAL ENVIRONMENTS
+# ==========================================
+venv/
+.venv/
+env/
+ENV/
+
+
+# ==========================================
+# ENVIRONMENT VARIABLES
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.template
+
+
+# ==========================================
+# FIREBASE / SECRET CREDENTIALS
+# ==========================================
+firebase-key.json
+firebase-adminsdk*.json
+*firebase-adminsdk*.json
+serviceAccountKey.json
+service-account.json
+credentials.json
+secrets.json
+*.pem
+*.key
+
+
+# ==========================================
+# MACHINE LEARNING DATASETS
+# ==========================================
+backend/datasets/raw/
+backend/datasets/processed/
+
+# Keep crop knowledge for RAG
+!backend/datasets/crop_knowledge/
+
+
+# ==========================================
+# TRAINED ML / DL MODELS
+# ==========================================
+backend/models/*.pkl
+backend/models/*.pickle
+backend/models/*.joblib
+backend/models/*.keras
+backend/models/*.h5
+backend/models/*.hdf5
+backend/models/*.pth
+backend/models/*.pt
+backend/models/*.onnx
+backend/models/*.ckpt
+backend/models/*.safetensors
+
+# Keep model class labels and metadata
+!backend/models/*.json
+
+
+# ==========================================
+# RAG / VECTOR DATABASE
+# ==========================================
+*.faiss
+backend/vector_store/
+backend/knowledge_index/
+backend/chroma_db/
+
+
+# ==========================================
+# ML TRAINING CACHE / CHECKPOINTS
+# ==========================================
+.cache/
+checkpoints/
+runs/
+wandb/
+lightning_logs/
+.ipynb_checkpoints/
+huggingface_cache/
+
+
+# ==========================================
+# TEMPORARY FILES / UPLOADS
+# ==========================================
+backend/uploads/
+backend/temp/
+backend/tmp/
+*.tmp
+*.temp
+*.bak
+
+
+# ==========================================
+# LOCAL DATABASES
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+
+
+# ==========================================
+# EDITOR DIRECTORIES AND FILES
+# ==========================================
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+*.iml
+
+
+# ==========================================
+# OPERATING SYSTEM FILES
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/

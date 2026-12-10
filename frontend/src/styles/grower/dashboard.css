@@ -1,0 +1,355 @@
+.gn-dashboard {
+  --gn-bg: #f6f4ed;
+  --gn-primary: #34533e;
+  --gn-heading: #243126;
+  --gn-sage: #e0e7da;
+  --gn-card: #fdfcf8;
+  --gn-muted: #657064;
+  --gn-border: #dedfd5;
+
+  display: flex;
+  min-height: 100vh;
+  background: var(--gn-bg);
+  color: var(--gn-heading);
+  font-family: inherit;
+}
+
+.gn-dashboard * {
+  box-sizing: border-box;
+}
+
+.gn-dashboard button,
+.gn-dashboard input,
+.gn-dashboard select {
+  font: inherit;
+}
+
+.gn-dashboard button {
+  cursor: pointer;
+}
+
+.gn-dashboard h1,
+.gn-dashboard h2,
+.gn-dashboard h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--gn-heading);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.gn-dashboard p {
+  line-height: 1.7;
+}
+
+.gn-main {
+  flex: 1;
+  min-width: 0;
+  padding: 36px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.gn-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  gap: 20px;
+}
+
+.gn-header h1 {
+  font-size: clamp(28px, 4vw, 42px);
+}
+
+.gn-header p {
+  margin: 5px 0;
+  color: var(--gn-muted);
+}
+
+.gn-eyebrow {
+  font-size: 10px !important;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gn-primary);
+  margin: 0 0 14px;
+}
+
+.gn-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--gn-primary);
+}
+
+.gn-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gn-sage);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+.gn-garden-banner {
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--gn-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      90deg,
+      #f3f2e9 5%,
+      rgba(243, 242, 233, 0.96) 38%,
+      rgba(243, 242, 233, 0.15) 100%
+    ),
+    url("/images/grower/garden-banner.jpg")
+      center right / cover no-repeat;
+  background-color: #dfe7d8;
+  margin-bottom: 25px;
+}
+
+.gn-banner-content {
+  padding: 40px;
+  max-width: 620px;
+}
+
+.gn-banner-content h2 {
+  font-size: clamp(32px, 4vw, 56px);
+  letter-spacing: -1.5px;
+}
+
+.gn-banner-content p {
+  color: var(--gn-muted);
+  max-width: 430px;
+  margin-bottom: 25px;
+}
+
+.gn-primary-btn {
+  border: 1px solid var(--gn-primary);
+  background: var(--gn-primary);
+  color: #fff;
+  border-radius: 6px;
+  padding: 13px 22px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.gn-primary-btn:hover {
+  background: #243f2d;
+  transform: translateY(-1px);
+}
+
+.gn-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.gn-panel {
+  background: var(--gn-card);
+  border: 1px solid var(--gn-border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.gn-panel h2 {
+  font-size: 30px;
+}
+
+.gn-muted {
+  color: var(--gn-muted);
+  font-size: 14px;
+}
+
+.gn-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.gn-stat-card {
+  padding: 22px;
+  border: 1px solid var(--gn-border);
+  border-radius: 10px;
+  background: var(--gn-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--gn-primary);
+}
+
+.gn-stat-card span {
+  font-size: 13px;
+  color: var(--gn-muted);
+}
+
+.gn-stat-card strong {
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.gn-empty {
+  padding: 55px 25px;
+  text-align: center;
+  color: var(--gn-primary);
+}
+
+.gn-empty h2 {
+  margin-top: 20px;
+}
+
+.gn-empty p {
+  max-width: 520px;
+  margin: 15px auto 25px;
+  color: var(--gn-muted);
+}
+
+.gn-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.gn-section-heading h2 {
+  font-size: 34px;
+}
+
+.gn-error,
+.gn-error-box {
+  color: #9b3d31;
+}
+
+.gn-error-box {
+  background: #f8e8e3;
+  border: 1px solid #e6c6bc;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gn-error-box button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-decoration: underline;
+}
+
+.gn-success {
+  color: var(--gn-primary);
+}
+
+.gn-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 25px 0;
+  color: var(--gn-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+  .gn-main {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .gn-dashboard {
+    flex-direction: column;
+  }
+
+  .gn-main {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .gn-panel {
+    padding: 20px;
+  }
+
+  .gn-banner-content {
+    padding: 25px;
+  }
+
+  .gn-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gn-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Full Grower Dashboard Background */
+
+.gn-dashboard {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(246, 244, 237, 0.85) 0%,
+      rgba(246, 244, 237, 0.55) 50%,
+      rgba(246, 244, 237, 0.15) 100%
+    ),
+    url("/images/grower/image.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.gn-main {
+  background: transparent;
+}
+
+/* Hero Banner */
+
+.gn-garden-banner {
+  min-height: 420px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(246, 244, 237, 0.95) 0%,
+      rgba(246, 244, 237, 0.65) 40%,
+      rgba(246, 244, 237, 0.05) 100%
+    ),
+    url("/images/grower/image.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 16px;
+}
+
+/* Transparent Glass Cards */
+
+.gn-panel,
+.gn-stat-card {
+  background: rgba(253, 252, 248, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}

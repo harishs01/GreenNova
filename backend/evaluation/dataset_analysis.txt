@@ -1,0 +1,829 @@
+
+======================================================================
+DATASET: Fertilizer Prediction.csv
+======================================================================
+
+1. DATASET SHAPE
+Total rows: 99
+Total columns: 9
+
+2. COLUMN NAMES
+Temparature
+Humidity 
+Moisture
+Soil Type
+Crop Type
+Nitrogen
+Potassium
+Phosphorous
+Fertilizer Name
+
+3. FIRST 5 ROWS
+   Temparature  Humidity   Moisture Soil Type  Crop Type  Nitrogen  Potassium  Phosphorous Fertilizer Name
+0           26         52        38     Sandy      Maize        37          0            0            Urea
+1           29         52        45     Loamy  Sugarcane        12          0           36             DAP
+2           34         65        62     Black     Cotton         7          9           30        14-35-14
+3           32         62        34       Red    Tobacco        22          0           20           28-28
+4           28         54        46    Clayey      Paddy        35          0            0            Urea
+
+4. DATA TYPES
+Temparature         int64
+Humidity            int64
+Moisture            int64
+Soil Type          object
+Crop Type          object
+Nitrogen            int64
+Potassium           int64
+Phosphorous         int64
+Fertilizer Name    object
+dtype: object
+
+5. MISSING VALUES
+Temparature        0
+Humidity           0
+Moisture           0
+Soil Type          0
+Crop Type          0
+Nitrogen           0
+Potassium          0
+Phosphorous        0
+Fertilizer Name    0
+dtype: int64
+
+6. DUPLICATE ROWS
+0
+
+7. UNIQUE VALUE COUNTS
+Temparature        14
+Humidity           13
+Moisture           41
+Soil Type           5
+Crop Type          11
+Nitrogen           24
+Potassium          13
+Phosphorous        32
+Fertilizer Name     7
+dtype: int64
+
+8. CATEGORICAL VALUES
+
+Column: Temparature
+Temparature
+30    14
+29    13
+34    11
+26    10
+28     9
+25     7
+27     7
+36     6
+32     5
+33     5
+31     5
+35     3
+37     2
+38     2
+Name: count, dtype: int64
+
+Column: Humidity 
+Humidity 
+60    15
+58    12
+54    11
+65    11
+52    11
+62    10
+50     7
+68     6
+64     5
+53     5
+70     3
+67     2
+72     1
+Name: count, dtype: int64
+
+Column: Soil Type
+Soil Type
+Loamy     21
+Sandy     20
+Clayey    20
+Black     19
+Red       19
+Name: count, dtype: int64
+
+Column: Crop Type
+Crop Type
+Sugarcane      13
+Cotton         12
+Millets        11
+Pulses         10
+Paddy          10
+Wheat           9
+Barley          7
+Oil seeds       7
+Tobacco         7
+Ground Nuts     7
+Maize           6
+Name: count, dtype: int64
+
+Column: Potassium
+Potassium
+0     71
+9      5
+10     4
+7      3
+8      3
+17     2
+13     2
+14     2
+18     2
+19     2
+15     1
+12     1
+16     1
+Name: count, dtype: int64
+
+Column: Fertilizer Name
+Fertilizer Name
+Urea        22
+DAP         18
+28-28       17
+14-35-14    14
+20-20       14
+17-17-17     7
+10-26-26     7
+Name: count, dtype: int64
+
+9. STATISTICAL SUMMARY
+        Temparature  Humidity    Moisture Soil Type  Crop Type   Nitrogen  Potassium  Phosphorous Fertilizer Name
+count     99.000000  99.000000  99.000000        99         99  99.000000  99.000000    99.000000              99
+unique          NaN        NaN        NaN         5         11        NaN        NaN          NaN               7
+top             NaN        NaN        NaN     Loamy  Sugarcane        NaN        NaN          NaN            Urea
+freq            NaN        NaN        NaN        21         13        NaN        NaN          NaN              22
+mean      30.282828  59.151515  43.181818       NaN        NaN  18.909091   3.383838    18.606061             NaN
+std        3.502304   5.840331  11.271568       NaN        NaN  11.599693   5.814667    13.476978             NaN
+min       25.000000  50.000000  25.000000       NaN        NaN   4.000000   0.000000     0.000000             NaN
+25%       28.000000  54.000000  34.000000       NaN        NaN  10.000000   0.000000     9.000000             NaN
+50%       30.000000  60.000000  41.000000       NaN        NaN  13.000000   0.000000    19.000000             NaN
+75%       33.000000  64.000000  50.500000       NaN        NaN  24.000000   7.500000    30.000000             NaN
+max       38.000000  72.000000  65.000000       NaN        NaN  42.000000  19.000000    42.000000             NaN
+
+Analysis completed successfully!
+
+======================================================================
+DATASET: irrigation_prediction.csv
+======================================================================
+
+1. DATASET SHAPE
+Total rows: 10000
+Total columns: 20
+
+2. COLUMN NAMES
+Soil_Type
+Soil_pH
+Soil_Moisture
+Organic_Carbon
+Electrical_Conductivity
+Temperature_C
+Humidity
+Rainfall_mm
+Sunlight_Hours
+Wind_Speed_kmh
+Crop_Type
+Crop_Growth_Stage
+Season
+Irrigation_Type
+Water_Source
+Field_Area_hectare
+Mulching_Used
+Previous_Irrigation_mm
+Region
+Irrigation_Need
+
+3. FIRST 5 ROWS
+  Soil_Type  Soil_pH  Soil_Moisture  Organic_Carbon  Electrical_Conductivity  Temperature_C  Humidity  Rainfall_mm  Sunlight_Hours  Wind_Speed_kmh Crop_Type Crop_Growth_Stage  Season Irrigation_Type Water_Source  Field_Area_hectare Mulching_Used  Previous_Irrigation_mm   Region Irrigation_Need
+0      Clay     6.14          36.48            0.42                     2.17          21.90     31.19      1167.70            4.01            1.97     Wheat        Vegetative    Rabi         Rainfed    Reservoir                4.73           Yes                    1.98    South             Low
+1      Silt     6.41          50.56            0.38                     0.23          36.50     26.01       831.28           10.72           16.82     Maize         Flowering    Zaid           Canal  Groundwater               12.22           Yes                   33.56  Central          Medium
+2     Sandy     7.71          40.07            1.09                     2.18          41.83     76.41      1844.45            7.75           19.03    Cotton           Harvest    Rabi            Drip    Reservoir                5.52           Yes                   34.62    South             Low
+3      Clay     5.96          12.75            1.56                     0.40          37.22     43.32       306.26            8.90           11.44     Wheat            Sowing  Kharif           Canal    Reservoir                1.43           Yes                   84.03    North          Medium
+4      Clay     7.76          18.58            0.95                     2.52          22.38     86.44      1875.63           10.39           11.26    Cotton            Sowing    Zaid           Canal        River                2.52            No                   60.86    South          Medium
+
+4. DATA TYPES
+Soil_Type                   object
+Soil_pH                    float64
+Soil_Moisture              float64
+Organic_Carbon             float64
+Electrical_Conductivity    float64
+Temperature_C              float64
+Humidity                   float64
+Rainfall_mm                float64
+Sunlight_Hours             float64
+Wind_Speed_kmh             float64
+Crop_Type                   object
+Crop_Growth_Stage           object
+Season                      object
+Irrigation_Type             object
+Water_Source                object
+Field_Area_hectare         float64
+Mulching_Used               object
+Previous_Irrigation_mm     float64
+Region                      object
+Irrigation_Need             object
+dtype: object
+
+5. MISSING VALUES
+Soil_Type                  0
+Soil_pH                    0
+Soil_Moisture              0
+Organic_Carbon             0
+Electrical_Conductivity    0
+Temperature_C              0
+Humidity                   0
+Rainfall_mm                0
+Sunlight_Hours             0
+Wind_Speed_kmh             0
+Crop_Type                  0
+Crop_Growth_Stage          0
+Season                     0
+Irrigation_Type            0
+Water_Source               0
+Field_Area_hectare         0
+Mulching_Used              0
+Previous_Irrigation_mm     0
+Region                     0
+Irrigation_Need            0
+dtype: int64
+
+6. DUPLICATE ROWS
+0
+
+7. UNIQUE VALUE COUNTS
+Soil_Type                     4
+Soil_pH                     341
+Soil_Moisture              4751
+Organic_Carbon              131
+Electrical_Conductivity     341
+Temperature_C              2897
+Humidity                   5305
+Rainfall_mm                9813
+Sunlight_Hours              701
+Wind_Speed_kmh             1937
+Crop_Type                     6
+Crop_Growth_Stage             4
+Season                        3
+Irrigation_Type               4
+Water_Source                  4
+Field_Area_hectare         1470
+Mulching_Used                 2
+Previous_Irrigation_mm     6843
+Region                        5
+Irrigation_Need               3
+dtype: int64
+
+8. CATEGORICAL VALUES
+
+Column: Soil_Type
+Soil_Type
+Sandy    2536
+Silt     2501
+Loamy    2486
+Clay     2477
+Name: count, dtype: int64
+
+Column: Crop_Type
+Crop_Type
+Rice         1711
+Maize        1694
+Sugarcane    1678
+Potato       1663
+Wheat        1659
+Cotton       1595
+Name: count, dtype: int64
+
+Column: Crop_Growth_Stage
+Crop_Growth_Stage
+Harvest       2581
+Vegetative    2521
+Flowering     2465
+Sowing        2433
+Name: count, dtype: int64
+
+Column: Season
+Season
+Rabi      3383
+Kharif    3362
+Zaid      3255
+Name: count, dtype: int64
+
+Column: Irrigation_Type
+Irrigation_Type
+Sprinkler    2527
+Rainfed      2511
+Drip         2495
+Canal        2467
+Name: count, dtype: int64
+
+Column: Water_Source
+Water_Source
+River          2528
+Reservoir      2513
+Rainwater      2497
+Groundwater    2462
+Name: count, dtype: int64
+
+Column: Mulching_Used
+Mulching_Used
+No     5013
+Yes    4987
+Name: count, dtype: int64
+
+Column: Region
+Region
+South      2102
+West       2017
+East       1994
+Central    1987
+North      1900
+Name: count, dtype: int64
+
+Column: Irrigation_Need
+Irrigation_Need
+Low       5864
+Medium    3800
+High       336
+Name: count, dtype: int64
+
+9. STATISTICAL SUMMARY
+       Soil_Type       Soil_pH  Soil_Moisture  Organic_Carbon  Electrical_Conductivity  Temperature_C      Humidity   Rainfall_mm  Sunlight_Hours  Wind_Speed_kmh Crop_Type Crop_Growth_Stage Season Irrigation_Type Water_Source  Field_Area_hectare Mulching_Used  Previous_Irrigation_mm Region Irrigation_Need
+count      10000  10000.000000   10000.000000    10000.000000             10000.000000   10000.000000  10000.000000  10000.000000    10000.000000    10000.000000     10000             10000  10000           10000        10000        10000.000000         10000            10000.000000  10000           10000
+unique         4           NaN            NaN             NaN                      NaN            NaN           NaN           NaN             NaN             NaN         6                 4      3               4            4                 NaN             2                     NaN      5               3
+top        Sandy           NaN            NaN             NaN                      NaN            NaN           NaN           NaN             NaN             NaN      Rice           Harvest   Rabi       Sprinkler        River                 NaN            No                     NaN  South             Low
+freq        2536           NaN            NaN             NaN                      NaN            NaN           NaN           NaN             NaN             NaN      1711              2581   3383            2527         2528                 NaN          5013                     NaN   2102            5864
+mean         NaN      6.487857      36.969207        0.944731                 1.791963      26.991423     60.080339   1252.499420        7.518538       10.163545       NaN               NaN    NaN             NaN          NaN            7.598024           NaN               59.864122    NaN             NaN
+std          NaN      0.979963      16.430845        0.372406                 0.984202       8.664074     20.187973    715.582201        2.016077        5.670923       NaN               NaN    NaN             NaN          NaN            4.233919           NaN               34.483722    NaN             NaN
+min          NaN      4.800000       8.000000        0.300000                 0.100000      12.000000     25.000000      0.380000        4.000000        0.500000       NaN               NaN    NaN             NaN          NaN            0.300000           NaN                0.020000    NaN             NaN
+25%          NaN      5.640000      22.860000        0.620000                 0.940000      19.460000     42.855000    634.155000        5.760000        5.160000       NaN               NaN    NaN             NaN          NaN            3.950000           NaN               30.160000    NaN             NaN
+50%          NaN      6.470000      37.240000        0.950000                 1.780000      27.090000     60.040000   1250.335000        7.560000       10.190000       NaN               NaN    NaN             NaN          NaN            7.540000           NaN               59.630000    NaN             NaN
+75%          NaN      7.350000      50.940000        1.260000                 2.650000      34.500000     77.705000   1880.265000        9.260000       15.100000       NaN               NaN    NaN             NaN          NaN           11.202500           NaN               90.030000    NaN             NaN
+max          NaN      8.200000      65.000000        1.600000                 3.500000      42.000000     95.000000   2499.690000       11.000000       20.000000       NaN               NaN    NaN             NaN          NaN           15.000000           NaN              119.990000    NaN             NaN
+
+Analysis completed successfully!
+
+======================================================================
+DATASET: pesticides.csv
+======================================================================
+
+1. DATASET SHAPE
+Total rows: 4349
+Total columns: 7
+
+2. COLUMN NAMES
+Domain
+Area
+Element
+Item
+Year
+Unit
+Value
+
+3. FIRST 5 ROWS
+           Domain     Area Element                Item  Year                          Unit  Value
+0  Pesticides Use  Albania     Use  Pesticides (total)  1990  tonnes of active ingredients  121.0
+1  Pesticides Use  Albania     Use  Pesticides (total)  1991  tonnes of active ingredients  121.0
+2  Pesticides Use  Albania     Use  Pesticides (total)  1992  tonnes of active ingredients  121.0
+3  Pesticides Use  Albania     Use  Pesticides (total)  1993  tonnes of active ingredients  121.0
+4  Pesticides Use  Albania     Use  Pesticides (total)  1994  tonnes of active ingredients  201.0
+
+4. DATA TYPES
+Domain      object
+Area        object
+Element     object
+Item        object
+Year         int64
+Unit        object
+Value      float64
+dtype: object
+
+5. MISSING VALUES
+Domain     0
+Area       0
+Element    0
+Item       0
+Year       0
+Unit       0
+Value      0
+dtype: int64
+
+6. DUPLICATE ROWS
+0
+
+7. UNIQUE VALUE COUNTS
+Domain        1
+Area        168
+Element       1
+Item          1
+Year         27
+Unit          1
+Value      2825
+dtype: int64
+
+8. CATEGORICAL VALUES
+
+Column: Domain
+Domain
+Pesticides Use    4349
+Name: count, dtype: int64
+
+Column: Element
+Element
+Use    4349
+Name: count, dtype: int64
+
+Column: Item
+Item
+Pesticides (total)    4349
+Name: count, dtype: int64
+
+Column: Unit
+Unit
+tonnes of active ingredients    4349
+Name: count, dtype: int64
+
+9. STATISTICAL SUMMARY
+                Domain     Area Element                Item         Year                          Unit         Value
+count             4349     4349    4349                4349  4349.000000                          4349  4.349000e+03
+unique               1      168       1                   1          NaN                             1           NaN
+top     Pesticides Use  Albania     Use  Pesticides (total)          NaN  tonnes of active ingredients           NaN
+freq              4349       27    4349                4349          NaN                          4349           NaN
+mean               NaN      NaN     NaN                 NaN  2003.138883                           NaN  2.030334e+04
+std                NaN      NaN     NaN                 NaN     7.728044                           NaN  1.177362e+05
+min                NaN      NaN     NaN                 NaN  1990.000000                           NaN  0.000000e+00
+25%                NaN      NaN     NaN                 NaN  1996.000000                           NaN  9.300000e+01
+50%                NaN      NaN     NaN                 NaN  2003.000000                           NaN  1.137560e+03
+75%                NaN      NaN     NaN                 NaN  2010.000000                           NaN  7.869000e+03
+max                NaN      NaN     NaN                 NaN  2016.000000                           NaN  1.807000e+06
+
+Analysis completed successfully!
+
+======================================================================
+DATASET: rainfall.csv
+======================================================================
+
+1. DATASET SHAPE
+Total rows: 6727
+Total columns: 3
+
+2. COLUMN NAMES
+ Area
+Year
+average_rain_fall_mm_per_year
+
+3. FIRST 5 ROWS
+          Area  Year average_rain_fall_mm_per_year
+0  Afghanistan  1985                           327
+1  Afghanistan  1986                           327
+2  Afghanistan  1987                           327
+3  Afghanistan  1989                           327
+4  Afghanistan  1990                           327
+
+4. DATA TYPES
+ Area                            object
+Year                              int64
+average_rain_fall_mm_per_year    object
+dtype: object
+
+5. MISSING VALUES
+ Area                              0
+Year                               0
+average_rain_fall_mm_per_year    774
+dtype: int64
+
+6. DUPLICATE ROWS
+0
+
+7. UNIQUE VALUE COUNTS
+ Area                            217
+Year                              31
+average_rain_fall_mm_per_year    173
+dtype: int64
+
+8. CATEGORICAL VALUES
+
+9. STATISTICAL SUMMARY
+               Area         Year average_rain_fall_mm_per_year
+count          6727  6727.000000                          5953
+unique          217          NaN                           173
+top     Afghanistan          NaN                          1010
+freq             31          NaN                            62
+mean            NaN  2001.354839                           NaN
+std             NaN     9.530114                           NaN
+min             NaN  1985.000000                           NaN
+25%             NaN  1993.000000                           NaN
+50%             NaN  2001.000000                           NaN
+75%             NaN  2010.000000                           NaN
+max             NaN  2017.000000                           NaN
+
+Analysis completed successfully!
+
+======================================================================
+DATASET: temp.csv
+======================================================================
+
+1. DATASET SHAPE
+Total rows: 71311
+Total columns: 3
+
+2. COLUMN NAMES
+year
+country
+avg_temp
+
+3. FIRST 5 ROWS
+   year        country  avg_temp
+0  1849  Côte D'Ivoire     25.58
+1  1850  Côte D'Ivoire     25.52
+2  1851  Côte D'Ivoire     25.67
+3  1852  Côte D'Ivoire       NaN
+4  1853  Côte D'Ivoire       NaN
+
+4. DATA TYPES
+year          int64
+country      object
+avg_temp    float64
+dtype: object
+
+5. MISSING VALUES
+year           0
+country        0
+avg_temp    2547
+dtype: int64
+
+6. DUPLICATE ROWS
+6958
+
+7. UNIQUE VALUE COUNTS
+year         271
+country      137
+avg_temp    3303
+dtype: int64
+
+8. CATEGORICAL VALUES
+
+9. STATISTICAL SUMMARY
+                year        country      avg_temp
+count   71311.000000          71311  68764.000000
+unique           NaN            137           NaN
+top              NaN  United States           NaN
+freq             NaN          11973           NaN
+mean     1905.799007            NaN     16.183876
+std        67.102099            NaN      7.592960
+min      1743.000000            NaN    -14.350000
+25%      1858.000000            NaN      9.750000
+50%      1910.000000            NaN     16.140000
+75%      1962.000000            NaN     23.762500
+max      2013.000000            NaN     30.730000
+
+Analysis completed successfully!
+
+======================================================================
+DATASET: yield.csv
+======================================================================
+
+1. DATASET SHAPE
+Total rows: 56717
+Total columns: 12
+
+2. COLUMN NAMES
+Domain Code
+Domain
+Area Code
+Area
+Element Code
+Element
+Item Code
+Item
+Year Code
+Year
+Unit
+Value
+
+3. FIRST 5 ROWS
+  Domain Code Domain  Area Code         Area  Element Code Element  Item Code   Item  Year Code  Year   Unit  Value
+0          QC  Crops          2  Afghanistan          5419   Yield         56  Maize       1961  1961  hg/ha  14000
+1          QC  Crops          2  Afghanistan          5419   Yield         56  Maize       1962  1962  hg/ha  14000
+2          QC  Crops          2  Afghanistan          5419   Yield         56  Maize       1963  1963  hg/ha  14260
+3          QC  Crops          2  Afghanistan          5419   Yield         56  Maize       1964  1964  hg/ha  14257
+4          QC  Crops          2  Afghanistan          5419   Yield         56  Maize       1965  1965  hg/ha  14400
+
+4. DATA TYPES
+Domain Code     object
+Domain          object
+Area Code        int64
+Area            object
+Element Code     int64
+Element         object
+Item Code        int64
+Item            object
+Year Code        int64
+Year             int64
+Unit            object
+Value            int64
+dtype: object
+
+5. MISSING VALUES
+Domain Code     0
+Domain          0
+Area Code       0
+Area            0
+Element Code    0
+Element         0
+Item Code       0
+Item            0
+Year Code       0
+Year            0
+Unit            0
+Value           0
+dtype: int64
+
+6. DUPLICATE ROWS
+0
+
+7. UNIQUE VALUE COUNTS
+Domain Code         1
+Domain              1
+Area Code         212
+Area              212
+Element Code        1
+Element             1
+Item Code          10
+Item               10
+Year Code          56
+Year               56
+Unit                1
+Value           36815
+dtype: int64
+
+8. CATEGORICAL VALUES
+
+Column: Domain Code
+Domain Code
+QC    56717
+Name: count, dtype: int64
+
+Column: Domain
+Domain
+Crops    56717
+Name: count, dtype: int64
+
+Column: Element Code
+Element Code
+5419    56717
+Name: count, dtype: int64
+
+Column: Element
+Element
+Yield    56717
+Name: count, dtype: int64
+
+Column: Item Code
+Item Code
+56     8631
+116    7876
+27     6469
+122    6356
+15     6160
+125    5718
+83     5511
+236    4192
+137    3150
+489    2654
+Name: count, dtype: int64
+
+Column: Item
+Item
+Maize                   8631
+Potatoes                7876
+Rice, paddy             6469
+Sweet potatoes          6356
+Wheat                   6160
+Cassava                 5718
+Sorghum                 5511
+Soybeans                4192
+Yams                    3150
+Plantains and others    2654
+Name: count, dtype: int64
+
+Column: Unit
+Unit
+hg/ha    56717
+Name: count, dtype: int64
+
+9. STATISTICAL SUMMARY
+       Domain Code Domain     Area Code                              Area  Element Code Element     Item Code   Item     Year Code          Year   Unit           Value
+count        56717  56717  56717.000000                             56717       56717.0   56717  56717.000000  56717  56717.000000  56717.000000  56717    56717.000000
+unique           1      1           NaN                               212           NaN       1           NaN     10           NaN           NaN      1             NaN
+top             QC  Crops           NaN  Democratic Republic of the Congo           NaN   Yield           NaN  Maize           NaN           NaN  hg/ha             NaN
+freq         56717  56717           NaN                               560           NaN   56717           NaN   8631           NaN           NaN  56717             NaN
+mean           NaN    NaN    125.650422                               NaN        5419.0     NaN    111.611651    NaN   1989.669570   1989.669570    NaN    62094.660084
+std            NaN    NaN     75.120195                               NaN           0.0     NaN    101.278435    NaN     16.133198     16.133198    NaN    67835.932856
+min            NaN    NaN      1.000000                               NaN        5419.0     NaN     15.000000    NaN   1961.000000   1961.000000    NaN        0.000000
+25%            NaN    NaN     58.000000                               NaN        5419.0     NaN     56.000000    NaN   1976.000000   1976.000000    NaN    15680.000000
+50%            NaN    NaN    122.000000                               NaN        5419.0     NaN    116.000000    NaN   1991.000000   1991.000000    NaN    36744.000000
+75%            NaN    NaN    184.000000                               NaN        5419.0     NaN    125.000000    NaN   2004.000000   2004.000000    NaN    86213.000000
+max            NaN    NaN    351.000000                               NaN        5419.0     NaN    489.000000    NaN   2016.000000   2016.000000    NaN  1000000.000000
+
+Analysis completed successfully!
+
+======================================================================
+DATASET: yield_df.csv
+======================================================================
+
+1. DATASET SHAPE
+Total rows: 28242
+Total columns: 8
+
+2. COLUMN NAMES
+Unnamed: 0
+Area
+Item
+Year
+hg/ha_yield
+average_rain_fall_mm_per_year
+pesticides_tonnes
+avg_temp
+
+3. FIRST 5 ROWS
+   Unnamed: 0     Area         Item  Year  hg/ha_yield  average_rain_fall_mm_per_year  pesticides_tonnes  avg_temp
+0           0  Albania        Maize  1990        36613                         1485.0              121.0     16.37
+1           1  Albania     Potatoes  1990        66667                         1485.0              121.0     16.37
+2           2  Albania  Rice, paddy  1990        23333                         1485.0              121.0     16.37
+3           3  Albania      Sorghum  1990        12500                         1485.0              121.0     16.37
+4           4  Albania     Soybeans  1990         7000                         1485.0              121.0     16.37
+
+4. DATA TYPES
+Unnamed: 0                         int64
+Area                              object
+Item                              object
+Year                               int64
+hg/ha_yield                        int64
+average_rain_fall_mm_per_year    float64
+pesticides_tonnes                float64
+avg_temp                         float64
+dtype: object
+
+5. MISSING VALUES
+Unnamed: 0                       0
+Area                             0
+Item                             0
+Year                             0
+hg/ha_yield                      0
+average_rain_fall_mm_per_year    0
+pesticides_tonnes                0
+avg_temp                         0
+dtype: int64
+
+6. DUPLICATE ROWS
+0
+
+7. UNIQUE VALUE COUNTS
+Unnamed: 0                       28242
+Area                               101
+Item                                10
+Year                                23
+hg/ha_yield                      11514
+average_rain_fall_mm_per_year      100
+pesticides_tonnes                 1673
+avg_temp                          1831
+dtype: int64
+
+8. CATEGORICAL VALUES
+
+Column: Item
+Item
+Potatoes                4276
+Maize                   4121
+Wheat                   3857
+Rice, paddy             3388
+Soybeans                3223
+Sorghum                 3039
+Sweet potatoes          2890
+Cassava                 2045
+Yams                     847
+Plantains and others     556
+Name: count, dtype: int64
+
+9. STATISTICAL SUMMARY
+          Unnamed: 0   Area      Item          Year    hg/ha_yield  average_rain_fall_mm_per_year  pesticides_tonnes      avg_temp
+count   28242.000000  28242     28242  28242.000000   28242.000000                    28242.00000       28242.000000  28242.000000
+unique           NaN    101        10           NaN            NaN                            NaN                NaN           NaN
+top              NaN  India  Potatoes           NaN            NaN                            NaN                NaN           NaN
+freq             NaN   4048      4276           NaN            NaN                            NaN                NaN           NaN
+mean    14120.500000    NaN       NaN   2001.544296   77053.332094                     1149.05598       37076.909344     20.542627
+std      8152.907488    NaN       NaN      7.051905   84956.612897                      709.81215       59958.784665      6.312051
+min         0.000000    NaN       NaN   1990.000000      50.000000                       51.00000           0.040000      1.300000
+25%      7060.250000    NaN       NaN   1995.000000   19919.250000                      593.00000        1702.000000     16.702500
+50%     14120.500000    NaN       NaN   2001.000000   38295.000000                     1083.00000       17529.440000     21.510000
+75%     21180.750000    NaN       NaN   2008.000000  104676.750000                     1668.00000       48687.880000     26.000000
+max     28241.000000    NaN       NaN   2013.000000  501412.000000                     3240.00000      367778.000000     30.650000
+
+Analysis completed successfully!

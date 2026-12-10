@@ -1,0 +1,354 @@
+/* GARDEN GRID */
+
+.gn-garden-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 290px), 1fr)
+  );
+  gap: 22px;
+  margin-top: 24px;
+}
+
+
+/* GARDEN AND PLANT CARDS */
+
+.gn-garden-plan-card,
+.gn-plant-card,
+.gn-harvest-card {
+  background: #ffffff;
+  border: 1px solid #dce7d7;
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 5px 20px rgba(35, 70, 40, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.gn-garden-plan-card:hover,
+.gn-plant-card:hover,
+.gn-harvest-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(35, 70, 40, 0.1);
+}
+
+.gn-garden-plan-card h3,
+.gn-plant-card h3,
+.gn-harvest-card h3 {
+  color: #234b32;
+  font-size: 22px;
+  margin: 0;
+}
+
+.gn-garden-plan-card p,
+.gn-plant-card p,
+.gn-harvest-card p {
+  margin: 0;
+  color: #647568;
+  font-size: 14px;
+}
+
+
+/* ICONS */
+
+.gn-garden-card-icon,
+.gn-plant-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: #e8f3df;
+  color: #397a45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+
+/* PLANT HEADER */
+
+.gn-plant-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gn-plant-status,
+.gn-growing-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #327344;
+  background: #e8f5e7;
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* GARDEN DETAILS */
+
+.gn-garden-detail {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #647568;
+  font-size: 14px;
+}
+
+.gn-garden-detail svg {
+  color: #54834d;
+  flex-shrink: 0;
+}
+
+
+/* STATISTICS */
+
+.gn-garden-mini-stats,
+.gn-plant-stats {
+  display: grid;
+  gap: 10px;
+  background: #f4f8ef;
+  padding: 15px;
+  border-radius: 14px;
+}
+
+.gn-garden-mini-stats {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.gn-plant-stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.gn-garden-mini-stats > div,
+.gn-plant-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+}
+
+.gn-garden-mini-stats strong,
+.gn-plant-stats strong {
+  color: #234b32;
+  font-size: 24px;
+}
+
+.gn-garden-mini-stats span,
+.gn-plant-stats span {
+  color: #728073;
+  font-size: 11px;
+}
+
+
+/* FILTERS */
+
+.gn-garden-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.gn-filter-btn {
+  border: 1px solid #d6e4d2;
+  background: #ffffff;
+  color: #365e3e;
+  padding: 10px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.gn-filter-btn.active {
+  background: #345d3d;
+  color: white;
+  border-color: #345d3d;
+}
+
+.gn-filter-btn:hover:not(.active) {
+  background: #edf5e8;
+}
+
+
+/* PLANT SELECTION FORM */
+
+.gn-plant-select-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  background: #f5f9f1;
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+.gn-plant-select-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  color: #345d3d;
+  font-weight: 600;
+}
+
+.gn-plant-select-form input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid #cdddc8;
+  border-radius: 9px;
+  background: white;
+  color: #234b32;
+  font-size: 14px;
+}
+
+.gn-plant-select-form input:focus {
+  outline: 2px solid #8dbb83;
+  border-color: #54834d;
+}
+
+
+/* BUTTONS */
+
+.gn-plant-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.gn-plant-actions .gn-primary-btn {
+  flex: 1;
+}
+
+.gn-secondary-btn {
+  background: white;
+  border: 1px solid #cdddc8;
+  color: #345d3d;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.gn-danger-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #f1cece;
+  color: #b94a48;
+  background: #fff1f1;
+  cursor: pointer;
+}
+
+.gn-danger-btn:hover {
+  background: #ffe0e0;
+}
+
+.gn-secondary-btn:disabled,
+.gn-danger-btn:disabled,
+.gn-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* PLANT CARE */
+
+.gn-plant-care {
+  background: #f4f8ef;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.gn-plant-care h4 {
+  color: #345d3d;
+  margin: 0 0 10px;
+}
+
+.gn-plant-care p {
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+
+/* HARVEST HISTORY */
+
+.gn-harvest-card > svg {
+  color: #54834d;
+}
+
+.gn-harvest-yield {
+  background: #eaf5df;
+  padding: 20px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #345d3d;
+}
+
+.gn-harvest-yield strong {
+  font-size: 30px;
+}
+
+.gn-harvest-yield span {
+  font-size: 13px;
+}
+
+
+/* MESSAGES */
+
+.gn-success {
+  color: #327344 !important;
+  background: #eaf5e7;
+  padding: 10px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.gn-error {
+  color: #b94a48;
+  font-size: 13px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+  .gn-garden-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gn-plant-card,
+  .gn-garden-plan-card,
+  .gn-harvest-card {
+    padding: 18px;
+  }
+
+  .gn-garden-filters {
+    gap: 6px;
+  }
+
+  .gn-filter-btn {
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+
+  .gn-plant-stats strong {
+    font-size: 20px;
+  }
+
+}

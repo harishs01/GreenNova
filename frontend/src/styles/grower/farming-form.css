@@ -1,0 +1,122 @@
+.gn-farming-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.gn-farming-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gn-heading);
+}
+
+.gn-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.gn-farming-form input:not([type="range"]):not([type="file"]),
+.gn-farming-form select {
+  width: 100%;
+  min-width: 0;
+  background: #f8f7f1;
+  color: var(--gn-heading);
+  border: 1px solid var(--gn-border);
+  border-radius: 7px;
+  padding: 14px;
+  outline: none;
+}
+
+.gn-farming-form input:focus,
+.gn-farming-form select:focus {
+  border-color: var(--gn-primary);
+  box-shadow: 0 0 0 3px #34533e15;
+}
+
+.gn-farming-form input[type="range"] {
+  width: 100%;
+  accent-color: var(--gn-primary);
+}
+
+.gn-upload-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gn-upload-area {
+  border: 2px dashed #b4c3af;
+  background: #f0f3ea;
+  border-radius: 12px;
+  padding: 45px 20px;
+  text-align: center;
+  align-items: center;
+  cursor: pointer;
+  color: var(--gn-primary) !important;
+  transition: background 0.2s;
+}
+
+.gn-upload-area:hover {
+  background: #e5ebdf;
+}
+
+.gn-upload-area span,
+.gn-upload-area small {
+  color: var(--gn-muted);
+  font-weight: 400;
+}
+
+.gn-image-preview {
+  position: relative;
+  height: 280px;
+  background: var(--gn-sage);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.gn-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gn-remove-image {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 0;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  background: #fff;
+  color: var(--gn-heading);
+  display: grid;
+  place-items: center;
+}
+
+.gn-area-preview {
+  background: var(--gn-sage);
+  padding: 14px;
+  border-radius: 7px;
+  color: var(--gn-primary);
+  font-size: 14px;
+}
+
+.gn-farming-form > .gn-primary-btn {
+  align-self: flex-start;
+}
+
+@media (max-width: 600px) {
+  .gn-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gn-farming-form > .gn-primary-btn {
+    width: 100%;
+  }
+}

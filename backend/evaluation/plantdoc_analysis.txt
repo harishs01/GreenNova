@@ -1,0 +1,98 @@
+============================================================
+PLANTDOC DATASET ANALYSIS
+============================================================
+
+TRAIN DATASET
+------------------------------------------------------------
+Apple leaf                                    Valid: 81    Invalid: 0
+Apple rust leaf                               Valid: 79    Invalid: 0
+Apple Scab Leaf                               Valid: 83    Invalid: 0
+Bell_pepper leaf                              Valid: 53    Invalid: 0
+Bell_pepper leaf spot                         Valid: 62    Invalid: 0
+Blueberry leaf                                Valid: 105   Invalid: 0
+Cherry leaf                                   Valid: 46    Invalid: 0
+Corn Gray leaf spot                           Valid: 64    Invalid: 0
+Corn leaf blight                              Valid: 180   Invalid: 0
+Corn rust leaf                                Valid: 106   Invalid: 0
+grape leaf                                    Valid: 56    Invalid: 0
+grape leaf black rot                          Valid: 56    Invalid: 0
+Peach leaf                                    Valid: 103   Invalid: 0
+Potato leaf early blight                      Valid: 109   Invalid: 0
+Potato leaf late blight                       Valid: 97    Invalid: 0
+Raspberry leaf                                Valid: 112   Invalid: 0
+Soyabean leaf                                 Valid: 57    Invalid: 0
+Squash Powdery mildew leaf                    Valid: 123   Invalid: 0
+Strawberry leaf                               Valid: 88    Invalid: 0
+Tomato Early blight leaf                      Valid: 79    Invalid: 0
+Tomato leaf                                   Valid: 55    Invalid: 0
+Tomato leaf bacterial spot                    Valid: 101   Invalid: 0
+Tomato leaf late blight                       Valid: 101   Invalid: 0
+Tomato leaf mosaic virus                      Valid: 44    Invalid: 0
+Tomato leaf yellow virus                      Valid: 70    Invalid: 0
+Tomato mold leaf                              Valid: 85    Invalid: 0
+Tomato Septoria leaf spot                     Valid: 140   Invalid: 0
+Tomato two spotted spider mites leaf          Valid: 2     Invalid: 0
+------------------------------------------------------------
+Total classes: 28
+Valid images: 2337
+Invalid images: 0
+
+TEST DATASET
+------------------------------------------------------------
+Apple leaf                                    Valid: 9     Invalid: 0
+Apple rust leaf                               Valid: 10    Invalid: 0
+Apple Scab Leaf                               Valid: 10    Invalid: 0
+Bell_pepper leaf                              Valid: 8     Invalid: 0
+Bell_pepper leaf spot                         Valid: 9     Invalid: 0
+Blueberry leaf                                Valid: 11    Invalid: 0
+Cherry leaf                                   Valid: 10    Invalid: 0
+Corn Gray leaf spot                           Valid: 4     Invalid: 0
+Corn leaf blight                              Valid: 12    Invalid: 0
+Corn rust leaf                                Valid: 10    Invalid: 0
+grape leaf                                    Valid: 12    Invalid: 0
+grape leaf black rot                          Valid: 8     Invalid: 0
+Peach leaf                                    Valid: 9     Invalid: 0
+Potato leaf early blight                      Valid: 8     Invalid: 0
+Potato leaf late blight                       Valid: 8     Invalid: 0
+Raspberry leaf                                Valid: 7     Invalid: 0
+Soyabean leaf                                 Valid: 8     Invalid: 0
+Squash Powdery mildew leaf                    Valid: 6     Invalid: 0
+Strawberry leaf                               Valid: 8     Invalid: 0
+Tomato Early blight leaf                      Valid: 9     Invalid: 0
+Tomato leaf                                   Valid: 8     Invalid: 0
+Tomato leaf bacterial spot                    Valid: 9     Invalid: 0
+Tomato leaf late blight                       Valid: 10    Invalid: 0
+Tomato leaf mosaic virus                      Valid: 10    Invalid: 0
+Tomato leaf yellow virus                      Valid: 6     Invalid: 0
+Tomato mold leaf                              Valid: 6     Invalid: 0
+Tomato Septoria leaf spot                     Valid: 11    Invalid: 0
+------------------------------------------------------------
+Total classes: 27
+Valid images: 236
+Invalid images: 0
+
+============================================================
+EXISTING PLANTVILLAGE MODEL CLASSES
+============================================================
+0: Pepper,_bell___Bacterial_spot
+1: Pepper,_bell___healthy
+2: Potato___Early_blight
+3: Potato___Late_blight
+4: Potato___healthy
+5: Tomato___Bacterial_spot
+6: Tomato___Early_blight
+7: Tomato___Late_blight
+8: Tomato___Leaf_Mold
+9: Tomato___Septoria_leaf_spot
+10: Tomato___Spider_mites Two-spotted_spider_mite
+11: Tomato___Target_Spot
+12: Tomato___Tomato_Yellow_Leaf_Curl_Virus
+13: Tomato___Tomato_mosaic_virus
+14: Tomato___healthy
+
+============================================================
+CLASS CONSISTENCY
+============================================================
+Common classes: 27
+Train only: ['Tomato two spotted spider mites leaf']
+Test only: []

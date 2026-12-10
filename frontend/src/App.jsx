@@ -1,6 +1,7 @@
 import AuthTest from "./pages/AuthTest";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicRoute from "./components/PublicRoute";
+import GrowerDashboard from "./pages/grower/GrowerDashboard";
 
 import {
   BrowserRouter,
@@ -72,7 +73,7 @@ export default function App() {
   path="/grower/dashboard"
   element={
     <ProtectedRoute allowedRoles={["grower"]}>
-      <Placeholder title="Grower Dashboard" />
+      <GrowerDashboard />
     </ProtectedRoute>
   }
 />

@@ -1,0 +1,139 @@
+.gn-sidebar {
+  width: 245px;
+  flex-shrink: 0;
+  min-height: 100vh;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  padding: 30px 18px;
+  background: #f0efe7;
+  border-right: 1px solid var(--gn-border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.gn-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gn-primary);
+  padding: 8px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 40px;
+}
+
+.gn-sidebar-caption {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gn-muted);
+  padding-left: 12px;
+}
+
+.gn-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gn-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 12px;
+  text-align: left;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--gn-primary);
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.gn-nav-item:hover {
+  background: #e7ebdf;
+}
+
+.gn-nav-item.active {
+  background: var(--gn-sage);
+  font-weight: 600;
+}
+
+.gn-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+.gn-sidebar-note {
+  background: #e1e7d9;
+  border-radius: 9px;
+  padding: 20px;
+  color: var(--gn-primary);
+  margin-bottom: 15px;
+}
+
+.gn-sidebar-note p {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 1000px) {
+  .gn-sidebar {
+    width: 205px;
+    padding: 20px 12px;
+  }
+
+  .gn-brand {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .gn-sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    padding: 15px;
+    border-right: 0;
+    border-bottom: 1px solid var(--gn-border);
+  }
+
+  .gn-brand {
+    margin-bottom: 15px;
+  }
+
+  .gn-navigation {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .gn-nav-item {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .gn-sidebar-caption,
+  .gn-sidebar-note {
+    display: none;
+  }
+
+  .gn-sidebar-bottom {
+    padding-top: 8px;
+  }
+}
+.gn-sidebar {
+  background: rgba(246, 244, 237, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border-right: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.gn-nav-item.active {
+  background: rgba(52, 83, 62, 0.15);
+}

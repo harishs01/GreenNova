@@ -1,0 +1,25 @@
+Test Accuracy: 0.8954626321792603
+Balanced Accuracy: 0.8865245611807508
+Test Loss: 0.33010703325271606
+
+                                               precision    recall  f1-score   support
+
+                Pepper,_bell___Bacterial_spot       0.87      0.98      0.92       166
+                       Pepper,_bell___healthy       0.99      0.96      0.97       283
+                        Potato___Early_blight       0.95      0.98      0.97       164
+                         Potato___Late_blight       0.95      0.87      0.91       212
+                             Potato___healthy       0.97      0.94      0.95        32
+                      Tomato___Bacterial_spot       0.83      0.97      0.90       436
+                        Tomato___Early_blight       0.90      0.56      0.69       215
+                         Tomato___Late_blight       0.94      0.90      0.92       375
+                           Tomato___Leaf_Mold       0.89      0.87      0.88       172
+                  Tomato___Septoria_leaf_spot       0.90      0.82      0.86       337
+Tomato___Spider_mites Two-spotted_spider_mite       0.82      0.78      0.80       320
+                         Tomato___Target_Spot       0.61      0.94      0.74       288
+       Tomato___Tomato_Yellow_Leaf_Curl_Virus       1.00      0.92      0.96      1100
+                 Tomato___Tomato_mosaic_virus       0.89      0.85      0.87        66
+                             Tomato___healthy       0.96      0.97      0.96       330
+
+                                     accuracy                           0.90      4496
+                                    macro avg       0.90      0.89      0.89      4496
+                                 weighted avg       0.91      0.90      0.90      4496
