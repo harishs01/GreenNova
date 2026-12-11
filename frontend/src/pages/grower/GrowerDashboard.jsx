@@ -981,12 +981,12 @@ function GrowerDashboardContent({ user, profile }) {
                   </section>
 
                   <CultivationGuide
-                    guides={
-                      plan.cultivation_and_organic_guidance
-                    }
+                    guides={plan.cultivation_and_organic_guidance}
+                    planId={plan.firebase_plan_id}
+                    activePlants={activePlants}
                   />
 
-                </>
+                  </>
 
               ) : emptyState()
 

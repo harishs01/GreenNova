@@ -299,7 +299,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-/* Full Grower Dashboard Background */
+/* Full Dashboard Background */
 
 .gn-dashboard {
   background:
@@ -309,7 +309,7 @@
       rgba(246, 244, 237, 0.55) 50%,
       rgba(246, 244, 237, 0.15) 100%
     ),
-    url("/images/grower/image.png");
+    url("/images/grower/balcony-hd.png");
 
   background-size: cover;
   background-position: center;
@@ -322,6 +322,7 @@
   background: transparent;
 }
 
+
 /* Hero Banner */
 
 .gn-garden-banner {
@@ -331,13 +332,14 @@
     linear-gradient(
       90deg,
       rgba(246, 244, 237, 0.95) 0%,
-      rgba(246, 244, 237, 0.65) 40%,
-      rgba(246, 244, 237, 0.05) 100%
+      rgba(246, 244, 237, 0.80) 25%,
+      rgba(246, 244, 237, 0.35) 55%,
+      rgba(246, 244, 237, 0.02) 100%
     ),
-    url("/images/grower/image.png");
+    url("/images/hero-garden.png");
 
   background-size: cover;
-  background-position: center;
+  background-position: center 55%;
   background-repeat: no-repeat;
   border-radius: 16px;
 }
