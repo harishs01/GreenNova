@@ -22,7 +22,8 @@ from routes import (
     farming,
     garden,
     disease,
-    treatment
+    treatment,
+    community
 )
 
 from dependencies.auth import require_role
@@ -71,6 +72,7 @@ app.include_router(disease.router)
 
 app.include_router(treatment.router)
 
+app.include_router(community.router)
 
 # ==========================================
 # INITIALIZE AI AGENT
