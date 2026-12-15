@@ -7,7 +7,11 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_CROPS_CSV = os.path.join(BASE_DIR, "data", "crops.csv")
 
 WATER_MAP = {"Low": 1, "Medium": 2, "High": 3}
-EXP_MAP = {"Beginner": 1, "Experienced": 2}
+EXP_MAP = {
+    "Beginner": 1,
+    "Intermediate": 2,
+    "Experienced": 3
+}
 
 class CropSuitabilityML:
     def __init__(self, crops_csv_path: str = DEFAULT_CROPS_CSV):
@@ -53,7 +57,7 @@ class CropSuitabilityML:
                 max_temp = rng.uniform(18.0, 42.0)
                 min_temp = max_temp - rng.uniform(5.0, 12.0)
                 water_lvl = rng.integers(1, 4)
-                exp_lvl = rng.integers(1, 3)
+                exp_lvl = rng.integers(1, 4)
 
                 features = [
                     sun_hrs - row["min_sunlight_hrs"],

@@ -1,16 +1,377 @@
 crop_name,category,min_sunlight_hrs,water_need,min_temp_c,max_temp_c,pot_diameter_cm,plants_per_pot,harvest_days,yield_per_pot_kg,difficulty
-Tomato,Fruit Vegetable,6,High,18,35,30,1,70,2.5,Beginner
-Green Chilli,Spice,5,Medium,20,38,25,1,65,0.8,Beginner
-Coriander,Herb,3,Medium,15,32,20,15,35,0.2,Beginner
-Mint (Pudina),Herb,3,High,15,35,25,5,40,0.3,Beginner
-Spinach (Palak),Leafy Green,4,Medium,15,32,25,8,35,0.4,Beginner
-Okra (Bhindi),Vegetable,6,Medium,22,40,30,1,55,1.2,Beginner
-Brinjal (Eggplant),Fruit Vegetable,6,Medium,20,38,30,1,75,2.0,Experienced
-Fenugreek (Methi),Leafy Green,3,Low,12,32,20,20,25,0.25,Beginner
-Curry Leaves,Perennial Herb,5,Low,18,40,35,1,90,0.5,Beginner
-Amaranthus (Keerai),Leafy Green,4,Medium,20,38,25,12,30,0.45,Beginner
-Cherry Tomato,Fruit Vegetable,6,High,18,34,30,1,65,1.8,Experienced
-Radish,Root Vegetable,5,Medium,15,30,25,4,35,0.6,Beginner
-Spring Onion,Herb,4,Medium,15,32,20,8,40,0.3,Beginner
-Marigold,Companion Flower,5,Low,15,38,20,1,50,0.2,Beginner
-Lemon Grass,Perennial Herb,5,Low,20,40,30,1,80,0.4,Beginner
+Tomato - CO 3 (Marutham),Fruit Vegetable,5,Medium,20,38,30,1,65,0.9,Beginner
+Brinjal (Kathirikai) - CO 1,Fruit Vegetable,5,Medium,20,38,30,1,65,0.9,Beginner
+Chilli (Milagai) - K 1,Vegetable,5,Medium,20,38,30,1,65,0.9,Beginner
+Okra (Vendakkai) - CO 1,Vegetable,5,Medium,20,38,30,1,65,0.9,Beginner
+Capsicum - California Wonder,Fruit Vegetable,5,Medium,20,38,30,1,65,0.9,Intermediate
+Amaranthus (Keerai) - CO 1,Leafy Green,4,Medium,18,36,22,5,35,0.32,Beginner
+Palak (Spinach) - Ooty 1,Leafy Green,4,Medium,18,36,22,5,35,0.32,Beginner
+Fenugreek (Vendhayam/Methi) - Pusa Early Bunching,Leafy Green,4,Medium,18,36,22,5,35,0.32,Beginner
+Radish (Mullangi) - CO 1,Root Vegetable,4,Medium,18,36,22,5,35,0.32,Beginner
+Carrot - Ooty 1,Root Vegetable,4,Medium,18,36,22,5,35,0.32,Beginner
+Beetroot - Ooty 1,Root Vegetable,4,Medium,18,36,22,5,35,0.32,Beginner
+Onion (Small Onion/Vengayam) - CO 1,Root and Bulb Vegetable,4,Medium,18,34,25,3,90,0.54,Intermediate
+Garlic (Poondu) - Ooty 1,Root and Bulb Vegetable,4,Medium,18,34,25,3,90,0.54,Intermediate
+Cluster Bean (Kothavarangai) - CO 1,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Cowpea (Karamani) - CO 1,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Lab Lab / Avarai - CO 1,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+French Bean - Contender,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Cucumber (Vellarikkai) - CO 1,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Bottle Gourd (Suraikkai) - CO 1,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Ridge Gourd (Peerkangai) - CO 1,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Snake Gourd (Pudalangai) - CO 1,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Bitter Gourd (Pavakkai) - CO 1,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Pumpkin (Poosanikai) - CO 1,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Ash Gourd (Neer Poosanikai) - CO 1,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Ribbed Gourd / Sponge Gourd - CO 1,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Peas - Bonneville,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Broad Bean - Pusa Sumeet,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Sweet Potato (Sakkaraivalli) - CO 3,Root and Bulb Vegetable,4,Medium,18,34,25,3,90,0.54,Intermediate
+Potato - Kufri Jyoti,Root and Bulb Vegetable,4,Medium,18,34,25,3,90,0.54,Intermediate
+Colocasia (Seppankizhangu) - CO 1,Root and Bulb Vegetable,4,Medium,18,34,25,3,90,0.54,Intermediate
+Papaya - CO 1,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Guava (Koyya) - Allahabad Safeda,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Acid Lime / Lemon (Elumichai) - PKM 1,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Banana (Vazhai) - Poovan,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Strawberry - Sweet Charlie,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Mango (Dwarf/Container) - Amrapali,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Marigold - MDU 1,Flower,5,Medium,18,38,25,1,60,0.23,Beginner
+Chrysanthemum - CO 1,Flower,5,Medium,18,38,25,1,60,0.23,Beginner
+Hibiscus (Sembaruthi) - CO 1 (Thilagam),Flower,5,Medium,18,38,25,1,60,0.23,Beginner
+Jasmine (Malli/Mullai) - CO 1,Flower,5,Medium,18,38,25,1,60,0.23,Beginner
+Gerbera - YCD 1,Flower,5,Medium,18,38,25,1,60,0.23,Beginner
+Gladiolus - KKL 1,Flower,5,Medium,18,38,25,1,60,0.23,Beginner
+Rose - Arka Parimala,Flower,5,Medium,18,38,25,1,60,0.23,Beginner
+Herbs (Tulasi) - Krishna Tulasi,Herb,4,Medium,18,36,22,2,45,0.23,Beginner
+Herbs (Coriander/Kothamalli) - CO 1,Herb,4,Medium,18,36,22,2,45,0.23,Beginner
+Herbs (Mint/Pudina) - Kosi,Herb,4,Medium,18,36,22,2,45,0.23,Beginner
+Herbs (Curry Leaf/Karuveppilai) - Senkaampu,Herb,4,Medium,18,36,22,2,45,0.23,Beginner
+Spices (Turmeric/Manjal) - CO 1,Spice,4,Medium,20,36,30,2,180,0.45,Intermediate
+Spices (Ginger/Inji) - Rio de Janeiro,Spice,4,Medium,20,36,30,2,180,0.45,Intermediate
+Tomato - PKM 1,Fruit Vegetable,6,Medium,20,38,33,1,70,0.98,Beginner
+Brinjal (Kathirikai) - CO 2,Fruit Vegetable,6,Medium,20,38,33,1,70,0.98,Beginner
+Chilli (Milagai) - K 2,Vegetable,6,Medium,20,38,33,1,70,0.98,Beginner
+Okra (Vendakkai) - CO 2,Vegetable,6,Medium,20,38,33,1,70,0.98,Beginner
+Capsicum - Pusa Deepti,Fruit Vegetable,6,Medium,20,38,33,1,70,0.98,Intermediate
+Amaranthus (Keerai) - CO 3,Leafy Green,5,Medium,18,36,25,5,40,0.34,Beginner
+Palak (Spinach) - Pusa Bharati,Leafy Green,5,Medium,18,36,25,5,40,0.34,Beginner
+Fenugreek (Vendhayam/Methi) - Pusa Kasuri,Leafy Green,5,Medium,18,36,25,5,40,0.34,Beginner
+Radish (Mullangi) - Pusa Chetki,Root Vegetable,5,Medium,18,36,25,5,40,0.34,Beginner
+Carrot - Nantes,Root Vegetable,5,Medium,18,36,25,5,40,0.34,Beginner
+Beetroot - Detroit Dark Red,Root Vegetable,5,Medium,18,36,25,5,40,0.34,Beginner
+Onion (Small Onion/Vengayam) - CO 2,Root and Bulb Vegetable,5,Medium,18,34,28,3,95,0.59,Intermediate
+Garlic (Poondu) - Yamuna Safed G 1,Root and Bulb Vegetable,5,Medium,18,34,28,3,95,0.59,Intermediate
+Cluster Bean (Kothavarangai) - Pusa Navbahar,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Cowpea (Karamani) - CO 2,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Lab Lab / Avarai - CO 2,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+French Bean - Pusa Parvati,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Cucumber (Vellarikkai) - Pusa Uday,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Bottle Gourd (Suraikkai) - Hybrid CO 1,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Ridge Gourd (Peerkangai) - CO 2,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Snake Gourd (Pudalangai) - CO 2,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Bitter Gourd (Pavakkai) - MDU 1,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Pumpkin (Poosanikai) - CO 2,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Ash Gourd (Neer Poosanikai) - CO 2,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Ribbed Gourd / Sponge Gourd - Pusa Chikni,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Peas - Arkel,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Broad Bean - Arka Supriya,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Sweet Potato (Sakkaraivalli) - CO 5,Root and Bulb Vegetable,5,Medium,18,34,28,3,95,0.59,Intermediate
+Potato - Kufri Chandramukhi,Root and Bulb Vegetable,5,Medium,18,34,28,3,95,0.59,Intermediate
+Colocasia (Seppankizhangu) - Sree Pallavi,Root and Bulb Vegetable,5,Medium,18,34,28,3,95,0.59,Intermediate
+Papaya - CO 2,Fruit,7,Medium,20,38,43,1,125,1.18,Intermediate
+Guava (Koyya) - Lucknow 49,Fruit,7,Medium,20,38,43,1,125,1.18,Intermediate
+Acid Lime / Lemon (Elumichai) - Sai Sharbati,Fruit,7,Medium,20,38,43,1,125,1.18,Intermediate
+Banana (Vazhai) - Rasthali,Fruit,7,Medium,20,38,43,1,125,1.18,Intermediate
+Strawberry - Winter Dawn,Fruit,7,Medium,20,38,43,1,125,1.18,Intermediate
+Mango (Dwarf/Container) - Mallika,Fruit,7,Medium,20,38,43,1,125,1.18,Intermediate
+Marigold - Pusa Narangi Gainda,Flower,6,Medium,18,38,28,1,65,0.24,Beginner
+Chrysanthemum - CO 2,Flower,6,Medium,18,38,28,1,65,0.24,Beginner
+Hibiscus (Sembaruthi) - CO 2 (Punnagai),Flower,6,Medium,18,38,28,1,65,0.24,Beginner
+Jasmine (Malli/Mullai) - CO 2,Flower,6,Medium,18,38,28,1,65,0.24,Beginner
+Gerbera - YCD 2,Flower,6,Medium,18,38,28,1,65,0.24,Beginner
+Gladiolus - American Beauty,Flower,6,Medium,18,38,28,1,65,0.24,Beginner
+Rose - Arka Swadesh,Flower,6,Medium,18,38,28,1,65,0.24,Beginner
+Herbs (Tulasi) - Rama Tulasi,Herb,5,Medium,18,36,25,2,50,0.24,Beginner
+Herbs (Coriander/Kothamalli) - CO 2,Herb,5,Medium,18,36,25,2,50,0.24,Beginner
+Herbs (Mint/Pudina) - MAS 1,Herb,5,Medium,18,36,25,2,50,0.24,Beginner
+Herbs (Curry Leaf/Karuveppilai) - DWD 1,Herb,5,Medium,18,36,25,2,60,0.29,Beginner
+Spices (Turmeric/Manjal) - CO 2,Spice,5,Medium,20,36,33,2,185,0.49,Intermediate
+Spices (Ginger/Inji) - Maran,Spice,5,Medium,20,36,33,2,185,0.49,Intermediate
+Tomato - Paiyur 1,Fruit Vegetable,5,Medium,20,38,30,1,75,1.06,Beginner
+Brinjal (Kathirikai) - MDU 1,Fruit Vegetable,5,Medium,20,38,30,1,75,1.06,Beginner
+Chilli (Milagai) - CO 1,Vegetable,5,Medium,20,38,30,1,75,1.06,Beginner
+Okra (Vendakkai) - CO 3,Vegetable,5,Medium,20,38,30,1,75,1.06,Beginner
+Capsicum - Arka Mohini,Fruit Vegetable,5,Medium,20,38,30,1,75,1.06,Intermediate
+Amaranthus (Keerai) - CO 4,Leafy Green,4,Medium,18,36,22,5,45,0.37,Beginner
+Palak (Spinach) - Pusa Jyoti,Leafy Green,4,Medium,18,36,22,5,45,0.37,Beginner
+Fenugreek (Vendhayam/Methi) - Hisar Sonali,Leafy Green,4,Medium,18,36,22,5,45,0.37,Beginner
+Radish (Mullangi) - Japanese White,Root Vegetable,4,Medium,18,36,22,5,45,0.37,Beginner
+Carrot - Pusa Kesar,Root Vegetable,4,Medium,18,36,22,5,45,0.37,Beginner
+Beetroot - Crimson Globe,Root Vegetable,4,Medium,18,36,22,5,45,0.37,Beginner
+Onion (Small Onion/Vengayam) - CO 3,Root and Bulb Vegetable,4,Medium,18,34,25,3,100,0.64,Intermediate
+Garlic (Poondu) - Yamuna Safed 2 (G 50),Root and Bulb Vegetable,4,Medium,18,34,25,3,100,0.64,Intermediate
+Cluster Bean (Kothavarangai) - Pusa Sadabahar,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Cowpea (Karamani) - CO 3,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Lab Lab / Avarai - CO 3,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+French Bean - Arka Komal,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Cucumber (Vellarikkai) - Pusa Sanyog,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Bottle Gourd (Suraikkai) - Pusa Summer Prolific Long,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Ridge Gourd (Peerkangai) - PKM 1,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Snake Gourd (Pudalangai) - PKM 1,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Bitter Gourd (Pavakkai) - COBgoH 1,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Pumpkin (Poosanikai) - Arka Suryamukhi,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Ash Gourd (Neer Poosanikai) - Hybrid CO 1,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Ribbed Gourd / Sponge Gourd - Pusa Supriya,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Peas - Pusa Pragati,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Sweet Potato (Sakkaraivalli) - Sree Bhadra,Root and Bulb Vegetable,4,Medium,18,34,25,3,100,0.64,Intermediate
+Potato - Kufri Lauvkar,Root and Bulb Vegetable,4,Medium,18,34,25,3,100,0.64,Intermediate
+Colocasia (Seppankizhangu) - Sree Kiran,Root and Bulb Vegetable,4,Medium,18,34,25,3,100,0.64,Intermediate
+Papaya - CO 3,Fruit,6,Medium,20,38,40,1,130,1.27,Intermediate
+Guava (Koyya) - Arka Amulya,Fruit,6,Medium,20,38,40,1,130,1.27,Intermediate
+Acid Lime / Lemon (Elumichai) - Vikram,Fruit,6,Medium,20,38,40,1,130,1.27,Intermediate
+Banana (Vazhai) - Nendran,Fruit,6,Medium,20,38,40,1,130,1.27,Intermediate
+Strawberry - Chandler,Fruit,6,Medium,20,38,40,1,130,1.27,Intermediate
+Mango (Dwarf/Container) - Neelum,Fruit,6,Medium,20,38,40,1,130,1.27,Intermediate
+Marigold - Pusa Basanti Gainda,Flower,5,Medium,18,38,25,1,70,0.27,Beginner
+Chrysanthemum - MDU 1,Flower,5,Medium,18,38,25,1,70,0.27,Beginner
+Hibiscus (Sembaruthi) - CO 3,Flower,5,Medium,18,38,25,1,70,0.27,Beginner
+Jasmine (Malli/Mullai) - Parimullai,Flower,5,Medium,18,38,25,1,70,0.27,Beginner
+Gerbera - Arka Anupama,Flower,5,Medium,18,38,25,1,70,0.27,Beginner
+Gladiolus - Friendship,Flower,5,Medium,18,38,25,1,70,0.27,Beginner
+Rose - Arka Ivory,Flower,5,Medium,18,38,25,1,70,0.27,Beginner
+Herbs (Tulasi) - Vana Tulasi,Herb,4,Medium,18,36,22,2,55,0.27,Beginner
+Herbs (Coriander/Kothamalli) - CO 3,Herb,4,Medium,18,36,22,2,55,0.27,Beginner
+Spices (Turmeric/Manjal) - CO 3,Spice,4,Medium,20,36,30,2,190,0.53,Intermediate
+Spices (Ginger/Inji) - IISR Varada,Spice,4,Medium,20,36,30,2,190,0.53,Intermediate
+Tomato - COTH 1,Fruit Vegetable,6,Medium,20,38,33,1,80,1.14,Beginner
+Brinjal (Kathirikai) - PKM 1,Fruit Vegetable,6,Medium,20,38,33,1,80,1.14,Beginner
+Chilli (Milagai) - CO 2,Vegetable,6,Medium,20,38,33,1,80,1.14,Beginner
+Okra (Vendakkai) - CO 4,Vegetable,6,Medium,20,38,33,1,80,1.14,Beginner
+Capsicum - Arka Gaurav,Fruit Vegetable,6,Medium,20,38,33,1,80,1.14,Intermediate
+Amaranthus (Keerai) - CO 5,Leafy Green,5,Medium,18,36,25,5,50,0.4,Beginner
+Palak (Spinach) - Pusa Harit,Leafy Green,5,Medium,18,36,25,5,50,0.4,Beginner
+Fenugreek (Vendhayam/Methi) - Hisar Mukta,Leafy Green,5,Medium,18,36,25,5,50,0.4,Beginner
+Radish (Mullangi) - Pusa Reshmi,Root Vegetable,5,Medium,18,36,25,5,50,0.4,Beginner
+Carrot - Pusa Yamdagni,Root Vegetable,5,Medium,18,36,25,5,50,0.4,Beginner
+Beetroot - Ruby Queen,Root Vegetable,5,Medium,18,36,25,5,50,0.4,Beginner
+Onion (Small Onion/Vengayam) - CO 4,Root and Bulb Vegetable,5,Medium,18,34,28,3,105,0.68,Intermediate
+Garlic (Poondu) - Yamuna Safed 4 (G 323),Root and Bulb Vegetable,5,Medium,18,34,28,3,105,0.68,Intermediate
+Cluster Bean (Kothavarangai) - HG 365,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Cowpea (Karamani) - CO 4,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Lab Lab / Avarai - CO 4,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+French Bean - Arka Anoop,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Cucumber (Vellarikkai) - Pant Khira 1,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Bottle Gourd (Suraikkai) - Pusa Hybrid 3,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Ridge Gourd (Peerkangai) - MDU 1,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Snake Gourd (Pudalangai) - MDU 1,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Bitter Gourd (Pavakkai) - Arka Harit,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Pumpkin (Poosanikai) - Arka Chandan,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Ash Gourd (Neer Poosanikai) - Pusa Ujjal,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Ribbed Gourd / Sponge Gourd - Pusa Sneha,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Peas - Arka Ajit,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Sweet Potato (Sakkaraivalli) - Sree Nandini,Root and Bulb Vegetable,5,Medium,18,34,28,3,105,0.68,Intermediate
+Potato - Kufri Badshah,Root and Bulb Vegetable,5,Medium,18,34,28,3,105,0.68,Intermediate
+Colocasia (Seppankizhangu) - Muktakeshi,Root and Bulb Vegetable,5,Medium,18,34,28,3,105,0.68,Intermediate
+Papaya - CO 4,Fruit,7,Medium,20,38,43,1,135,1.37,Intermediate
+Guava (Koyya) - Arka Mridula,Fruit,7,Medium,20,38,43,1,135,1.37,Intermediate
+Acid Lime / Lemon (Elumichai) - Pramalini,Fruit,7,Medium,20,38,43,1,135,1.37,Intermediate
+Banana (Vazhai) - Robusta,Fruit,7,Medium,20,38,43,1,135,1.37,Intermediate
+Strawberry - Festival,Fruit,7,Medium,20,38,43,1,135,1.37,Intermediate
+Mango (Dwarf/Container) - Banganapalli,Fruit,7,Medium,20,38,43,1,135,1.37,Intermediate
+Marigold - Arka Bangara,Flower,6,Medium,18,38,28,1,75,0.29,Beginner
+Chrysanthemum - Usha Kiran,Flower,6,Medium,18,38,28,1,75,0.29,Beginner
+Hibiscus (Sembaruthi) - Arka Amour,Flower,6,Medium,18,38,28,1,75,0.29,Beginner
+Jasmine (Malli/Mullai) - Ramanathapuram Gundumalli,Flower,6,Medium,18,38,28,1,75,0.29,Beginner
+Gerbera - Arka Nesara,Flower,6,Medium,18,38,28,1,75,0.29,Beginner
+Gladiolus - White Prosperity,Flower,6,Medium,18,38,28,1,75,0.29,Beginner
+Rose - Jawahar,Flower,6,Medium,18,38,28,1,75,0.29,Beginner
+Herbs (Tulasi) - Kapoor Tulsi,Herb,5,Medium,18,36,25,2,60,0.29,Beginner
+Herbs (Coriander/Kothamalli) - CO 4,Herb,5,Medium,18,36,25,2,60,0.29,Beginner
+Spices (Turmeric/Manjal) - BSR 1,Spice,5,Medium,20,36,33,2,195,0.57,Intermediate
+Spices (Ginger/Inji) - IISR Rejatha,Spice,5,Medium,20,36,33,2,195,0.57,Intermediate
+Tomato - COTH 2,Fruit Vegetable,5,Medium,20,38,30,1,65,0.9,Beginner
+Brinjal (Kathirikai) - PLR 1,Fruit Vegetable,5,Medium,20,38,30,1,65,0.9,Beginner
+Chilli (Milagai) - CO 3,Vegetable,5,Medium,20,38,30,1,65,0.9,Beginner
+Okra (Vendakkai) - COBH H 1,Vegetable,5,Medium,20,38,30,1,65,0.9,Beginner
+Capsicum - Arka Basant,Fruit Vegetable,5,Medium,20,38,30,1,65,0.9,Intermediate
+Amaranthus (Keerai) - CO 6,Leafy Green,4,Medium,18,36,22,5,35,0.32,Beginner
+Palak (Spinach) - All Green,Leafy Green,4,Medium,18,36,22,5,35,0.32,Beginner
+Fenugreek (Vendhayam/Methi) - Hisar Madhavi,Leafy Green,4,Medium,18,36,22,5,35,0.32,Beginner
+Radish (Mullangi) - Pusa Desi,Root Vegetable,4,Medium,18,36,22,5,35,0.32,Beginner
+Carrot - Pusa Rudhira,Root Vegetable,4,Medium,18,36,22,5,35,0.32,Beginner
+Beetroot - Crosby's Egyptian,Root Vegetable,4,Medium,18,36,22,5,35,0.32,Beginner
+Onion (Small Onion/Vengayam) - CO 5,Root and Bulb Vegetable,4,Medium,18,34,25,3,90,0.54,Intermediate
+Garlic (Poondu) - Yamuna Safed 5 (G 189),Root and Bulb Vegetable,4,Medium,18,34,25,3,90,0.54,Intermediate
+Cluster Bean (Kothavarangai) - HG 563,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Cowpea (Karamani) - CO 5,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Lab Lab / Avarai - CO 5,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+French Bean - Arka Suvidha,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Cucumber (Vellarikkai) - Pant Sankar Khira 1,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Bottle Gourd (Suraikkai) - Pusa Samridhi,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Ridge Gourd (Peerkangai) - Arka Sumeet,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Snake Gourd (Pudalangai) - PLR (SG) 1,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Bitter Gourd (Pavakkai) - Pusa Do Mousami,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Pumpkin (Poosanikai) - Pusa Vishwas,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Ash Gourd (Neer Poosanikai) - Kashi Ujawal,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Ribbed Gourd / Sponge Gourd - Azad Taroi 1,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Peas - Kashi Nandini,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Sweet Potato (Sakkaraivalli) - Sree Kanaka,Root and Bulb Vegetable,4,Medium,18,34,25,3,90,0.54,Intermediate
+Potato - Kufri Swarna,Root and Bulb Vegetable,4,Medium,18,34,25,3,90,0.54,Intermediate
+Colocasia (Seppankizhangu) - Telia,Root and Bulb Vegetable,4,Medium,18,34,25,3,90,0.54,Intermediate
+Papaya - CO 5,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Guava (Koyya) - Arka Kiran,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Acid Lime / Lemon (Elumichai) - Chakradhar,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Banana (Vazhai) - Grand Naine,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Strawberry - Camarosa,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Mango (Dwarf/Container) - Alphonso,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Marigold - Arka Agni,Flower,5,Medium,18,38,25,1,60,0.23,Beginner
+Chrysanthemum - Raja,Flower,5,Medium,18,38,25,1,60,0.23,Beginner
+Hibiscus (Sembaruthi) - Arka Shobha,Flower,5,Medium,18,38,25,1,60,0.23,Beginner
+Jasmine (Malli/Mullai) - Madurai Malli,Flower,5,Medium,18,38,25,1,60,0.23,Beginner
+Gladiolus - Tiger Flame,Flower,5,Medium,18,38,25,1,60,0.23,Beginner
+Rose - First Red,Flower,5,Medium,18,38,25,1,60,0.23,Beginner
+Herbs (Tulasi) - Amrita Tulsi,Herb,4,Medium,18,36,22,2,45,0.23,Beginner
+Herbs (Coriander/Kothamalli) - CO 5,Herb,4,Medium,18,36,22,2,45,0.23,Beginner
+Spices (Turmeric/Manjal) - BSR 2,Spice,4,Medium,20,36,30,2,180,0.45,Intermediate
+Spices (Ginger/Inji) - IISR Mahima,Spice,4,Medium,20,36,30,2,180,0.45,Intermediate
+Tomato - TNAU Tomato Hybrid CO 3,Fruit Vegetable,6,Medium,20,38,33,1,70,0.98,Beginner
+Brinjal (Kathirikai) - KKM 1,Fruit Vegetable,6,Medium,20,38,33,1,70,0.98,Beginner
+Chilli (Milagai) - CO 4,Vegetable,6,Medium,20,38,33,1,70,0.98,Beginner
+Okra (Vendakkai) - COBH H 3,Vegetable,6,Medium,20,38,33,1,70,0.98,Beginner
+Capsicum - Yolo Wonder,Fruit Vegetable,6,Medium,20,38,33,1,70,0.98,Intermediate
+Amaranthus (Keerai) - PLR 2,Leafy Green,5,Medium,18,36,25,5,40,0.34,Beginner
+Palak (Spinach) - Harit Shobha,Leafy Green,5,Medium,18,36,25,5,40,0.34,Beginner
+Fenugreek (Vendhayam/Methi) - Hisar Manohar,Leafy Green,5,Medium,18,36,25,5,40,0.34,Beginner
+Radish (Mullangi) - Pusa Himani,Root Vegetable,5,Medium,18,36,25,5,40,0.34,Beginner
+Carrot - Pusa Asita,Root Vegetable,5,Medium,18,36,25,5,40,0.34,Beginner
+Beetroot - Early Wonder,Root Vegetable,5,Medium,18,36,25,5,40,0.34,Beginner
+Onion (Small Onion/Vengayam) - CO (On) 5,Root and Bulb Vegetable,5,Medium,18,34,28,3,95,0.59,Intermediate
+Garlic (Poondu) - Agrifound Parvati,Root and Bulb Vegetable,5,Medium,18,34,28,3,95,0.59,Intermediate
+Cluster Bean (Kothavarangai) - Thar Bhadavi,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Cowpea (Karamani) - VBN 2,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Lab Lab / Avarai - CO 6,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+French Bean - TKD 1,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Cucumber (Vellarikkai) - Pant Parthenocarpic Khira 2,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Bottle Gourd (Suraikkai) - Pusa Sandesh,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Ridge Gourd (Peerkangai) - Arka Sujath,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Snake Gourd (Pudalangai) - COH 1,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Bitter Gourd (Pavakkai) - Pusa Vishesh,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Pumpkin (Poosanikai) - Pusa Vikas,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Ash Gourd (Neer Poosanikai) - PLR 1,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Ribbed Gourd / Sponge Gourd - Azad Taroi 2,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Peas - Kashi Uday,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Sweet Potato (Sakkaraivalli) - Kanjanghad,Root and Bulb Vegetable,5,Medium,18,34,28,3,95,0.59,Intermediate
+Potato - Kufri Pukhraj,Root and Bulb Vegetable,5,Medium,18,34,28,3,95,0.59,Intermediate
+Papaya - CO 6,Fruit,7,Medium,20,38,43,1,125,1.18,Intermediate
+Guava (Koyya) - Shweta,Fruit,7,Medium,20,38,43,1,125,1.18,Intermediate
+Acid Lime / Lemon (Elumichai) - Kagzi Lime,Fruit,7,Medium,20,38,43,1,125,1.18,Intermediate
+Banana (Vazhai) - Dwarf Cavendish,Fruit,7,Medium,20,38,43,1,125,1.18,Intermediate
+Mango (Dwarf/Container) - Imam Pasand,Fruit,7,Medium,20,38,43,1,125,1.18,Intermediate
+Marigold - Calcutta Marigold,Flower,6,Medium,18,38,28,1,75,0.29,Beginner
+Chrysanthemum - Vijay,Flower,6,Medium,18,38,28,1,65,0.24,Beginner
+Rose - Double Delight,Flower,6,Medium,18,38,28,1,65,0.24,Beginner
+Herbs (Coriander/Kothamalli) - CS 6,Herb,5,Medium,18,36,25,2,50,0.24,Beginner
+Spices (Turmeric/Manjal) - Erode Local,Spice,5,Medium,20,36,33,2,185,0.49,Intermediate
+Spices (Ginger/Inji) - Suprabha,Spice,5,Medium,20,36,33,2,185,0.49,Intermediate
+Tomato - Tomato Hybrid CO 4,Fruit Vegetable,5,Medium,20,38,30,1,75,1.06,Beginner
+Brinjal (Kathirikai) - PPI 1,Fruit Vegetable,5,Medium,20,38,30,1,75,1.06,Beginner
+Chilli (Milagai) - CO 5,Vegetable,5,Medium,20,38,30,1,75,1.06,Beginner
+Okra (Vendakkai) - Arka Anamika,Vegetable,5,Medium,20,38,30,1,75,1.06,Beginner
+Capsicum - Indra,Fruit Vegetable,5,Medium,20,38,30,1,75,1.06,Intermediate
+Amaranthus (Keerai) - Pusa Lal Chaulai,Leafy Green,4,Medium,18,36,22,5,45,0.37,Beginner
+Palak (Spinach) - Jobner Green,Leafy Green,4,Medium,18,36,22,5,45,0.37,Beginner
+Fenugreek (Vendhayam/Methi) - HM 219,Leafy Green,4,Medium,18,36,22,5,45,0.37,Beginner
+Radish (Mullangi) - Arka Nishant,Root Vegetable,4,Medium,18,36,22,5,45,0.37,Beginner
+Carrot - Pusa Vrishti,Root Vegetable,4,Medium,18,36,22,5,45,0.37,Beginner
+Beetroot - Red Ace,Root Vegetable,4,Medium,18,36,22,5,45,0.37,Beginner
+Onion (Small Onion/Vengayam) - MDU 1,Root and Bulb Vegetable,4,Medium,18,34,25,3,100,0.64,Intermediate
+Garlic (Poondu) - Bhima Purple,Root and Bulb Vegetable,4,Medium,18,34,25,3,100,0.64,Intermediate
+Cluster Bean (Kothavarangai) - RGC 936,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Cowpea (Karamani) - VBN 3,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Lab Lab / Avarai - Arka Jay,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+French Bean - YCD 1,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Cucumber (Vellarikkai) - Parthenocarpic Khira 3,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Bottle Gourd (Suraikkai) - Kashi Ganga,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Ridge Gourd (Peerkangai) - Pusa Nasdar,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Snake Gourd (Pudalangai) - Palayamkottai Local,Climber Vegetable,6,Medium,20,38,38,1,70,1.18,Intermediate
+Bitter Gourd (Pavakkai) - Pusa Hybrid 1,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Pumpkin (Poosanikai) - Pusa Hybrid 1,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Peas - Pant Uphar,Climber Vegetable,5,Medium,20,38,35,1,75,1.27,Intermediate
+Sweet Potato (Sakkaraivalli) - Vijay,Root and Bulb Vegetable,4,Medium,18,34,25,3,100,0.64,Intermediate
+Potato - Kufri Surya,Root and Bulb Vegetable,4,Medium,18,34,25,3,100,0.64,Intermediate
+Papaya - CO 7,Fruit,6,Medium,20,38,40,1,130,1.27,Intermediate
+Guava (Koyya) - Lalit,Fruit,6,Medium,20,38,40,1,130,1.27,Intermediate
+Acid Lime / Lemon (Elumichai) - Rangpur Lime,Fruit,6,Medium,20,38,40,1,130,1.27,Intermediate
+Banana (Vazhai) - Karpooravalli,Fruit,6,Medium,20,38,40,1,130,1.27,Intermediate
+Mango (Dwarf/Container) - Rumani,Fruit,6,Medium,20,38,40,1,130,1.27,Intermediate
+Chrysanthemum - Yellow Gold,Flower,5,Medium,18,38,25,1,70,0.27,Beginner
+Rose - Mr Lincoln,Flower,5,Medium,18,38,25,1,70,0.27,Beginner
+Herbs (Coriander/Kothamalli) - Sadhana,Herb,4,Medium,18,36,22,2,55,0.27,Beginner
+Spices (Turmeric/Manjal) - Salem Local,Spice,4,Medium,20,36,30,2,190,0.53,Intermediate
+Spices (Ginger/Inji) - Nadia,Spice,4,Medium,20,36,30,2,190,0.53,Intermediate
+Tomato - Arka Vikas,Fruit Vegetable,6,Medium,20,38,33,1,80,1.14,Beginner
+Brinjal (Kathirikai) - Annamalai,Fruit Vegetable,6,Medium,20,38,33,1,80,1.14,Beginner
+Chilli (Milagai) - PMK 1,Vegetable,6,Medium,20,38,33,1,80,1.14,Beginner
+Okra (Vendakkai) - Arka Abhay,Vegetable,6,Medium,20,38,33,1,80,1.14,Beginner
+Capsicum - Orobelle,Fruit Vegetable,6,Medium,20,38,33,1,80,1.14,Intermediate
+Amaranthus (Keerai) - Pusa Kirti,Leafy Green,5,Medium,18,36,25,5,50,0.4,Beginner
+Palak (Spinach) - Punjab Green,Leafy Green,5,Medium,18,36,25,5,50,0.4,Beginner
+Fenugreek (Vendhayam/Methi) - CO 1,Leafy Green,5,Medium,18,36,25,5,50,0.4,Beginner
+Radish (Mullangi) - Kashi Sweta,Root Vegetable,5,Medium,18,36,25,5,50,0.4,Beginner
+Carrot - Pusa Nayanjyoti,Root Vegetable,5,Medium,18,36,25,5,50,0.4,Beginner
+Beetroot - Pusa Beet,Root Vegetable,5,Medium,18,36,25,5,50,0.4,Beginner
+Onion (Small Onion/Vengayam) - Arka Kalyan,Root and Bulb Vegetable,5,Medium,18,34,28,3,105,0.68,Intermediate
+Garlic (Poondu) - Pant Lohit,Root and Bulb Vegetable,5,Medium,18,34,28,3,105,0.68,Intermediate
+Cluster Bean (Kothavarangai) - RGC 1002,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Cowpea (Karamani) - VBN 4,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Lab Lab / Avarai - Arka Vijay,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+French Bean - Premier,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Cucumber (Vellarikkai) - Japanese Long Green,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Bottle Gourd (Suraikkai) - Kashi Bahar,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Ridge Gourd (Peerkangai) - Pusa Nutan,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Bitter Gourd (Pavakkai) - Pusa Hybrid 2,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Pumpkin (Poosanikai) - Kashi Harit,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Peas - Pant Matar 2,Climber Vegetable,6,Medium,20,38,38,1,80,1.37,Intermediate
+Sweet Potato (Sakkaraivalli) - Gouri,Root and Bulb Vegetable,5,Medium,18,34,28,3,105,0.68,Intermediate
+Potato - Kufri Giridhari,Root and Bulb Vegetable,5,Medium,18,34,28,3,105,0.68,Intermediate
+Papaya - PKM 1,Fruit,7,Medium,20,38,43,1,135,1.37,Intermediate
+Guava (Koyya) - Sardar,Fruit,7,Medium,20,38,43,1,135,1.37,Intermediate
+Banana (Vazhai) - Monthan,Fruit,7,Medium,20,38,43,1,135,1.37,Intermediate
+Mango (Dwarf/Container) - PKM 1,Fruit,7,Medium,20,38,43,1,135,1.37,Intermediate
+Rose - Queen Elizabeth,Flower,6,Medium,18,38,28,1,75,0.29,Beginner
+Herbs (Coriander/Kothamalli) - Swati,Herb,5,Medium,18,36,25,2,60,0.29,Beginner
+Spices (Turmeric/Manjal) - Alleppey Supreme,Spice,5,Medium,20,36,33,2,195,0.57,Intermediate
+Spices (Ginger/Inji) - Himachal,Spice,5,Medium,20,36,33,2,195,0.57,Intermediate
+Tomato - Arka Abha,Fruit Vegetable,5,Medium,20,38,30,1,65,0.9,Beginner
+Brinjal (Kathirikai) - COBH 1,Fruit Vegetable,5,Medium,20,38,30,1,65,0.9,Beginner
+Chilli (Milagai) - PKM 1,Vegetable,5,Medium,20,38,30,1,65,0.9,Beginner
+Okra (Vendakkai) - Parbhani Kranti,Vegetable,5,Medium,20,38,30,1,65,0.9,Beginner
+Capsicum - Bomby,Fruit Vegetable,5,Medium,20,38,30,1,65,0.9,Intermediate
+Amaranthus (Keerai) - Pusa Kiran,Leafy Green,4,Medium,18,36,22,5,35,0.32,Beginner
+Palak (Spinach) - Pusa Palak,Leafy Green,5,Medium,18,36,25,5,40,0.34,Beginner
+Fenugreek (Vendhayam/Methi) - Rajendra Kranti,Leafy Green,4,Medium,18,36,22,5,35,0.32,Beginner
+Radish (Mullangi) - Kashi Hans,Root Vegetable,4,Medium,18,36,22,5,35,0.32,Beginner
+Carrot - New Kuroda,Root Vegetable,4,Medium,18,36,22,5,35,0.32,Beginner
+Onion (Small Onion/Vengayam) - Arka Niketan,Root and Bulb Vegetable,4,Medium,18,34,25,3,90,0.54,Intermediate
+Cowpea (Karamani) - Arka Garima,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Lab Lab / Avarai - HA 4,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+French Bean - Blue Lake,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Cucumber (Vellarikkai) - Poona Khira,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Bottle Gourd (Suraikkai) - NDBG 1 (N Rashmi),Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Ridge Gourd (Peerkangai) - Pant Torai 1,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Bitter Gourd (Pavakkai) - Kashi Urvasi,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Pumpkin (Poosanikai) - N Agrim,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Peas - Azad P 2,Climber Vegetable,5,Medium,20,38,35,1,65,1.08,Intermediate
+Sweet Potato (Sakkaraivalli) - Bhu Sona,Root and Bulb Vegetable,4,Medium,18,34,25,3,90,0.54,Intermediate
+Potato - Kufri Ashoka,Root and Bulb Vegetable,4,Medium,18,34,25,3,90,0.54,Intermediate
+Papaya - PKM 2,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Guava (Koyya) - Allahabad Surkha,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Banana (Vazhai) - Red Banana,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Mango (Dwarf/Container) - Arka Aruna,Fruit,6,Medium,20,38,40,1,120,1.08,Intermediate
+Spices (Turmeric/Manjal) - IISR Prathibha,Spice,4,Medium,20,36,30,2,180,0.45,Intermediate
+Tomato - Arka Abhijit,Fruit Vegetable,6,Medium,20,38,33,1,70,0.98,Beginner
+Brinjal (Kathirikai) - COBH 2,Fruit Vegetable,6,Medium,20,38,33,1,70,0.98,Beginner
+Chilli (Milagai) - MDU 1,Vegetable,6,Medium,20,38,33,1,70,0.98,Beginner
+Okra (Vendakkai) - Varsha Uphar,Vegetable,6,Medium,20,38,33,1,70,0.98,Beginner
+Capsicum - Green Gold,Fruit Vegetable,6,Medium,20,38,33,1,70,0.98,Intermediate
+Amaranthus (Keerai) - Arka Arunima,Leafy Green,5,Medium,18,36,25,5,40,0.34,Beginner
