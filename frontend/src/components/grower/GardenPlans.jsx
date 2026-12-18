@@ -1,3 +1,4 @@
+
 import {
   Sprout,
   CalendarDays,
@@ -5,8 +6,11 @@ import {
   Maximize,
   ArrowRight,
   Plus,
-  Layers
+  Layers,
+  Leaf
 } from "lucide-react";
+
+import "../../styles/grower/garden-plans.css";
 
 
 export default function GardenPlans({
@@ -17,154 +21,340 @@ export default function GardenPlans({
 }) {
 
   return (
-    <section className="gn-panel">
 
-      <div className="gn-section-heading">
+    <section className="gn-panel gn-saved-plans">
+
+
+      {/* ==================================
+          SECTION HEADING
+      ================================== */}
+
+      <div className="gn-saved-plans-heading">
 
         <div>
 
           <p className="gn-eyebrow">
+
             YOUR GARDEN COLLECTION
+
           </p>
 
           <h2>Saved Garden Plans</h2>
 
           <p className="gn-muted">
+
             Manage all your personalized farming plans.
+
           </p>
 
         </div>
 
         <button
-          className="gn-primary-btn"
+
+          type="button"
+
+          className="gn-primary-btn gn-new-plan-btn"
+
           onClick={onCreatePlan}
+
         >
+
           <Plus size={18} />
+
           New Garden Plan
+
         </button>
 
       </div>
 
+
+      {/* ==================================
+          EMPTY STATE
+      ================================== */}
+
       {!plans.length && (
 
-        <div className="gn-empty">
+        <div className="gn-saved-plans-empty">
 
-          <Layers size={48} />
+          <div className="gn-saved-empty-icon">
+
+            <Layers size={36} />
+
+          </div>
 
           <h3>No garden plans yet</h3>
 
           <p>Create your first AI garden plan.</p>
 
+          <button
+
+            type="button"
+
+            className="gn-primary-btn"
+
+            onClick={onCreatePlan}
+
+          >
+
+            <Plus size={17} />
+
+            Create Garden Plan
+
+          </button>
+
         </div>
 
       )}
 
-      <div className="gn-garden-grid">
 
-        {plans.map(plan => {
+      {/* ==================================
+          SAVED GARDEN PLANS GRID
+      ================================== */}
 
-          const plants = activePlants.filter(
-            plant =>
-              plant.plan_id === plan.firebase_plan_id
-          );
+      {plans.length > 0 && (
 
-          return (
+        <div className="gn-saved-plans-grid">
 
-            <article
-              className="gn-garden-plan-card"
-              key={plan.firebase_plan_id}
-            >
+          {plans.map(plan => {
 
-              <div className="gn-garden-card-icon">
-                <Sprout size={32} />
-              </div>
 
-              <span className="gn-tag">
-                {plan.garden_type || "Garden"}
-              </span>
+            // Find plants belonging to this garden
 
-              <h3>
-                {plan.garden_name || "My Garden"}
-              </h3>
+            const plants = activePlants.filter(
 
-              <div className="gn-garden-detail">
+              plant =>
+                plant.plan_id === plan.firebase_plan_id
 
-                <MapPin size={17} />
+            );
 
-                {plan.inputs?.location || "Unknown location"}
 
-              </div>
+            // Calculate total growing plants
 
-              <div className="gn-garden-detail">
+            const growingPlants = plants.reduce(
 
-                <Maximize size={17} />
+              (sum, plant) =>
+                sum + Number(plant.quantity || 0),
 
-                {plan.space_analysis
-                  ?.usable_farming_area_sqft ?? 0} sq.ft
+              0
 
-              </div>
+            );
 
-              <div className="gn-garden-detail">
 
-                <CalendarDays size={17} />
+            // Calculate recommended crops
 
-                {plan.created_at
-                  ? new Date(
-                      plan.created_at
-                    ).toLocaleDateString("en-IN")
-                  : "Date unavailable"}
+            const recommendedCrops =
+              plan.crop_recommendations?.length || 0;
 
-              </div>
 
-              <div className="gn-garden-mini-stats">
+            // Format garden location
 
-                <div>
+            const gardenLocation = [
 
-                  <strong>
-                    {plan.crop_recommendations?.length || 0}
-                  </strong>
+              plan.inputs?.location ||
+              plan.weather_analysis?.city ||
+              "Unknown location",
 
-                  <span>Recommended crops</span>
+              plan.inputs?.state,
 
-                </div>
+              plan.inputs?.country
 
-                <div>
+            ]
+              .filter(Boolean)
+              .join(", ");
 
-                  <strong>
-                    {plants.reduce(
-                      (sum, plant) =>
-                        sum + Number(plant.quantity || 0),
-                      0
-                    )}
-                  </strong>
 
-                  <span>Growing plants</span>
+            // Format garden area
 
-                </div>
+            const gardenArea = Number(
 
-              </div>
+              plan.space_analysis
+                ?.usable_farming_area_sqft ?? 0
 
-              <button
-                className="gn-primary-btn"
-                onClick={() =>
-                  onOpenPlan(plan.firebase_plan_id)
-                }
+            ).toLocaleString("en-IN", {
+
+              maximumFractionDigits: 2
+
+            });
+
+
+            // Format creation date
+
+            const createdDate = plan.created_at
+
+              ? new Date(
+                  plan.created_at
+                ).toLocaleDateString("en-IN", {
+
+                  day: "numeric",
+
+                  month: "short",
+
+                  year: "numeric"
+
+                })
+
+              : "Date unavailable";
+
+
+            return (
+
+              <article
+
+                className="gn-saved-plan-card"
+
+                key={plan.firebase_plan_id}
+
               >
 
-                View Garden Plan
 
-                <ArrowRight size={17} />
+                {/* ==========================
+                    CARD HEADER
+                ========================== */}
 
-              </button>
+                <div className="gn-saved-plan-header">
 
-            </article>
+                  <div className="gn-saved-plan-icon">
 
-          );
+                    <Sprout size={27} />
 
-        })}
+                  </div>
 
-      </div>
+                  <span className="gn-saved-plan-type">
+
+                    {plan.garden_type || "Garden"}
+
+                  </span>
+
+                </div>
+
+
+                {/* ==========================
+                    GARDEN NAME
+                ========================== */}
+
+                <h3 className="gn-saved-plan-name">
+
+                  {plan.garden_name || "My Garden"}
+
+                </h3>
+
+
+                {/* ==========================
+                    GARDEN INFORMATION
+                ========================== */}
+
+                <div className="gn-saved-plan-details">
+
+
+                  <div className="gn-saved-plan-detail">
+
+                    <MapPin size={17} />
+
+                    <span>{gardenLocation}</span>
+
+                  </div>
+
+
+                  <div className="gn-saved-plan-detail">
+
+                    <Maximize size={17} />
+
+                    <span>{gardenArea} sq.ft</span>
+
+                  </div>
+
+
+                  <div className="gn-saved-plan-detail">
+
+                    <CalendarDays size={17} />
+
+                    <span>{createdDate}</span>
+
+                  </div>
+
+                </div>
+
+
+                {/* ==========================
+                    DIVIDER
+                ========================== */}
+
+                <div className="gn-saved-plan-divider" />
+
+
+                {/* ==========================
+                    GARDEN STATISTICS
+                ========================== */}
+
+                <div className="gn-saved-plan-stats">
+
+
+                  <div className="gn-saved-plan-stat">
+
+                    <Leaf size={19} />
+
+                    <strong>
+
+                      {recommendedCrops}
+
+                    </strong>
+
+                    <span>Recommended crops</span>
+
+                  </div>
+
+
+                  <div className="gn-saved-plan-stat">
+
+                    <Sprout size={19} />
+
+                    <strong>
+
+                      {growingPlants}
+
+                    </strong>
+
+                    <span>Growing plants</span>
+
+                  </div>
+
+                </div>
+
+
+                {/* ==========================
+                    OPEN GARDEN PLAN
+                ========================== */}
+
+                <button
+
+                  type="button"
+
+                  className="gn-saved-plan-view-btn"
+
+                  onClick={() =>
+                    onOpenPlan(plan.firebase_plan_id)
+                  }
+
+                >
+
+                  <span>View Garden Plan</span>
+
+                  <ArrowRight size={17} />
+
+                </button>
+
+              </article>
+
+            );
+
+          })}
+
+        </div>
+
+      )}
 
     </section>
+
   );
+
 }

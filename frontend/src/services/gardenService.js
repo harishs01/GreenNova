@@ -1,8 +1,11 @@
+
 import api from "./api";
 import { auth } from "../config/firebase";
 
 
+// ==========================================
 // GET FIREBASE AUTH TOKEN
+// ==========================================
 
 const getAuthToken = async () => {
 
@@ -16,7 +19,9 @@ const getAuthToken = async () => {
 };
 
 
+// ==========================================
 // 1. ADD SELECTED PLANT TO MY GARDEN
+// ==========================================
 
 export const addPlantToGarden = async (values) => {
 
@@ -45,7 +50,9 @@ export const addPlantToGarden = async (values) => {
 };
 
 
+// ==========================================
 // 2. GET ALL GARDEN PLANTS
+// ==========================================
 
 export const getGardenPlants = async () => {
 
@@ -65,7 +72,9 @@ export const getGardenPlants = async () => {
 };
 
 
+// ==========================================
 // 3. MARK PLANT AS HARVESTED
+// ==========================================
 
 export const harvestPlant = async (
   plantId,
@@ -91,7 +100,9 @@ export const harvestPlant = async (
 };
 
 
+// ==========================================
 // 4. REMOVE PLANT FROM GARDEN
+// ==========================================
 
 export const removePlant = async (plantId) => {
 
@@ -99,6 +110,80 @@ export const removePlant = async (plantId) => {
 
   const response = await api.delete(
     `/garden-plants/${encodeURIComponent(plantId)}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      timeout: 30000,
+    }
+  );
+
+  return response.data;
+};
+
+
+// ==========================================
+// 5. MARK PLANT AS WATERED
+// ==========================================
+
+export const markPlantAsWatered = async (
+  plantId,
+  expectedUserId
+) => {
+
+  if (!plantId) {
+    throw new Error("Plant ID is required");
+  }
+
+  const user = auth.currentUser;
+
+  if (!user) {
+    throw new Error("User not authenticated");
+  }
+
+  if (expectedUserId && user.uid !== expectedUserId) {
+    throw new Error("Notification ownership mismatch");
+  }
+
+  const token = await user.getIdToken();
+
+  // Recheck authentication after retrieving token
+
+  if (auth.currentUser?.uid !== user.uid) {
+    throw new Error("Authentication state changed");
+  }
+
+  const response = await api.patch(
+    `/garden-plants/${encodeURIComponent(plantId)}/water`,
+    null,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      timeout: 30000,
+    }
+  );
+
+  return response.data;
+};
+
+
+// ==========================================
+// 6. GET PLANT IRRIGATION HISTORY
+// ==========================================
+
+export const getPlantIrrigationHistory = async (
+  plantId
+) => {
+
+  if (!plantId) {
+    throw new Error("Plant ID is required");
+  }
+
+  const token = await getAuthToken();
+
+  const response = await api.get(
+    `/garden-plants/${encodeURIComponent(plantId)}/irrigation`,
     {
       headers: {
         Authorization: `Bearer ${token}`,

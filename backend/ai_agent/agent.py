@@ -121,29 +121,23 @@ class UrbanFarmingAgent:
         length_ft: float,
         width_ft: float,
         sunlight_hrs: float,
-        location: str,
+        location_id: str,
         budget_inr: float,
         water_availability: str,
         experience: str
     ) -> dict:
 
-        # ==========================================
-        # 1. IMAGE AND SPACE ANALYSIS
-        # OpenCV + YOLOv8
-        # ==========================================
+        # 1. Weather & Environmental Analysis
+
+        weather_info = get_live_weather(location_id)
+
+        # 2. Image & Space Analysis
 
         space_info = self.vision.analyze_image(
             image_path,
             length_ft,
             width_ft
         )
-
-        # ==========================================
-        # 2. WEATHER AND ENVIRONMENTAL ANALYSIS
-        # Open-Meteo API
-        # ==========================================
-
-        weather_info = get_live_weather(location)
 
         # ==========================================
         # 3. ML CROP RECOMMENDATION

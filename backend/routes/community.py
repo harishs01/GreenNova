@@ -24,7 +24,6 @@ from schemas.community import (
 from schemas.community import (
     CreateProjectRequest,
     UpdateProjectRequest
-   
 )
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -33,7 +32,6 @@ from schemas.community import (
     RecordProjectSaleRequest,
     UpdateSettlementRequest
 )
-
 from decimal import Decimal, ROUND_HALF_UP
 
 router = APIRouter(

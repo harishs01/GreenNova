@@ -1,0 +1,457 @@
+
+/* ==========================================
+   SAVED GARDEN PLANS SECTION
+========================================== */
+
+.gn-saved-plans {
+  min-width: 0;
+}
+
+.gn-saved-plans-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.gn-saved-plans-heading h2 {
+  margin: 8px 0 10px;
+  color: #263d2c;
+}
+
+.gn-saved-plans-heading .gn-muted {
+  margin: 0;
+}
+
+.gn-saved-plans .gn-new-plan-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+
+/* ==========================================
+   RESPONSIVE SAVED PLANS GRID
+========================================== */
+
+.gn-saved-plans-grid {
+  display: grid;
+
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 285px), 1fr)
+  );
+
+  gap: 22px;
+  align-items: stretch;
+}
+
+
+/* ==========================================
+   INDIVIDUAL GARDEN CARD
+========================================== */
+
+.gn-saved-plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-width: 0;
+  width: 100%;
+  padding: 22px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #dce7d7;
+  border-radius: 18px;
+
+  box-shadow:
+    0 4px 16px rgba(35, 70, 40, 0.05);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.gn-saved-plan-card:hover {
+  transform: translateY(-3px);
+
+  border-color: #b9cdb2;
+
+  box-shadow:
+    0 10px 25px rgba(35, 70, 40, 0.10);
+}
+
+
+/* ==========================================
+   CARD HEADER
+========================================== */
+
+.gn-saved-plan-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gn-saved-plan-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+
+  flex-shrink: 0;
+
+  background: #e8f1e1;
+  color: #426747;
+
+  border-radius: 14px;
+}
+
+.gn-saved-plan-type {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 6px 12px;
+
+  background: #edf3e8;
+  color: #426747;
+
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  white-space: nowrap;
+}
+
+
+/* ==========================================
+   GARDEN NAME
+========================================== */
+
+.gn-saved-plan-card .gn-saved-plan-name {
+  margin: 0;
+
+  color: #263d2c;
+
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.3;
+
+  text-transform: capitalize;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   GARDEN INFORMATION
+========================================== */
+
+.gn-saved-plan-details {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.gn-saved-plan-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  min-width: 0;
+
+  color: #647568;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.gn-saved-plan-detail svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #648858;
+}
+
+.gn-saved-plan-detail span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   DIVIDER
+========================================== */
+
+.gn-saved-plan-divider {
+  width: 100%;
+  height: 1px;
+
+  background: #e3e9df;
+
+  margin-top: auto;
+}
+
+
+/* ==========================================
+   GARDEN STATISTICS
+========================================== */
+
+.gn-saved-plan-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.gn-saved-plan-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  gap: 7px;
+  padding: 15px 12px;
+
+  min-width: 0;
+
+  background: #f1f6ed;
+
+  border: 1px solid #e5eddf;
+  border-radius: 12px;
+}
+
+.gn-saved-plan-stat svg {
+  color: #648858;
+  flex-shrink: 0;
+}
+
+.gn-saved-plan-stat strong {
+  display: block;
+
+  color: #345d3d;
+
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.gn-saved-plan-stat span {
+  display: block;
+
+  color: #728073;
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   VIEW GARDEN PLAN BUTTON
+========================================== */
+
+.gn-saved-plan-view-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: 100%;
+
+  padding: 13px 15px;
+
+  background: #36523b;
+  color: #ffffff;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.gn-saved-plan-view-btn svg {
+  flex-shrink: 0;
+
+  transition: transform 0.2s ease;
+}
+
+.gn-saved-plan-view-btn:hover {
+  background: #27432e;
+
+  box-shadow:
+    0 4px 12px rgba(35, 70, 40, 0.12);
+}
+
+.gn-saved-plan-view-btn:hover svg {
+  transform: translateX(3px);
+}
+
+.gn-saved-plan-view-btn:focus-visible {
+  outline: 2px solid #648858;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.gn-saved-plans-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  padding: 50px 20px;
+
+  text-align: center;
+
+  background: #f8fbf5;
+
+  border: 1px dashed #cdddc8;
+  border-radius: 16px;
+}
+
+.gn-saved-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 76px;
+  height: 76px;
+
+  background: #e8f1e1;
+  color: #426747;
+
+  border-radius: 22px;
+}
+
+.gn-saved-plans-empty h3 {
+  margin: 0;
+  color: #263d2c;
+  font-size: 22px;
+}
+
+.gn-saved-plans-empty p {
+  margin: 0 0 8px;
+  color: #728073;
+  font-size: 14px;
+}
+
+.gn-saved-plans-empty .gn-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+  .gn-saved-plans-grid {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 250px), 1fr)
+    );
+
+    gap: 16px;
+  }
+
+  .gn-saved-plan-card {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .gn-saved-plan-card .gn-saved-plan-name {
+    font-size: 21px;
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 480px) {
+
+  .gn-saved-plans-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gn-saved-plans-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .gn-saved-plans .gn-new-plan-btn {
+    width: 100%;
+  }
+
+  .gn-saved-plan-card {
+    padding: 16px;
+  }
+
+  .gn-saved-plan-stat {
+    padding: 12px;
+  }
+
+  .gn-saved-plan-stat strong {
+    font-size: 24px;
+  }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gn-saved-plan-card,
+  .gn-saved-plan-view-btn,
+  .gn-saved-plan-view-btn svg {
+    transition: none;
+  }
+
+  .gn-saved-plan-card:hover,
+  .gn-saved-plan-view-btn:hover svg {
+    transform: none;
+  }
+
+}

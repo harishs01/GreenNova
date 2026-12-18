@@ -1,3 +1,4 @@
+
 import {
   Leaf,
   LayoutDashboard,
@@ -9,6 +10,7 @@ import {
   BookOpen,
   History,
   Users,
+  CloudSun,
   LogOut
 } from "lucide-react";
 
@@ -48,6 +50,14 @@ export default function GrowerSidebar({
       icon: Flower2
     },
 
+    // LIVE WEATHER DASHBOARD
+
+    {
+      id: "weather",
+      label: "Garden Weather",
+      icon: CloudSun
+    },
+
     {
       id: "disease",
       label: "Plant Health Scanner",
@@ -77,6 +87,8 @@ export default function GrowerSidebar({
       label: "Harvest History",
       icon: History
     },
+
+    // COMMUNITY DASHBOARD
 
     {
       id: "community",

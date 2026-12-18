@@ -1,6 +1,8 @@
+
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import ImageUpload from "./ImageUpload";
+import LocationSelector from "../LocationSelector";
 
 export default function FarmingForm({ onSubmit, loading }) {
 
@@ -11,7 +13,7 @@ export default function FarmingForm({ onSubmit, loading }) {
     length_ft: "",
     width_ft: "",
     sunlight_hrs: 6,
-    location: "",
+    location_id: "",
     budget_inr: "",
     water_availability: "Medium",
     experience: "Beginner",
@@ -30,6 +32,8 @@ export default function FarmingForm({ onSubmit, loading }) {
 
     e.preventDefault();
 
+    if (loading) return;
+
     if (!form.image) {
       setError("Please upload your growing space image.");
       return;
@@ -40,8 +44,8 @@ export default function FarmingForm({ onSubmit, loading }) {
       return;
     }
 
-    if (!form.location.trim()) {
-      setError("Please enter your city.");
+    if (!form.location_id.trim()) {
+      setError("Please select your garden state and city.");
       return;
     }
 
@@ -50,7 +54,7 @@ export default function FarmingForm({ onSubmit, loading }) {
     onSubmit({
       ...form,
       garden_name: form.garden_name.trim(),
-      location: form.location.trim()
+      location_id: form.location_id.trim()
     });
   }
 
@@ -179,22 +183,25 @@ export default function FarmingForm({ onSubmit, loading }) {
 
         </label>
 
+
+        {/* ======================================
+            GARDEN LOCATION SELECTOR
+        ====================================== */}
+
+        <LocationSelector
+          value={form.location_id}
+          onChange={locationId =>
+            update("location_id", locationId)
+          }
+          disabled={loading}
+        />
+
+
+        {/* ======================================
+            FARMING REQUIREMENTS
+        ====================================== */}
+
         <div className="gn-form-grid">
-
-          <label>
-            City / Location
-
-            <input
-              type="text"
-              placeholder="Chennai"
-              value={form.location}
-              onChange={e =>
-                update("location", e.target.value)
-              }
-              required
-            />
-
-          </label>
 
           <label>
             Available budget (₹)
