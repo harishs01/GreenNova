@@ -1,15 +1,21 @@
+
 import json
 import logging
+import argparse
 
 from datetime import datetime, timezone
 from time import perf_counter
 
-from apscheduler.schedulers.blocking import (
-    BlockingScheduler
-)
+from apscheduler.schedulers.blocking import BlockingScheduler
+
+from firebase_config import db
 
 from services.irrigation_scan_service import (
     scan_all_growing_plants
+)
+
+from services.irrigation_notification_service import (
+    send_notification_to_user
 )
 
 from services.weather_alert_service import (
@@ -38,6 +44,104 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger(__name__)
+
+
+# ==========================================
+# TEST MODE - Immediate notification
+# ==========================================
+
+def send_test_notification(plant_id):
+
+    print("\n" + "=" * 60)
+    print("AGRILOOP AI - TEST NOTIFICATION")
+    print("=" * 60)
+
+    try:
+
+        plant_doc = db.collection(
+            "garden_plants"
+        ).document(plant_id).get()
+
+        if not plant_doc.exists:
+
+            print("ERROR: Plant not found.")
+            return
+
+        plant = plant_doc.to_dict()
+
+        user_id = plant.get("user_id")
+
+        crop_name = plant.get(
+            "crop_name",
+            "Your plant"
+        )
+
+        if not user_id:
+
+            print("ERROR: User ID not found.")
+            return
+
+        print("Plant:", crop_name)
+        print("Sending test notification...")
+
+        result = send_notification_to_user(
+
+            uid=user_id,
+
+            title=f"💧 GreenNova Test - {crop_name}",
+
+            body=(
+                "This is a test irrigation reminder. "
+                "Your GreenNova notification system "
+                "is being tested."
+            ),
+
+            data={
+
+                "type": "test",
+
+                "plant_id": plant_id,
+
+                "crop_name": crop_name,
+
+                "user_id": user_id,
+
+                "notification_sent_at":
+                    datetime.now(
+                        timezone.utc
+                    ).isoformat()
+
+            }
+
+        )
+
+        print("\nNOTIFICATION RESULT")
+
+        print(
+            json.dumps(
+                result,
+                indent=4,
+                default=str,
+                ensure_ascii=False
+            )
+        )
+
+        if result.get("success_count", 0) > 0:
+
+            print("\nFCM accepted the test notification!")
+
+        else:
+
+            print("\nNotification sending failed.")
+            print("Check FCM token and permissions.")
+
+    except Exception:
+
+        logger.exception(
+            "Test notification failed"
+        )
+
+    print("=" * 60)
 
 
 # ==========================================
@@ -128,14 +232,22 @@ def run_notification_scan():
     # 3. Weather cache statistics
     # ======================================
 
-    print("\n--- WEATHER CACHE STATISTICS ---")
+    try:
 
-    print(
-        json.dumps(
-            get_weather_cache_stats(),
-            indent=4
+        print("\n--- WEATHER CACHE STATISTICS ---")
+
+        print(
+            json.dumps(
+                get_weather_cache_stats(),
+                indent=4
+            )
         )
-    )
+
+    except Exception:
+
+        logger.exception(
+            "Weather cache statistics failed"
+        )
 
 
     # ======================================
@@ -155,7 +267,7 @@ def run_notification_scan():
 
 
 # ==========================================
-# Start scheduler
+# Start normal scheduler
 # ==========================================
 
 def start_scheduler():
@@ -205,6 +317,28 @@ def start_scheduler():
         print("\nScheduler stopped successfully.")
 
 
+# ==========================================
+# Main entry point
+# ==========================================
+
 if __name__ == "__main__":
 
-    start_scheduler()
+    parser = argparse.ArgumentParser(
+        description="GreenNova Notification Scheduler"
+    )
+
+    parser.add_argument(
+        "--test",
+        metavar="PLANT_ID",
+        help="Send an immediate test notification"
+    )
+
+    args = parser.parse_args()
+
+    if args.test:
+
+        send_test_notification(args.test)
+
+    else:
+
+        start_scheduler()
