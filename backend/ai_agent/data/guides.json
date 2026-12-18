@@ -204,5 +204,575 @@
     "risk_analysis": [
       "Needs at least 5 hours of sun to produce strong aroma oils."
     ]
+  },
+  "Capsicum": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Raise seedlings and transplant after several true leaves; stake fruiting stems."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use mature compost and balanced vegetable fertilizer at label rates.",
+    "pest_control": "Inspect for aphids, thrips and mites.",
+    "risk_analysis": [
+      "Heat can reduce fruit set; avoid waterlogging."
+    ]
+  },
+  "Carrot": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow thinly in deep, stone-free loose soil; thin seedlings; harvest when roots reach usable size."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use mature compost before sowing; avoid fresh manure and excess nitrogen.",
+    "pest_control": "Inspect for leaf damage and root pests; use insect mesh if needed.",
+    "risk_analysis": [
+      "Compaction and irregular moisture can deform or split roots."
+    ]
+  },
+  "Beetroot": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow seed clusters; thin seedlings and harvest roots at desired size."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use mature compost and avoid excessive nitrogen.",
+    "pest_control": "Inspect for leaf miners and leaf spots.",
+    "risk_analysis": [
+      "Crowding and dry soil reduce root quality."
+    ]
+  },
+  "Onion (Small Onion/Vengayam)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant sets or seedlings in loose soil with bulb neck exposed as it grows; harvest when tops naturally dry."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Feed lightly during leaf growth; stop heavy feeding as bulbs mature.",
+    "pest_control": "Check for thrips and bulb rot.",
+    "risk_analysis": [
+      "Day length affects bulbing; reduce watering near maturity."
+    ]
+  },
+  "Garlic (Poondu)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant healthy cloves pointed end up; harvest when lower leaves yellow."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use mature compost and moderate feeding early in growth.",
+    "pest_control": "Inspect for thrips and fungal rot.",
+    "risk_analysis": [
+      "Warm conditions may limit bulbing; avoid wet soil near harvest."
+    ]
+  },
+  "Cluster Bean (Kothavarangai)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow seeds in a sunny container; thin and harvest tender pods."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use modest compost; avoid excessive nitrogen.",
+    "pest_control": "Check for aphids and pod borers.",
+    "risk_analysis": [
+      "Waterlogging and crowding reduce growth."
+    ]
+  },
+  "Cowpea (Karamani)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow seeds; provide support for climbing types; pick tender pods or mature dry seeds."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use modest compost; avoid excessive nitrogen.",
+    "pest_control": "Inspect for aphids and pod borers.",
+    "risk_analysis": [
+      "Heat and drought during flowering can reduce yield."
+    ]
+  },
+  "Lab Lab / Avarai": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow and provide a strong trellis for climbing types; pick tender pods."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use modest compost; avoid excessive nitrogen.",
+    "pest_control": "Inspect for aphids and pod borers.",
+    "risk_analysis": [
+      "Do not eat raw mature beans; cook thoroughly."
+    ]
+  },
+  "French Bean": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow; support climbing varieties and pick tender pods regularly."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use mature compost with modest nitrogen.",
+    "pest_control": "Inspect for aphids, rust and leaf spots.",
+    "risk_analysis": [
+      "High heat can reduce pod set; avoid soggy soil."
+    ]
+  },
+  "Cucumber (Vellarikkai)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow or transplant young seedlings; provide trellis and pollinator access where needed."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Feed with compost and balanced vegetable fertilizer during fruiting.",
+    "pest_control": "Inspect for mites, beetles and mildew.",
+    "risk_analysis": [
+      "Irregular watering and poor pollination can reduce fruit quality."
+    ]
+  },
+  "Bottle Gourd (Suraikkai)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow in a large container; train onto a sturdy trellis; harvest tender fruit."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Feed with mature compost and balanced fertilizer during fruiting.",
+    "pest_control": "Inspect for fruit flies and mildew; remove damaged fruits.",
+    "risk_analysis": [
+      "Heavy vines need strong support; never consume unusually bitter bottle gourd."
+    ]
+  },
+  "Ridge Gourd (Peerkangai)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow and train vines on a sturdy trellis; pick young ridged fruits."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Feed with mature compost and balanced fertilizer.",
+    "pest_control": "Inspect for fruit flies and mildew.",
+    "risk_analysis": [
+      "Overmature fruits become fibrous; support vines securely."
+    ]
+  },
+  "Snake Gourd (Pudalangai)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow and train on a high trellis with room for hanging fruit."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Feed with mature compost and balanced fertilizer.",
+    "pest_control": "Inspect for fruit flies and leaf disease.",
+    "risk_analysis": [
+      "Long fruits and vines require substantial space and support."
+    ]
+  },
+  "Bitter Gourd (Pavakkai)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow and train vines on a trellis; harvest immature green fruits."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Feed with mature compost and balanced fertilizer.",
+    "pest_control": "Inspect for fruit flies and mildew.",
+    "risk_analysis": [
+      "Poor pollination reduces fruit set; avoid waterlogging."
+    ]
+  },
+  "Pumpkin (Poosanikai)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow in a large container; allow ample vine space and support fruits if elevated."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Feed with compost and balanced fertilizer during growth.",
+    "pest_control": "Inspect for mildew and fruit pests.",
+    "risk_analysis": [
+      "Heavy fruits and spreading vines may be unsuitable for small balconies."
+    ]
+  },
+  "Ash Gourd (Neer Poosanikai)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow in a large container with ground space or engineered support for heavy fruit."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Feed with mature compost and balanced fertilizer.",
+    "pest_control": "Inspect for fruit flies and mildew.",
+    "risk_analysis": [
+      "Heavy fruits pose a falling hazard on weak trellises."
+    ]
+  },
+  "Ribbed Gourd / Sponge Gourd": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow and train vines on a sturdy trellis; harvest tender fruits."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Feed with compost and balanced fertilizer.",
+    "pest_control": "Inspect for fruit flies and mildew.",
+    "risk_analysis": [
+      "Mature fruits become fibrous; avoid overloaded supports."
+    ]
+  },
+  "Peas": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow in cooler weather and provide support for climbing types."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use modest compost; avoid excess nitrogen.",
+    "pest_control": "Inspect for aphids and powdery mildew.",
+    "risk_analysis": [
+      "Chennai heat can limit flowering and pod set."
+    ]
+  },
+  "Broad Bean": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Direct sow in cool weather; stake tall stems and harvest pods when filled."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use modest compost and avoid excess nitrogen.",
+    "pest_control": "Inspect for aphids and fungal leaf spots.",
+    "risk_analysis": [
+      "Heat limits pod set; people with G6PD deficiency should avoid eating fava beans."
+    ]
+  },
+  "Sweet Potato (Sakkaraivalli)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant healthy vine slips in a large loose container; harvest storage roots when mature."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use compost and avoid excessive nitrogen.",
+    "pest_control": "Inspect for weevils and damaged roots.",
+    "risk_analysis": [
+      "Excess nitrogen promotes vines instead of roots."
+    ]
+  },
+  "Potato": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant certified seed tubers; add growing medium around stems as they grow; harvest after maturity."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use mature compost and balanced fertilizer.",
+    "pest_control": "Inspect for blight and tuber rot.",
+    "risk_analysis": [
+      "Keep tubers covered; do not eat green or sprouted potatoes."
+    ]
+  },
+  "Colocasia (Seppankizhangu)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant healthy corms in a roomy container; harvest mature corms."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use compost and balanced fertilizer.",
+    "pest_control": "Inspect for leaf blight and corm rot.",
+    "risk_analysis": [
+      "Raw taro contains irritating oxalates; cook thoroughly."
+    ]
+  },
+  "Papaya": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Use a suitable compact plant in a very large container; protect from wind."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Feed regularly with balanced fruit fertilizer at label rates.",
+    "pest_control": "Inspect for mites, mealybugs and virus symptoms.",
+    "risk_analysis": [
+      "Tall plants and heavy containers require safe structural support."
+    ]
+  },
+  "Guava (Koyya)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant a grafted compact sapling in a large container; prune to manage canopy."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use compost and balanced fruit fertilizer.",
+    "pest_control": "Inspect for fruit flies and scale; bag fruit if appropriate.",
+    "risk_analysis": [
+      "Root restriction and wind can reduce yield."
+    ]
+  },
+  "Acid Lime / Lemon (Elumichai)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant a grafted citrus sapling in a large draining container; prune dead branches."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use citrus fertilizer at label rates and mature compost.",
+    "pest_control": "Inspect for leaf miners, scale and citrus disease symptoms.",
+    "risk_analysis": [
+      "Avoid waterlogging; nutrient deficiencies can cause yellow leaves."
+    ]
+  },
+  "Banana (Vazhai)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Choose a genuinely compact cultivar and plant a healthy sucker in a very large container."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Feed regularly with balanced fertilizer and compost.",
+    "pest_control": "Inspect for leaf spots, weevils and wilt.",
+    "risk_analysis": [
+      "Large plants and wet containers may exceed terrace load limits."
+    ]
+  },
+  "Strawberry": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant healthy runners with crowns above soil; mulch and keep fruit off wet soil."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use modest balanced fertilizer; avoid excess nitrogen.",
+    "pest_control": "Inspect for mites and fruit rot.",
+    "risk_analysis": [
+      "High Chennai temperatures can reduce fruiting; provide afternoon protection."
+    ]
+  },
+  "Mango (Dwarf/Container)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Use a grafted compact cultivar in a very large container; manage canopy with pruning."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use balanced fruit fertilizer and compost according to growth stage.",
+    "pest_control": "Inspect for hoppers, scale and anthracnose.",
+    "risk_analysis": [
+      "Not all listed varieties are dwarf; verify cultivar and terrace load capacity."
+    ]
+  },
+  "Chrysanthemum": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant rooted cuttings; pinch early shoots if suitable for the variety."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use balanced flowering fertilizer at label rates.",
+    "pest_control": "Inspect for aphids, mites and leaf spots.",
+    "risk_analysis": [
+      "Flowering depends on day length and temperature."
+    ]
+  },
+  "Hibiscus (Sembaruthi)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant a rooted cutting or nursery plant; prune lightly after flowering."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use compost and balanced flowering fertilizer.",
+    "pest_control": "Inspect for mealybugs, aphids and mites.",
+    "risk_analysis": [
+      "Water stress can cause bud drop."
+    ]
+  },
+  "Jasmine (Malli/Mullai)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant a healthy nursery plant; provide support if climbing and prune after flowering."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use mature compost and balanced flowering fertilizer.",
+    "pest_control": "Inspect for budworms and mites.",
+    "risk_analysis": [
+      "Poor light or waterlogging can reduce flowering."
+    ]
+  },
+  "Gerbera": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant a healthy crown above the soil surface in a well-drained pot."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use balanced flowering fertilizer at label rates.",
+    "pest_control": "Inspect for mites and crown rot.",
+    "risk_analysis": [
+      "Burying the crown or persistent wetness encourages rot."
+    ]
+  },
+  "Gladiolus": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant healthy corms in a deep container; stake flower spikes as needed."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use balanced fertilizer during active growth.",
+    "pest_control": "Inspect for thrips and corm rot.",
+    "risk_analysis": [
+      "Wind can break tall spikes; avoid waterlogged soil."
+    ]
+  },
+  "Rose": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant a healthy nursery rose in a deep draining pot; prune dead or diseased stems."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use mature compost and rose fertilizer at label rates.",
+    "pest_control": "Inspect for aphids, black spot and mildew.",
+    "risk_analysis": [
+      "Heat and poor airflow increase stress and disease."
+    ]
+  },
+  "Herbs (Tulasi)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Sow seeds or plant a healthy seedling; pinch tips for branching."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use light compost feeding.",
+    "pest_control": "Inspect for aphids and leaf spots.",
+    "risk_analysis": [
+      "Avoid waterlogging and prolonged severe dryness."
+    ]
+  },
+  "Spices (Turmeric/Manjal)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant healthy rhizome pieces with buds in a broad container; harvest after foliage naturally dries."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use mature compost and balanced fertilizer during growth.",
+    "pest_control": "Inspect for rhizome rot and shoot damage.",
+    "risk_analysis": [
+      "Reduce watering as plants mature; avoid stagnant water."
+    ]
+  },
+  "Spices (Ginger/Inji)": {
+    "soil_mix": "Use a loose, well-draining container mix with mature compost; adjust texture and container size to the crop.",
+    "planting_steps": [
+      "Plant healthy budded rhizome pieces in loose soil; harvest young or mature rhizomes."
+    ],
+    "watering_schedule": "Check moisture regularly and water according to crop needs, weather and container drainage; avoid standing water.",
+    "organic_fertilizer": "Use mature compost and balanced fertilizer during growth.",
+    "pest_control": "Inspect for soft rot and shoot damage.",
+    "risk_analysis": [
+      "Waterlogging promotes rhizome rot."
+    ]
+  },
+  "Brinjal (Kathirikai)": {
+    "soil_mix": "40% Red Soil + 35% Coco Peat + 25% Vermicompost + Neem Cake.",
+    "planting_steps": [
+      "Raise seedlings in small cups for 20 days, then transplant 1 plant per 12x12 inch bag.",
+      "Provide a small support stake when fruits start weighing down branches."
+    ],
+    "watering_schedule": "Water every 1-2 days (450-600 ml per pot).",
+    "organic_fertilizer": "Apply Vermicompost + 1 tsp wood ash (for potassium) every 15 days.",
+    "pest_control": "Weekly Neem Oil spray is essential to prevent shoot/fruit borer and mealybugs.",
+    "risk_analysis": [
+      "Mealybugs: Wipe off white cottony clusters with soapy water or neem spray immediately."
+    ]
+  },
+  "Chilli (Milagai)": {
+    "soil_mix": "40% Garden Soil + 35% Coco Peat + 25% Vermicompost.",
+    "planting_steps": [
+      "Soak seeds in water for 6 hours before sowing 0.5 cm deep.",
+      "Transplant healthy seedlings after 20 days into a 9x9 or 12x12 inch grow bag.",
+      "Pinch the top tip after 30 days to encourage bushier growth and more chillies."
+    ],
+    "watering_schedule": "Water every alternate day (300-400 ml per pot). Avoid waterlogging, which causes root rot.",
+    "organic_fertilizer": "Apply Vermicompost every 20 days. Spray sour buttermilk diluted with water (1:10) to prevent flower drop.",
+    "pest_control": "Neem oil foliar spray every 10 days against aphids and mites. Plant Marigold nearby as a trap crop.",
+    "risk_analysis": [
+      "Overwatering: Causes yellowing of leaves and root fungal infection.",
+      "Thrips/Mites: Leaves curl upward; treat early with neem oil spray."
+    ]
+  },
+  "Okra (Vendakkai)": {
+    "soil_mix": "45% Garden Soil + 35% Coco Peat + 20% Vermicompost.",
+    "planting_steps": [
+      "Soak seeds overnight in warm water for faster germination.",
+      "Sow 2 seeds directly 1.5 cm deep in a 12x12 inch grow bag (thin out the weaker seedling later).",
+      "Harvest pods while tender (3-4 inches long) every 2 days."
+    ],
+    "watering_schedule": "Water every 1-2 days (400-500 ml) ensuring water drains out from the bottom.",
+    "organic_fertilizer": "Feed Vermicompost every 15 days once flowering starts.",
+    "pest_control": "Spray Neem Oil weekly to prevent fruit borers and aphids.",
+    "risk_analysis": [
+      "Low sunlight (<5 hrs) drastically reduces pod formation.",
+      "Late harvesting makes pods woody and inedible."
+    ]
+  },
+  "Palak (Spinach)": {
+    "soil_mix": "40% Garden Soil + 40% Coco Peat + 20% Vermicompost.",
+    "planting_steps": [
+      "Sow seeds 1 cm deep, spaced 3 inches apart in a wide container.",
+      "Keep soil moist; germination takes 5-7 days.",
+      "Harvest outer mature leaves first using scissors so the center keeps producing."
+    ],
+    "watering_schedule": "Water every 1-2 days (250 ml per pot) depending on heat.",
+    "organic_fertilizer": "Rich nitrogen feeder—add Vermicompost or seaweed extract every 12 days.",
+    "pest_control": "Check under leaves for leaf miners; pinch off affected leaves and spray neem oil.",
+    "risk_analysis": [
+      "Excessive heat (>33°C) makes leaves bitter and triggers early bolting."
+    ]
+  },
+  "Fenugreek (Vendhayam/Methi)": {
+    "soil_mix": "50% Coco Peat + 30% Soil + 20% Vermicompost.",
+    "planting_steps": [
+      "Soak seeds for 4 hours, sprinkle evenly over moist soil, and cover with 0.5 cm soil.",
+      "Germinates in 3 days; harvest by cutting stems above soil level at Day 25."
+    ],
+    "watering_schedule": "Light daily spray (150 ml) to keep topsoil damp.",
+    "organic_fertilizer": "Initial compost in soil mix is sufficient for the short 25-day cycle.",
+    "pest_control": "Rarely affected by pests due to fast harvest cycle.",
+    "risk_analysis": [
+      "Overwatering causes fungal stem rot (damping off)."
+    ]
+  },
+  "Radish (Mullangi)": {
+    "soil_mix": "50% Coco Peat + 30% Sand/Loose Soil + 20% Vermicompost (must be soft for root growth).",
+    "planting_steps": [
+      "Sow seeds directly 1.5 cm deep, spaced 4 inches apart in a deep grow bag.",
+      "Do not transplant; harvest at 30-35 days when root shoulders push above soil."
+    ],
+    "watering_schedule": "Keep evenly moist (300 ml daily) so roots stay tender and non-spicy.",
+    "organic_fertilizer": "Initial compost mix is enough; avoid excess nitrogen.",
+    "pest_control": "Neem oil spray for flea beetles on leaves.",
+    "risk_analysis": [
+      "Hard/compacted soil causes forked or stunted roots."
+    ]
+  },
+  "Herbs (Coriander/Kothamalli)": {
+    "soil_mix": "50% Coco Peat + 30% Vermicompost + 20% Fine Soil (needs loose, well-draining mix).",
+    "planting_steps": [
+      "Gently crush whole coriander seeds into two halves using a rolling pin.",
+      "Soak seeds for 8 hours, then broadcast evenly across a wide 9x9 inch pot.",
+      "Cover lightly with 1 cm of coco peat and mist gently with water."
+    ],
+    "watering_schedule": "Mist daily in the morning (150-200 ml) to keep topsoil moist without washing away shallow roots.",
+    "organic_fertilizer": "No heavy feeding needed; top-dress lightly with Vermicompost at Day 15.",
+    "pest_control": "Generally pest-free. Ensure good airflow to prevent fungal damping-off.",
+    "risk_analysis": [
+      "Direct harsh afternoon sun (>34°C) causes premature bolting (flowering); keep in partial shade.",
+      "Heavy watering flattens delicate stems."
+    ]
+  },
+  "Herbs (Mint/Pudina)": {
+    "soil_mix": "50% Coco Peat + 30% Garden Soil + 20% Vermicompost.",
+    "planting_steps": [
+      "Take 4-5 inch healthy stems from fresh market mint and remove lower leaves.",
+      "Plant stems horizontally or at a 45-degree angle 2 inches deep in moist soil.",
+      "Keep in indirect sunlight for the first 5 days until new leaves sprout."
+    ],
+    "watering_schedule": "Water daily (250-350 ml); mint loves consistently moist soil.",
+    "organic_fertilizer": "Add 1 handful of Vermicompost after every major harvest trim.",
+    "pest_control": "Spray mild neem oil solution if tiny caterpillars or aphids appear on undersides of leaves.",
+    "risk_analysis": [
+      "Invasive roots: Always grow in its own separate pot so it does not choke other plants.",
+      "Drying out completely kills roots quickly."
+    ]
+  },
+  "Herbs (Curry Leaf/Karuveppilai)": {
+    "soil_mix": "50% Red Soil + 30% Coco Peat + 20% Vermicompost.",
+    "planting_steps": [
+      "Start with a nursery sapling in a 14-inch or 12x12 inch deep grow bag.",
+      "Prune top tips after 3 months to encourage dense side branches."
+    ],
+    "watering_schedule": "Water every 2-3 days (400 ml); allow topsoil to dry slightly between waterings.",
+    "organic_fertilizer": "Feed diluted sour buttermilk once a month + Vermicompost every 30 days.",
+    "pest_control": "Neem oil spray once every 15 days for citrus butterfly caterpillars and scale insects.",
+    "risk_analysis": [
+      "Poor drainage causes yellowing leaves."
+    ]
   }
 }

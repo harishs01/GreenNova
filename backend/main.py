@@ -25,7 +25,8 @@ from routes import (
     disease,
     treatment,
     notifications,
-    locations
+    locations,
+    community
 )
 
 from dependencies.auth import require_role
@@ -85,6 +86,8 @@ app.include_router(treatment.router)
 app.include_router(notifications.router)
 
 app.include_router(locations.router)
+
+app.include_router(community.router)
 
 
 # ==========================================
