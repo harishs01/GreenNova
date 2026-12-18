@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 import {
@@ -9,20 +10,61 @@ import {
 } from "lucide-react";
 
 
-function getToday() {
-  const now = new Date();
+// ==========================================
+// 1. GET GARDEN LOCAL DATE
+// ==========================================
 
-  return new Date(
-    now.getTime() - now.getTimezoneOffset() * 60000
-  ).toISOString().split("T")[0];
+function getToday(timezoneName) {
+
+  if (!timezoneName) return "";
+
+  try {
+
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: timezoneName,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(new Date());
+
+    const year = parts.find(
+      part => part.type === "year"
+    ).value;
+
+    const month = parts.find(
+      part => part.type === "month"
+    ).value;
+
+    const day = parts.find(
+      part => part.type === "day"
+    ).value;
+
+    return `${year}-${month}-${day}`;
+
+  } catch (error) {
+
+    console.error(
+      "Unable to resolve garden local date:",
+      error
+    );
+
+    return "";
+
+  }
+
 }
 
+
+// ==========================================
+// 2. CROP RECOMMENDATIONS
+// ==========================================
 
 export default function CropRecommendations({
   crops = [],
   planId,
   onAddPlant,
-  activePlants = []
+  activePlants = [],
+  timezoneName
 }) {
 
   return (
@@ -50,6 +92,7 @@ export default function CropRecommendations({
             key={`${planId}-${crop.crop_name}-${index}`}
             crop={crop}
             planId={planId}
+            timezoneName={timezoneName}
             onAddPlant={onAddPlant}
             alreadyGrowing={activePlants.some(
               plant =>
@@ -67,20 +110,59 @@ export default function CropRecommendations({
 }
 
 
+// ==========================================
+// 3. INDIVIDUAL CROP CARD
+// ==========================================
+
 function CropCard({
   crop,
   planId,
+  timezoneName,
   onAddPlant,
   alreadyGrowing
 }) {
 
   const [showForm, setShowForm] = useState(false);
   const [quantity, setQuantity] = useState(1);
-  const [plantedAt, setPlantedAt] = useState(getToday());
+  const [plantedAt, setPlantedAt] = useState("");
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+  const gardenToday = getToday(timezoneName);
+
+
+  // ==========================================
+  // OPEN PLANTING FORM
+  // ==========================================
+
+  function handleOpenForm() {
+
+    setError("");
+    setMessage("");
+
+    const today = getToday(timezoneName);
+
+    if (!today) {
+
+      setError(
+        "Garden timezone is unavailable. " +
+        "Please reload your garden plan."
+      );
+
+      return;
+
+    }
+
+    setPlantedAt(today);
+    setShowForm(true);
+
+  }
+
+
+  // ==========================================
+  // ADD PLANT TO MY GARDEN
+  // ==========================================
 
   async function handleAddPlant(e) {
 
@@ -88,9 +170,52 @@ function CropCard({
 
     if (saving || !planId || !onAddPlant) return;
 
-    setSaving(true);
     setError("");
     setMessage("");
+
+
+    // Recalculate garden date before submission
+
+    const today = getToday(timezoneName);
+
+
+    // Validate garden timezone
+
+    if (!today) {
+
+      setError("Garden timezone is unavailable.");
+
+      return;
+
+    }
+
+
+    // Validate planting date
+
+    if (!plantedAt) {
+
+      setError("Please select a planting date.");
+
+      return;
+
+    }
+
+
+    // Prevent future planting dates
+
+    if (plantedAt > today) {
+
+      setError(
+        "Planting date cannot be in the future " +
+        "according to your garden's local date."
+      );
+
+      return;
+
+    }
+
+
+    setSaving(true);
 
     try {
 
@@ -121,6 +246,10 @@ function CropCard({
     }
   }
 
+
+  // ==========================================
+  // CROP CARD UI
+  // ==========================================
 
   return (
     <article className="gn-crop-card">
@@ -200,10 +329,7 @@ function CropCard({
         <button
           type="button"
           className="gn-primary-btn"
-          onClick={() => {
-            setShowForm(true);
-            setMessage("");
-          }}
+          onClick={handleOpenForm}
         >
 
           <Plus size={17} />
@@ -245,7 +371,7 @@ function CropCard({
             <input
               type="date"
               value={plantedAt}
-              max={getToday()}
+              max={gardenToday || undefined}
               onChange={e =>
                 setPlantedAt(e.target.value)
               }
@@ -254,10 +380,14 @@ function CropCard({
 
           </label>
 
+          <p className="gn-muted">
+            Garden timezone: {timezoneName}
+          </p>
+
           <button
             type="submit"
             className="gn-primary-btn"
-            disabled={saving}
+            disabled={saving || !gardenToday}
           >
             {saving
               ? "Saving..."

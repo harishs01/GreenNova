@@ -1,5 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
+import { getMessaging, isSupported } from "firebase/messaging";
 
 const firebaseConfig = {
 
@@ -25,3 +26,13 @@ const app = initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
 console.log("Firebase initialized:", auth.app.options.projectId);
+
+export const getFirebaseMessaging = async () => {
+    const supported = await isSupported();
+
+    if (!supported) {
+        return null;
+    }
+
+    return getMessaging(app);
+};

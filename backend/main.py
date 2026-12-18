@@ -1,3 +1,4 @@
+
 import os
 import shutil
 import uuid
@@ -22,11 +23,21 @@ from routes import (
     farming,
     garden,
     disease,
-    treatment
+    treatment,
+    notifications,
+    locations
 )
 
 from dependencies.auth import require_role
 from ai_agent.agent import UrbanFarmingAgent
+
+from services.location_service import (
+    get_location_by_id,
+    LocationNotFoundError,
+    LocationServiceError
+)
+
+from ai_agent.modules.weather import WeatherServiceError
 
 
 # ==========================================
@@ -70,6 +81,10 @@ app.include_router(garden.router)
 app.include_router(disease.router)
 
 app.include_router(treatment.router)
+
+app.include_router(notifications.router)
+
+app.include_router(locations.router)
 
 
 # ==========================================
@@ -143,7 +158,23 @@ def home():
 
         "treatment_history": "Firebase Firestore",
 
-        "source_referenced_treatment": True
+        "source_referenced_treatment": True,
+
+        # LOCATION MANAGEMENT
+
+        "location_management": "Registered",
+
+        "location_selection": "Worldwide Searchable Dropdown",
+
+        "location_source": "Open-Meteo Geocoding API",
+
+        "weather_source": "Open-Meteo Live API",
+
+        "timezone_storage": True,
+
+        # NOTIFICATION MANAGEMENT
+
+        "notifications": "Registered"
     }
 
 
@@ -233,9 +264,11 @@ def analyze_balcony(
         description="Daily sunlight hours"
     ),
 
-    location: str = Form(
+    location_id: str = Form(
         ...,
-        description="City name"
+        min_length=1,
+        max_length=100,
+        description="Selected Open-Meteo location ID"
     ),
 
     budget_inr: float = Form(
@@ -301,6 +334,15 @@ def analyze_balcony(
 
 
         # ======================================
+        # VALIDATE SELECTED GARDEN LOCATION
+        # ======================================
+
+        selected_location = get_location_by_id(
+            location_id
+        )
+
+
+        # ======================================
         # CREATE TEMPORARY IMAGE
         # ======================================
 
@@ -335,7 +377,7 @@ def analyze_balcony(
 
             sunlight_hrs=sunlight_hrs,
 
-            location=location,
+            location_id=selected_location["location_id"],
 
             budget_inr=budget_inr,
 
@@ -343,6 +385,20 @@ def analyze_balcony(
 
             experience=experience
 
+        )
+
+
+        # ======================================
+        # RETRIEVE GARDEN TIMEZONE
+        # ======================================
+
+        weather_analysis = (
+            plan.get("weather_analysis") or {}
+        )
+
+        garden_timezone = (
+            weather_analysis.get("timezone")
+            or selected_location.get("timezone")
         )
 
 
@@ -367,7 +423,27 @@ def analyze_balcony(
 
             "sunlight_hrs": sunlight_hrs,
 
-            "location": location,
+            # LOCATION DETAILS
+
+            "location": selected_location["city"],
+
+            "location_id": selected_location["location_id"],
+
+            "state_id": selected_location["state_id"],
+
+            "state": selected_location["state"],
+
+            "district": selected_location.get(
+                "district", ""
+            ),
+
+            "country": selected_location["country"],
+
+            "country_code": selected_location["country_code"],
+
+            "timezone": garden_timezone,
+
+            # FARMING DETAILS
 
             "budget_inr": budget_inr,
 
@@ -440,16 +516,68 @@ def analyze_balcony(
 
         print(f"Garden Type : {garden_type}")
 
+        print(f"Location ID : {selected_location['location_id']}")
+
+        print(f"City        : {selected_location['city']}")
+
+        print(f"State       : {selected_location['state']}")
+
+        print(f"District    : {selected_location.get('district', '')}")
+
+        print(f"Country     : {selected_location['country']}")
+
+        print(f"Latitude    : {selected_location['latitude']}")
+
+        print(f"Longitude   : {selected_location['longitude']}")
+
+        print(f"Timezone    : {garden_timezone}")
+
         print("=" * 50)
 
 
         return response
 
 
+    # ==========================================
+    # HANDLE HTTP ERRORS
+    # ==========================================
+
     except HTTPException:
 
         raise
 
+
+    # ==========================================
+    # HANDLE INVALID LOCATION
+    # ==========================================
+
+    except LocationNotFoundError as e:
+
+        print(f"Location validation error: {e}")
+
+        raise HTTPException(
+            status_code=422,
+            detail=str(e)
+        ) from e
+
+
+    # ==========================================
+    # HANDLE LOCATION AND WEATHER SERVICE FAILURE
+    # ==========================================
+
+    except (WeatherServiceError, LocationServiceError) as e:
+
+        print(f"Location or weather service error: {e}")
+
+        raise HTTPException(
+            status_code=503,
+            detail=str(e)
+        ) from e
+
+
+    # ==========================================
+    # HANDLE UNEXPECTED ERRORS
+    # ==========================================
 
     except Exception as e:
 
@@ -458,7 +586,7 @@ def analyze_balcony(
         raise HTTPException(
             status_code=500,
             detail="Unable to generate or save farming plan"
-        )
+        ) from e
 
 
     finally:

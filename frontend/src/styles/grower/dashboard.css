@@ -107,7 +107,7 @@
       rgba(243, 242, 233, 0.96) 38%,
       rgba(243, 242, 233, 0.15) 100%
     ),
-    url("/images/grower/garden-banner.jpg")
+    url("../../components/weather-garden.webp")
       center right / cover no-repeat;
   background-color: #dfe7d8;
   margin-bottom: 25px;

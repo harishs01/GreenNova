@@ -115,3 +115,30 @@ temp_uploads/
 /backend/GreenNova_Models.zip
 /backend/treatment_code.txt
 /frontend/treatment_code.txt
+
+# ==========================================
+# GREENNOVA - LOCAL DEVELOPMENT
+# ==========================================
+
+venv312/
+notification-backup-*/
+*.bak
+
+# Firebase notification testing
+backend/test_notification.py
+backend/test_user_notification.py
+
+# Temporary debugging scripts
+backend/audit_garden_locations.py
+backend/inspect_user.py
+backend/test_notification.py
+backend/test_user_notification.py
+
+# Windows shortcuts
+*.lnk
+
+# Local backups
+*.bak
+
+# Python virtual environment
+venv312/

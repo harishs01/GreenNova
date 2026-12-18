@@ -1,3 +1,4 @@
+
 import {
   createContext,
   useContext,
@@ -15,12 +16,16 @@ import {
 } from "../services/authService";
 
 
-// 1. CREATE CONTEXT
+// ==========================================
+// 1. CREATE AUTH CONTEXT
+// ==========================================
 
 const AuthContext = createContext(null);
 
 
-// 2. CREATE AUTH PROVIDER
+// ==========================================
+// 2. AUTH PROVIDER
+// ==========================================
 
 export function AuthProvider({ children }) {
 
@@ -33,7 +38,9 @@ export function AuthProvider({ children }) {
   const [error, setError] = useState("");
 
 
-// 3. MONITOR AUTHENTICATION
+// ==========================================
+// 3. MONITOR AUTHENTICATION STATE
+// ==========================================
 
   useEffect(() => {
 
@@ -58,7 +65,9 @@ export function AuthProvider({ children }) {
             const data = await getUserProfile();
 
             if (active && currentRequest === requestId) {
+
               setProfile(data);
+
             }
 
           }
@@ -66,14 +75,19 @@ export function AuthProvider({ children }) {
         } catch (err) {
 
           if (active && currentRequest === requestId) {
+
             setError("Unable to load user profile.");
+
             setProfile(null);
+
           }
 
         } finally {
 
           if (active && currentRequest === requestId) {
+
             setLoading(false);
+
           }
 
         }
@@ -82,14 +96,19 @@ export function AuthProvider({ children }) {
     );
 
     return () => {
+
       active = false;
+
       unsubscribe();
+
     };
 
   }, []);
 
 
+// ==========================================
 // 4. LOGOUT FUNCTION
+// ==========================================
 
   const logout = async () => {
 
@@ -98,7 +117,9 @@ export function AuthProvider({ children }) {
   };
 
 
-// 5. REFRESH PROFILE
+// ==========================================
+// 5. REFRESH USER PROFILE
+// ==========================================
 
   const refreshProfile = async () => {
 
@@ -109,8 +130,11 @@ export function AuthProvider({ children }) {
     const data = await getUserProfile();
 
     if (auth.currentUser?.uid === uid) {
+
       setProfile(data);
+
       setError("");
+
     }
 
     return data;
@@ -118,7 +142,9 @@ export function AuthProvider({ children }) {
   };
 
 
+// ==========================================
 // 6. CONTEXT VALUES
+// ==========================================
 
   const value = {
 
@@ -141,7 +167,9 @@ export function AuthProvider({ children }) {
   };
 
 
-// 7. PROVIDE CONTEXT
+// ==========================================
+// 7. PROVIDE AUTH CONTEXT
+// ==========================================
 
   return (
 
@@ -156,7 +184,9 @@ export function AuthProvider({ children }) {
 }
 
 
-// 8. CUSTOM HOOK
+// ==========================================
+// 8. CUSTOM AUTH HOOK
+// ==========================================
 
 export function useAuth() {
 

@@ -1,3 +1,4 @@
+
 import {
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
@@ -7,6 +8,7 @@ import {
 
 import { auth } from "../config/firebase";
 import api from "./api";
+import { disableNotifications } from "./notificationService";
 
 
 // 1. REGISTER USER
@@ -98,6 +100,12 @@ export const getUserProfile = async () => {
 // 4. LOGOUT USER
 
 export const logoutUser = async () => {
+
+    // Remove notification registration before logout
+
+    await disableNotifications();
+
+    // Firebase Authentication logout
 
     await signOut(auth);
 

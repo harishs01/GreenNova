@@ -1,3 +1,4 @@
+
 import api from "./api";
 import { auth } from "../config/firebase";
 
@@ -26,6 +27,9 @@ const getAuthToken = async () => {
 export const analyzeFarmingSpace = async (values) => {
 
   const token = await getAuthToken();
+  if (!values.location_id) {
+    throw new Error("Please select a garden location");
+}
 
   const formData = new FormData();
 
@@ -47,7 +51,7 @@ export const analyzeFarmingSpace = async (values) => {
 
   formData.append("sunlight_hrs", values.sunlight_hrs);
 
-  formData.append("location", values.location);
+  formData.append("location_id", values.location_id);
 
   formData.append("budget_inr", values.budget_inr);
 
@@ -158,5 +162,47 @@ export const getFarmingPlanById = async (planId) => {
   );
 
   return response.data.plan;
+
+};
+
+
+// ==========================================
+// RETRIEVE LIVE WEATHER FOR A GARDEN
+// ==========================================
+
+export const getGardenWeather = async (planId) => {
+
+  // Validate garden plan ID
+
+  if (!planId) {
+    throw new Error("Garden plan ID is required");
+  }
+
+
+  // Retrieve Firebase authentication token
+
+  const token = await getAuthToken();
+
+
+  // Request live weather from backend
+
+  const response = await api.get(
+
+    `/farming-plans/${encodeURIComponent(planId)}/weather`,
+
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+
+      timeout: 30000,
+    }
+
+  );
+
+
+  // Return complete garden and weather information
+
+  return response.data;
 
 };

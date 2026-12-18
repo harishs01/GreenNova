@@ -1,0 +1,236 @@
+
+.gn-location-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid #dce7dc;
+    border-radius: 14px;
+    background: #f8fbf7;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.gn-location-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #356b3e;
+}
+
+.gn-location-heading h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* SEARCH INPUT */
+
+.gn-location-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #d4ded4;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #568b48;
+}
+
+.gn-location-search:focus-within {
+    border-color: #568b48;
+    box-shadow: 0 0 0 3px rgba(86, 139, 72, 0.12);
+}
+
+.gn-location-search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    color: #263b2b;
+}
+
+.gn-location-search input:focus {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.gn-location-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    border: none;
+    background: transparent;
+    color: #718071;
+    cursor: pointer;
+}
+
+/* SEARCH RESULTS */
+
+.gn-location-results {
+    max-height: 280px;
+    overflow-y: auto;
+    border: 1px solid #dce7dc;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+.gn-location-result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-bottom: 1px solid #edf1ed;
+    background: transparent;
+    color: #568b48;
+    text-align: left;
+    cursor: pointer;
+}
+
+.gn-location-result:last-child {
+    border-bottom: none;
+}
+
+.gn-location-result:hover,
+.gn-location-result:focus-visible {
+    background: #edf5e9;
+}
+
+.gn-location-result div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.gn-location-result strong {
+    color: #263b2b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.gn-location-result span {
+    color: #718071;
+    font-size: 12px;
+}
+
+/* SELECTED LOCATION */
+
+.gn-location-selected {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #c9dfc5;
+    border-radius: 10px;
+    background: #e8f4e5;
+    color: #32683b;
+}
+
+.gn-location-confirmation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.gn-location-address {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.gn-location-address strong {
+    font-size: 18px;
+}
+
+.gn-location-address span {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.gn-location-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.gn-location-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.gn-location-details span {
+    font-size: 11px;
+    color: #718071;
+}
+
+.gn-location-details strong {
+    font-size: 14px;
+}
+
+.gn-location-timezone {
+    margin: 0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* HELP AND ERROR MESSAGES */
+
+.gn-location-help {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #718071;
+    margin: 0;
+}
+
+.gn-location-source {
+    font-size: 11px;
+    color: #899489;
+    margin: 0;
+}
+
+.gn-location-empty {
+    font-size: 13px;
+    color: #718071;
+    margin: 0;
+    padding: 12px;
+}
+
+.gn-location-error {
+    font-size: 13px;
+    color: #b42318;
+    background: #fff0f0;
+    padding: 10px;
+    border-radius: 7px;
+    margin: 0;
+}
+
+/* LOADING ANIMATION */
+
+.gn-location-spinner {
+    animation: gn-location-spin 1s linear infinite;
+}
+
+@keyframes gn-location-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

@@ -1,3 +1,4 @@
+
 import {
   Leaf,
   LayoutDashboard,
@@ -8,6 +9,7 @@ import {
   ShoppingBasket,
   BookOpen,
   History,
+  CloudSun,
   LogOut
 } from "lucide-react";
 
@@ -42,6 +44,14 @@ export default function GrowerSidebar({
       id: "garden",
       label: "My Active Garden",
       icon: Flower2
+    },
+
+    // LIVE WEATHER DASHBOARD
+
+    {
+      id: "weather",
+      label: "Garden Weather",
+      icon: CloudSun
     },
 
     {
