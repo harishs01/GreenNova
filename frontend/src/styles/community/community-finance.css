@@ -1,0 +1,1600 @@
+/* ==========================================
+   GREENNOVA COMMUNITY FINANCE
+   Botanical + Workspace Design
+========================================== */
+
+.cf-page {
+  --cf-green: #234632;
+  --cf-green-light: #47764d;
+  --cf-accent: #86a66e;
+  --cf-text: #263c2d;
+  --cf-muted: #788475;
+  --cf-border: #e0e8dc;
+  --cf-surface: #ffffff;
+  --cf-background: #f4f7f0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  width: 100%;
+  min-width: 0;
+  color: var(--cf-text);
+  padding: 8px 0 30px;
+}
+
+.cf-page *,
+.cf-page *::before,
+.cf-page *::after {
+  box-sizing: border-box;
+}
+
+.cf-page h1,
+.cf-page h2,
+.cf-page h3,
+.cf-page h4,
+.cf-page p {
+  margin: 0;
+}
+
+.cf-page button,
+.cf-page input,
+.cf-page select {
+  font: inherit;
+}
+
+.cf-page button {
+  cursor: pointer;
+}
+
+.cf-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cf-page button:focus-visible,
+.cf-page input:focus-visible,
+.cf-page select:focus-visible {
+  outline: 3px solid #91b47c;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.cf-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 35px;
+
+  min-height: 290px;
+  padding: 44px;
+  border-radius: 28px;
+
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(163, 192, 135, 0.24),
+      transparent 40%
+    ),
+    linear-gradient(
+      125deg,
+      #193d2a 0%,
+      #315b3e 65%,
+      #54784b 100%
+    );
+
+  color: #ffffff;
+
+  box-shadow: 0 16px 38px rgba(35, 70, 50, 0.14);
+}
+
+.cf-hero::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  right: -100px;
+  top: -160px;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.cf-hero::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -140px;
+  bottom: -300px;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.cf-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+}
+
+.cf-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.6;
+  color: #69855c;
+}
+
+.cf-hero .cf-eyebrow {
+  color: #c4d9b4;
+}
+
+.cf-hero h1 {
+  max-width: 650px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -1.8px;
+  color: #ffffff;
+}
+
+.cf-hero-content > p {
+  max-width: 590px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #dbe8d7;
+  overflow-wrap: anywhere;
+}
+
+.cf-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 5px;
+}
+
+.cf-hero-tags span {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 9px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  color: #e6f0df;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cf-hero-revenue {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  min-width: 0;
+  padding: 30px;
+
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  border-radius: 23px;
+
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(12px);
+}
+
+.cf-hero-revenue small {
+  font-size: 13px;
+  font-weight: 500;
+  color: #d0e1c8;
+}
+
+.cf-hero-revenue strong {
+  color: #ffffff;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-hero-revenue p {
+  font-size: 13px;
+  color: #d2e2ca;
+}
+
+/* ==========================================
+   FINANCE COVERAGE
+========================================== */
+
+.cf-scope {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 19px 24px;
+  border: 1px solid var(--cf-border);
+  border-radius: 17px;
+  background: #ffffff;
+}
+
+.cf-scope > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cf-scope strong {
+  font-size: 14px;
+  color: var(--cf-green);
+}
+
+.cf-scope p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--cf-muted);
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.cf-primary,
+.cf-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: fit-content;
+  min-height: 42px;
+  padding: 11px 20px;
+
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cf-primary {
+  border: 1px solid var(--cf-green);
+  background: var(--cf-green);
+  color: #ffffff;
+}
+
+.cf-primary:hover:not(:disabled) {
+  background: #365b40;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(35, 70, 50, 0.14);
+}
+
+.cf-secondary {
+  flex-shrink: 0;
+  border: 1px solid #d8e4d3;
+  background: #f7faf4;
+  color: var(--cf-green);
+}
+
+.cf-secondary:hover:not(:disabled) {
+  background: #e9f1e3;
+}
+
+/* ==========================================
+   INFORMATION AND WARNING STATES
+========================================== */
+
+.cf-info,
+.cf-warning {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 18px 22px;
+  border-radius: 15px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.cf-info {
+  background: #eef4e9;
+  border: 1px solid #dce8d5;
+  color: #4d6946;
+}
+
+.cf-info strong {
+  color: #36573c;
+  font-size: 14px;
+}
+
+.cf-warning {
+  background: #fff8e8;
+  border: 1px solid #efdfb8;
+  color: #896421;
+}
+
+.cf-warning strong {
+  font-size: 14px;
+  color: #795517;
+}
+
+.cf-warning ul {
+  margin: 3px 0 5px;
+  padding-left: 20px;
+  overflow-wrap: anywhere;
+}
+
+.cf-warning li + li {
+  margin-top: 5px;
+}
+
+/* ==========================================
+   SUMMARY STATISTICS
+========================================== */
+
+.cf-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cf-three-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cf-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+
+  min-width: 0;
+  min-height: 180px;
+  padding: 24px;
+
+  background: #ffffff;
+  border: 1px solid var(--cf-border);
+  border-radius: 20px;
+
+  box-shadow: 0 5px 18px rgba(35, 70, 50, 0.035);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cf-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(35, 70, 50, 0.08);
+}
+
+.cf-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 45px;
+  height: 45px;
+
+  background: #edf4e8;
+  border-radius: 13px;
+
+  color: #47764d;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.cf-stat > small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cf-muted);
+}
+
+.cf-stat > strong {
+  max-width: 100%;
+  color: var(--cf-green);
+  font-size: clamp(23px, 2.5vw, 31px);
+  font-weight: 750;
+  letter-spacing: -0.9px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-stat > p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #849080;
+}
+
+/* ==========================================
+   FINANCE NAVIGATION
+========================================== */
+
+.cf-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+
+  padding: 8px;
+  border: 1px solid var(--cf-border);
+  border-radius: 16px;
+
+  background: #edf2e9;
+}
+
+.cf-tabs button {
+  flex: 1 1 auto;
+
+  padding: 13px 17px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: transparent;
+  color: #687963;
+
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.cf-tabs button:hover {
+  background: #e1ebda;
+  color: var(--cf-green);
+}
+
+.cf-tabs button.active {
+  background: var(--cf-green);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(35, 70, 50, 0.13);
+}
+
+/* ==========================================
+   CONTENT SECTIONS
+========================================== */
+
+.cf-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  min-width: 0;
+  padding: 30px;
+
+  background: #ffffff;
+  border: 1px solid var(--cf-border);
+  border-radius: 23px;
+}
+
+.cf-section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cf-section-heading h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 500;
+  color: var(--cf-green);
+  line-height: 1.3;
+  letter-spacing: -0.6px;
+}
+
+.cf-section-heading p {
+  color: var(--cf-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.cf-section .cf-stat {
+  background: #f7f9f5;
+  box-shadow: none;
+}
+
+/* ==========================================
+   PROGRESS CARDS
+========================================== */
+
+.cf-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cf-progress-card {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  min-width: 0;
+  padding: 20px;
+
+  border: 1px solid #e2eadf;
+  border-radius: 15px;
+  background: #f8faf6;
+}
+
+.cf-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cf-progress-heading h3 {
+  color: #4c6247;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.cf-progress-heading strong {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--cf-green);
+}
+
+.cf-progress-track {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 10px;
+  background: #e1eadc;
+  border-radius: 20px;
+}
+
+.cf-progress-fill {
+  height: 100%;
+  max-width: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #315b3d,
+    #7ea368
+  );
+
+  border-radius: inherit;
+  transition: width 0.45s ease;
+}
+
+.cf-progress-card p {
+  color: var(--cf-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   REVENUE BREAKDOWN CHART
+========================================== */
+
+.cf-revenue-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cf-chart-row {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.cf-chart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.cf-chart-heading strong {
+  color: var(--cf-green);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.cf-chart-heading span {
+  color: #315b3d;
+  font-size: 15px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.cf-chart-row .cf-progress-track {
+  height: 13px;
+}
+
+.cf-chart-row small {
+  font-size: 12px;
+  color: var(--cf-muted);
+}
+
+/* ==========================================
+   PERSONAL EARNINGS BANNER
+========================================== */
+
+.cf-personal-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+
+  padding: 34px;
+
+  border: 1px solid #dce8d3;
+  border-radius: 24px;
+
+  background: linear-gradient(
+    120deg,
+    #e7efdf,
+    #f3f7ed
+  );
+}
+
+.cf-personal-banner > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.cf-personal-banner h2 {
+  color: var(--cf-green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 3vw, 33px);
+  font-weight: 500;
+  letter-spacing: -0.6px;
+}
+
+.cf-personal-banner p {
+  max-width: 500px;
+  color: #667d5d;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.cf-personal-banner .cf-primary {
+  margin-top: 5px;
+}
+
+.cf-personal-amount {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-width: 0;
+  padding: 26px;
+
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #dce8d4;
+  border-radius: 18px;
+}
+
+.cf-personal-amount small {
+  color: #6c8262;
+  font-size: 13px;
+}
+
+.cf-personal-amount strong {
+  color: var(--cf-green);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 750;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-personal-amount span {
+  color: #52734a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ==========================================
+   SEARCH AND FILTERS
+========================================== */
+
+.cf-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.cf-toolbar input,
+.cf-toolbar select {
+  min-height: 47px;
+  padding: 12px 16px;
+
+  border: 1px solid #dce5d7;
+  border-radius: 11px;
+
+  background: #f8faf6;
+  color: var(--cf-text);
+
+  font-size: 13px;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.cf-toolbar input {
+  flex: 1 1 250px;
+  width: 100%;
+  min-width: 0;
+}
+
+.cf-toolbar input::placeholder {
+  color: #94a08e;
+}
+
+.cf-toolbar select {
+  flex: 0 1 200px;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.cf-toolbar input:focus,
+.cf-toolbar select:focus {
+  border-color: #8eab7d;
+  background: #ffffff;
+}
+
+.cf-result-count {
+  color: var(--cf-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ==========================================
+   PROJECT CARDS
+========================================== */
+
+.cf-project-grid,
+.cf-settlement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cf-project-card,
+.cf-settlement-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  min-width: 0;
+  padding: 24px;
+
+  border: 1px solid var(--cf-border);
+  border-radius: 20px;
+  background: #ffffff;
+
+  box-shadow: 0 5px 16px rgba(35, 70, 50, 0.035);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cf-project-card:hover,
+.cf-settlement-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(35, 70, 50, 0.07);
+}
+
+.cf-project-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cf-project-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  background: #eaf2e4;
+  border-radius: 14px;
+  font-size: 23px;
+}
+
+.cf-project-card > h3 {
+  color: var(--cf-green);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.cf-project-revenue {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  min-width: 0;
+  padding: 20px;
+
+  background: #f0f5eb;
+  border: 1px solid #e3ebdd;
+  border-radius: 15px;
+}
+
+.cf-project-revenue small {
+  font-size: 12px;
+  font-weight: 600;
+  color: #71866a;
+}
+
+.cf-project-revenue strong {
+  color: var(--cf-green);
+  font-size: clamp(24px, 3vw, 31px);
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   PROJECT METRICS
+========================================== */
+
+.cf-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cf-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  min-width: 0;
+  padding: 15px;
+
+  border: 1px solid #e6ece2;
+  border-radius: 12px;
+  background: #f9fbf7;
+}
+
+.cf-metrics small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #81907a;
+}
+
+.cf-metrics strong {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--cf-green);
+  overflow-wrap: anywhere;
+}
+
+.cf-project-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding-top: 15px;
+  border-top: 1px solid #e6ece2;
+}
+
+.cf-project-footer span {
+  color: #6d8265;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ==========================================
+   STATUS LABELS
+========================================== */
+
+.cf-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+  padding: 7px 12px;
+
+  border-radius: 30px;
+
+  background: #eef1ec;
+  color: #758071;
+
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cf-status.planning,
+.cf-status.not_finalized {
+  background: #f0f1ed;
+  color: #737e6f;
+}
+
+.cf-status.cultivating {
+  background: #e5f0df;
+  color: #537747;
+}
+
+.cf-status.fulfilled {
+  background: #e5edf7;
+  color: #486b96;
+}
+
+.cf-status.completed,
+.cf-status.paid {
+  background: #e0f1e2;
+  color: #397047;
+}
+
+.cf-status.pending {
+  background: #fff1d8;
+  color: #956c24;
+}
+
+.cf-status.not_required {
+  background: #edf0eb;
+  color: #74816e;
+}
+
+/* ==========================================
+   CROP EARNINGS BREAKDOWN
+========================================== */
+
+.cf-crop-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding-top: 16px;
+  border-top: 1px solid #e6ece2;
+}
+
+.cf-crop-breakdown h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cf-green);
+}
+
+.cf-breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 13px 15px;
+
+  background: #f7faf4;
+  border-radius: 10px;
+}
+
+.cf-breakdown-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.cf-breakdown-row strong {
+  color: var(--cf-green);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.cf-breakdown-row small {
+  color: var(--cf-muted);
+  font-size: 11px;
+}
+
+/* ==========================================
+   SALES HISTORY TABLE
+========================================== */
+
+.cf-table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+
+  border: 1px solid var(--cf-border);
+  border-radius: 15px;
+}
+
+.cf-table {
+  width: 100%;
+  min-width: 780px;
+
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.cf-table thead {
+  background: #edf3e8;
+}
+
+.cf-table th {
+  padding: 17px 18px;
+
+  color: #54704b;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cf-table td {
+  padding: 18px;
+
+  border-top: 1px solid #e9eee6;
+
+  color: #687863;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cf-table td strong {
+  color: var(--cf-green);
+  font-weight: 700;
+}
+
+.cf-table td:nth-child(3),
+.cf-table td:nth-child(4),
+.cf-table td:nth-child(5),
+.cf-table td:nth-child(7) {
+  white-space: nowrap;
+}
+
+.cf-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.cf-table tbody tr:hover {
+  background: #f7faf4;
+}
+
+/* ==========================================
+   SETTLEMENT MANAGEMENT
+========================================== */
+
+.cf-member-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cf-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  width: 47px;
+  height: 47px;
+
+  background: #e6efde;
+  border: 1px solid #d9e7d0;
+  border-radius: 50%;
+
+  color: #42663b;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.cf-member-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.cf-member-info h3 {
+  color: var(--cf-green);
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.cf-member-info small {
+  color: var(--cf-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.cf-paid-message,
+.cf-pending-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 13px 16px;
+  border-radius: 11px;
+
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cf-paid-message {
+  background: #e6f3e3;
+  border: 1px solid #d7ead3;
+  color: #397443;
+}
+
+.cf-pending-message {
+  background: #fff7e7;
+  border: 1px solid #f1e3c5;
+  color: #987129;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.cf-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  min-height: 230px;
+  padding: 35px 25px;
+
+  border: 1px dashed #d8e4d2;
+  border-radius: 18px;
+  background: #f8faf6;
+
+  text-align: center;
+}
+
+.cf-empty > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 62px;
+  height: 62px;
+
+  background: #e9f1e3;
+  border-radius: 19px;
+
+  font-size: 29px;
+  color: #628359;
+}
+
+.cf-empty h3 {
+  color: var(--cf-green);
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.cf-empty p {
+  max-width: 460px;
+  color: var(--cf-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   LOADING STATE
+========================================== */
+
+.cf-loading,
+.cf-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+
+  min-height: 350px;
+  padding: 35px;
+
+  background: #ffffff;
+  border: 1px solid var(--cf-border);
+  border-radius: 24px;
+
+  text-align: center;
+}
+
+.cf-spinner {
+  width: 45px;
+  height: 45px;
+
+  border: 4px solid #e5ede0;
+  border-top-color: #47764d;
+  border-radius: 50%;
+
+  animation: cf-spin 0.85s linear infinite;
+}
+
+@keyframes cf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cf-loading h2,
+.cf-error h2 {
+  color: var(--cf-green);
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.cf-loading p,
+.cf-error p {
+  max-width: 500px;
+  color: var(--cf-muted);
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.cf-error > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 65px;
+  height: 65px;
+
+  background: #fff1e4;
+  border-radius: 18px;
+
+  color: #a56b35;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.cf-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding: 20px 5px 5px;
+  border-top: 1px solid var(--cf-border);
+}
+
+.cf-footer span {
+  color: #56734e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cf-footer p {
+  color: #8b9786;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   RESPONSIVE - SMALL DESKTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .cf-hero {
+    padding: 34px;
+    gap: 25px;
+  }
+
+  .cf-hero-revenue {
+    padding: 24px;
+  }
+
+  .cf-stats-grid {
+    gap: 14px;
+  }
+
+  .cf-stat {
+    padding: 20px;
+  }
+
+  .cf-section {
+    padding: 25px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 1000px) {
+  .cf-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .cf-hero-revenue {
+    width: 100%;
+  }
+
+  .cf-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cf-three-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cf-three-columns .cf-stat {
+    padding: 16px;
+  }
+
+  .cf-personal-banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cf-project-grid,
+  .cf-settlement-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE - MOBILE
+========================================== */
+
+@media (max-width: 650px) {
+  .cf-page {
+    gap: 18px;
+    padding-top: 4px;
+  }
+
+  .cf-hero {
+    padding: 25px;
+    gap: 23px;
+    border-radius: 20px;
+  }
+
+  .cf-hero h1 {
+    font-size: 33px;
+    letter-spacing: -0.8px;
+  }
+
+  .cf-hero-content > p {
+    font-size: 13px;
+  }
+
+  .cf-hero-revenue {
+    padding: 20px;
+    border-radius: 17px;
+  }
+
+  .cf-hero-revenue strong {
+    font-size: 31px;
+  }
+
+  .cf-hero-tags {
+    gap: 7px;
+  }
+
+  .cf-hero-tags span {
+    font-size: 10px;
+    padding: 7px 10px;
+  }
+
+  .cf-scope {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 17px;
+  }
+
+  .cf-stats-grid,
+  .cf-three-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .cf-stat,
+  .cf-three-columns .cf-stat {
+    min-height: 150px;
+    padding: 15px;
+    gap: 10px;
+    border-radius: 15px;
+  }
+
+  .cf-stat > strong {
+    font-size: 22px;
+  }
+
+  .cf-stat > small {
+    font-size: 11px;
+  }
+
+  .cf-stat > p {
+    font-size: 11px;
+  }
+
+  .cf-stat-icon {
+    width: 37px;
+    height: 37px;
+    font-size: 18px;
+  }
+
+  .cf-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 6px;
+    border-radius: 12px;
+  }
+
+  .cf-tabs button {
+    flex: 0 0 auto;
+    padding: 11px 15px;
+    font-size: 12px;
+  }
+
+  .cf-section {
+    padding: 19px;
+    gap: 20px;
+    border-radius: 18px;
+  }
+
+  .cf-progress-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cf-progress-card {
+    padding: 16px;
+  }
+
+  .cf-personal-banner {
+    padding: 23px;
+    gap: 20px;
+    border-radius: 18px;
+  }
+
+  .cf-personal-amount {
+    padding: 20px;
+  }
+
+  .cf-project-card,
+  .cf-settlement-card {
+    padding: 17px;
+    gap: 16px;
+    border-radius: 16px;
+  }
+
+  .cf-metrics {
+    gap: 9px;
+  }
+
+  .cf-metrics > div {
+    padding: 12px;
+  }
+
+  .cf-metrics strong {
+    font-size: 15px;
+  }
+
+  .cf-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cf-toolbar input,
+  .cf-toolbar select {
+    flex: auto;
+    width: 100%;
+  }
+
+  .cf-member-header {
+    flex-wrap: wrap;
+  }
+
+  .cf-member-info {
+    flex: 1 1 120px;
+  }
+
+  .cf-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cf-info,
+  .cf-warning {
+    padding: 15px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE - SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+  .cf-stats-grid,
+  .cf-three-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cf-stat {
+    min-height: 135px;
+  }
+
+  .cf-hero h1 {
+    font-size: 28px;
+  }
+
+  .cf-hero {
+    padding: 20px;
+  }
+
+  .cf-section {
+    padding: 14px;
+  }
+
+  .cf-chart-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-page *,
+  .cf-page *::before,
+  .cf-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .cf-stat:hover,
+  .cf-project-card:hover,
+  .cf-settlement-card:hover,
+  .cf-primary:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   END OF COMMUNITY FINANCE STYLES
+========================================== */

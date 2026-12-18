@@ -1,0 +1,891 @@
+/* ==========================================
+   GREENNOVA - UNIFIED HARVEST HISTORY
+========================================== */
+
+.uh-page {
+  --uh-green: #254b35;
+  --uh-green-light: #e8efdf;
+  --uh-muted: #75836d;
+  --uh-border: #dfe7d8;
+  --uh-white: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+  animation: uhFadeIn 0.4s ease;
+}
+
+.uh-page,
+.uh-page * {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.uh-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 30px;
+  border-radius: 24px;
+  background: linear-gradient(
+    125deg,
+    #e5edda 0%,
+    #f5f7ee 100%
+  );
+  border: 1px solid var(--uh-border);
+}
+
+.uh-header h2 {
+  margin: 8px 0 12px;
+  color: var(--uh-green);
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.uh-header .gn-muted {
+  max-width: 580px;
+  margin: 0;
+  color: #65755d;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* ==========================================
+   REFRESH BUTTON
+========================================== */
+
+.uh-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 20px;
+  background: var(--uh-green);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.uh-refresh:hover:not(:disabled) {
+  background: #376345;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px #254b3520;
+}
+
+.uh-refresh:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* ==========================================
+   STATISTICS GRID
+========================================== */
+
+.uh-page .uh-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+}
+
+.uh-page .uh-stat-grid .gn-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  padding: 25px;
+  min-height: 170px;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid var(--uh-border);
+  border-radius: 20px;
+  box-shadow: 0 5px 20px #254b3508;
+  transition: all 0.25s ease;
+}
+
+.uh-page .uh-stat-grid .gn-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #a4bb94;
+  box-shadow: 0 10px 25px #254b3510;
+}
+
+.uh-page .uh-stat-grid .gn-stat-card > svg {
+  color: #64875a;
+  background: #eaf0e2;
+  width: 46px;
+  height: 46px;
+  padding: 11px;
+  border-radius: 13px;
+}
+
+.uh-page .uh-stat-grid .gn-stat-card span {
+  color: var(--uh-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.uh-page .uh-stat-grid .gn-stat-card strong {
+  color: var(--uh-green);
+  font-size: clamp(20px, 2.3vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.uh-page .uh-stat-grid .gn-stat-card:first-child {
+  background: linear-gradient(
+    145deg,
+    #254b35,
+    #3c6748
+  );
+  border-color: #254b35;
+}
+
+.uh-page .uh-stat-grid .gn-stat-card:first-child strong {
+  color: #ffffff;
+}
+
+.uh-page .uh-stat-grid .gn-stat-card:first-child span {
+  color: #e0ead9;
+}
+
+.uh-page .uh-stat-grid .gn-stat-card:first-child > svg {
+  background: #ffffff20;
+  color: #ffffff;
+}
+
+/* ==========================================
+   HARVEST SUMMARY
+========================================== */
+
+.uh-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px;
+  background: #f3f6ed;
+  border: 1px solid var(--uh-border);
+  border-radius: 18px;
+}
+
+.uh-summary > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  min-width: 0;
+}
+
+.uh-summary > div:not(:last-child) {
+  border-right: 1px solid #dce5d4;
+}
+
+.uh-summary svg {
+  color: #729168;
+}
+
+.uh-summary span {
+  color: #75836d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.uh-summary strong {
+  color: var(--uh-green);
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   FILTER TOOLBAR
+========================================== */
+
+.uh-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.uh-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  background: #eef2e8;
+  border: 1px solid var(--uh-border);
+  border-radius: 15px;
+}
+
+.uh-filters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  color: #6c7e64;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.uh-filters button:hover {
+  color: var(--uh-green);
+  background: #e1ead9;
+}
+
+.uh-filters button.active {
+  background: var(--uh-green);
+  color: #ffffff;
+  box-shadow: 0 3px 10px #254b3520;
+}
+
+.uh-result-count {
+  color: #829078;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ==========================================
+   SECTION HEADINGS
+========================================== */
+
+.uh-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.uh-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.uh-section-heading > svg {
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  background: #e7efdf;
+  border-radius: 12px;
+  color: #5f8055;
+  flex-shrink: 0;
+}
+
+.uh-section-heading h3 {
+  color: var(--uh-green);
+  font-size: 21px;
+  margin: 0 0 5px;
+}
+
+.uh-section-heading p {
+  color: var(--uh-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==========================================
+   HARVEST CARDS GRID
+========================================== */
+
+.uh-page .uh-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+  margin: 0;
+}
+
+/* ==========================================
+   HARVEST CARD
+========================================== */
+
+.uh-page .uh-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 15px;
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--uh-border);
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 5px 20px #254b3508;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.uh-page .uh-card:hover {
+  transform: translateY(-4px);
+  border-color: #a8bd99;
+  box-shadow: 0 12px 28px #254b3512;
+}
+
+.uh-page .uh-card h3 {
+  color: var(--uh-green);
+  font-size: 27px;
+  letter-spacing: -0.6px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.uh-page .uh-card p {
+  color: var(--uh-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.uh-page .uh-card .gn-tag {
+  align-self: flex-start;
+  background: #e9f2e3;
+  color: #48713f;
+  border: 1px solid #dce9d5;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ==========================================
+   CARD HEADER
+========================================== */
+
+.uh-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.uh-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 17px;
+  background: #e9efdf;
+  color: #628459;
+}
+
+.uh-source {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.uh-personal-source {
+  color: #647b43;
+  background: #edf1df;
+}
+
+.uh-community-source {
+  color: #356c57;
+  background: #e1eee6;
+}
+
+/* ==========================================
+   COMMUNITY CARD
+========================================== */
+
+.uh-page .uh-community-card {
+  border-top: 4px solid #719a70;
+}
+
+.uh-community-card .uh-card-icon {
+  background: #e1eee6;
+  color: #46795e;
+}
+
+.uh-page .uh-card .uh-project-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #607956;
+}
+
+.uh-community-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #78866e;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.uh-community-name svg {
+  flex-shrink: 0;
+}
+
+.uh-project-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  background: #f4f7ef;
+  border-radius: 10px;
+  color: #78866e;
+  font-size: 12px;
+}
+
+.uh-project-status strong {
+  color: #52764c;
+  text-transform: capitalize;
+}
+
+/* ==========================================
+   COMMUNITY HARVEST METRICS
+========================================== */
+
+.uh-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.uh-metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  min-height: 90px;
+  min-width: 0;
+  background: #f4f7ef;
+  border: 1px solid #e6ecdf;
+  border-radius: 12px;
+}
+
+.uh-metric span {
+  color: #78866e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.uh-metric strong {
+  color: var(--uh-green);
+  font-size: 21px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   PERSONAL HARVEST DETAILS
+========================================== */
+
+.uh-page .uh-card .gn-garden-detail {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 0;
+  color: #73836b;
+  font-size: 13px;
+  line-height: 1.5;
+  border-bottom: 1px solid #edf0e8;
+}
+
+.uh-page .uh-card .gn-garden-detail svg {
+  color: #78976b;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   YIELD HIGHLIGHT
+========================================== */
+
+.uh-page .uh-card .gn-harvest-yield {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: auto;
+  padding: 22px;
+  background: linear-gradient(
+    130deg,
+    #e5edda,
+    #f1f5e9
+  );
+  border: 1px solid #dfe8d5;
+  border-radius: 16px;
+}
+
+.uh-page .gn-harvest-yield svg {
+  color: #6a8a5f;
+}
+
+.uh-page .gn-harvest-yield strong {
+  color: var(--uh-green);
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+
+.uh-page .gn-harvest-yield span {
+  color: #75876b;
+  font-size: 13px;
+}
+
+/* ==========================================
+   LOADING STATE
+========================================== */
+
+.uh-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 200px;
+  padding: 30px;
+  background: #f5f7f0;
+  border: 1px solid var(--uh-border);
+  border-radius: 20px;
+  color: #6f8e63;
+  text-align: center;
+}
+
+.uh-loading p {
+  color: var(--uh-muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.uh-spinning {
+  animation: uhSpin 1s linear infinite;
+}
+
+/* ==========================================
+   ERROR AND PARTIAL DATA WARNING
+========================================== */
+
+.uh-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 20px;
+  background: #fff8e9;
+  border: 1px solid #eadbb6;
+  border-radius: 15px;
+  color: #896d35;
+}
+
+.uh-warning > svg {
+  flex-shrink: 0;
+}
+
+.uh-warning strong {
+  font-size: 14px;
+}
+
+.uh-warning p {
+  margin: 7px 0 0;
+  color: #927d51;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.uh-page .uh-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 280px;
+  padding: 40px 20px;
+  background: #f7f9f3;
+  border: 1px dashed #cad8c0;
+  border-radius: 22px;
+  text-align: center;
+}
+
+.uh-empty > svg {
+  color: #8da580;
+}
+
+.uh-page .uh-empty h3 {
+  color: var(--uh-green);
+  font-size: 23px;
+  margin: 0;
+}
+
+.uh-page .uh-empty p {
+  color: var(--uh-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 380px;
+  margin: 0;
+}
+
+/* ==========================================
+   FOOTER NOTE
+========================================== */
+
+.uh-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px;
+  background: #f2f5ed;
+  border-radius: 12px;
+  color: #7b8e70;
+}
+
+.uh-footer svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.uh-footer p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.uh-page button:focus-visible {
+  outline: 3px solid #8eaf79;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes uhSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes uhFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 1200px) {
+  .uh-page .uh-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .uh-page .uh-stat-grid .gn-stat-card {
+    min-height: 145px;
+  }
+
+  .uh-page .uh-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 900px) {
+  .uh-page .uh-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .uh-summary {
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .uh-summary > div {
+    padding: 10px;
+  }
+
+  .uh-summary strong {
+    font-size: 20px;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+  .uh-page {
+    gap: 20px;
+  }
+
+  .uh-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .uh-header h2 {
+    font-size: 30px;
+  }
+
+  .uh-refresh {
+    width: 100%;
+  }
+
+  .uh-page .uh-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .uh-page .uh-stat-grid .gn-stat-card {
+    padding: 16px;
+    min-height: 140px;
+    gap: 10px;
+  }
+
+  .uh-page .uh-stat-grid .gn-stat-card strong {
+    font-size: 22px;
+  }
+
+  .uh-page .uh-stat-grid .gn-stat-card span {
+    font-size: 12px;
+  }
+
+  .uh-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .uh-summary > div {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 8px;
+  }
+
+  .uh-summary > div:not(:last-child) {
+    border-right: none;
+    border-bottom: 1px solid #dce5d4;
+  }
+
+  .uh-summary strong {
+    font-size: 17px;
+  }
+
+  .uh-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .uh-filters {
+    width: 100%;
+  }
+
+  .uh-filters button {
+    flex: 1;
+    padding: 12px 6px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .uh-filters button svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .uh-page .uh-card {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .uh-metric {
+    padding: 13px;
+  }
+
+  .uh-metric strong {
+    font-size: 19px;
+  }
+
+  .uh-source {
+    font-size: 10px;
+    padding: 7px 10px;
+  }
+
+  .uh-page .gn-harvest-yield strong {
+    font-size: 28px;
+  }
+
+  .uh-section-heading h3 {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 360px) {
+  .uh-page .uh-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .uh-filters button svg {
+    display: none;
+  }
+
+  .uh-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .uh-page,
+  .uh-page *,
+  .uh-page *::before,
+  .uh-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

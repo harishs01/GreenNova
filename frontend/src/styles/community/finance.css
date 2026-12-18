@@ -1,0 +1,1189 @@
+/* ==================================================
+   GREENNOVA - PROJECT FINANCE
+   Botanical + Workspace Design
+================================================== */
+
+.pf-page,
+.pf-settlement {
+  --pf-green: #234632;
+  --pf-primary: #47764d;
+  --pf-light: #edf3e8;
+  --pf-muted: #71806d;
+  --pf-border: #dfe7dc;
+  --pf-white: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  width: 100%;
+  min-width: 0;
+  color: var(--pf-green);
+}
+
+.pf-page *,
+.pf-settlement *,
+.pf-sale-modal *,
+.pf-settlement-modal * {
+  box-sizing: border-box;
+}
+
+.pf-page h2,
+.pf-page h3,
+.pf-page p,
+.pf-settlement h2,
+.pf-settlement h3,
+.pf-settlement p {
+  margin: 0;
+}
+
+/* ==================================================
+   FINANCE HERO
+================================================== */
+
+.pf-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 38px;
+  min-height: 230px;
+  border-radius: 26px;
+  color: #ffffff;
+  background: linear-gradient(
+    125deg,
+    #173b29 0%,
+    #315d3d 65%,
+    #66834c 100%
+  );
+  box-shadow: 0 12px 32px rgba(35, 70, 50, 0.12);
+}
+
+.pf-hero::before {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  right: -100px;
+  top: -180px;
+  pointer-events: none;
+}
+
+.pf-hero::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  right: -40px;
+  bottom: -190px;
+  pointer-events: none;
+}
+
+.pf-hero > div {
+  position: relative;
+  z-index: 1;
+}
+
+.pf-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #71876a;
+  margin-bottom: 10px;
+}
+
+.pf-hero .pf-eyebrow,
+.pf-settlement-hero .pf-eyebrow {
+  color: #c5d9b8;
+}
+
+.pf-hero h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.pf-hero p {
+  max-width: 540px;
+  color: #dce8d7;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.pf-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.pf-hero-tags span {
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 30px;
+  color: #ffffff;
+  font-size: 11px;
+}
+
+.pf-hero-revenue {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 220px;
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.pf-hero-revenue small {
+  color: #dce8d7;
+  font-size: 12px;
+}
+
+.pf-hero-revenue strong {
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.pf-hero-revenue > span {
+  font-size: 11px;
+  color: #c5d9b8;
+}
+
+/* ==================================================
+   SUMMARY STATISTICS
+================================================== */
+
+.pf-stats-grid,
+.pf-settlement-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pf-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px;
+  min-height: 175px;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #dfe7dc;
+  border-radius: 20px;
+  box-shadow: 0 4px 14px rgba(35, 70, 50, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pf-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(35, 70, 50, 0.08);
+}
+
+.pf-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #edf3e8;
+  color: #47764d;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.pf-stat small {
+  color: #71806d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pf-stat strong {
+  color: #234632;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.pf-stat p {
+  color: #82907e;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ==================================================
+   SECTION CONTAINERS
+================================================== */
+
+.pf-section,
+.pf-controls,
+.pf-personal,
+.pf-settlement-summary {
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #dfe7dc;
+  border-radius: 24px;
+  min-width: 0;
+}
+
+.pf-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.pf-section-heading h2,
+.pf-settlement-summary h2 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 500;
+  color: #234632;
+  margin-bottom: 8px;
+}
+
+.pf-section-heading p {
+  color: #71806d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ==================================================
+   PERSONAL EARNINGS
+================================================== */
+
+.pf-personal {
+  background: linear-gradient(
+    135deg,
+    #eaf1e4,
+    #f7f9f3
+  );
+  border-color: #d6e3ce;
+}
+
+.pf-personal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pf-personal .pf-stat {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* ==================================================
+   PROGRESS CARDS
+================================================== */
+
+.pf-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pf-progress-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 25px;
+  border: 1px solid #dfe7dc;
+  border-radius: 20px;
+  background: #ffffff;
+}
+
+.pf-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pf-progress-heading h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #234632;
+}
+
+.pf-progress-heading strong {
+  color: #47764d;
+  font-size: 21px;
+}
+
+.pf-track {
+  width: 100%;
+  height: 10px;
+  background: #e7ede3;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.pf-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    #315d3d,
+    #86a66b
+  );
+  transition: width 0.5s ease;
+}
+
+.pf-progress-card p {
+  font-size: 12px;
+  color: #71806d;
+}
+
+/* ==================================================
+   CREATOR FINANCE CONTROLS
+================================================== */
+
+.pf-control-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pf-control-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 25px;
+  border: 1px solid #dfe7dc;
+  border-radius: 20px;
+  background: #f8faf5;
+}
+
+.pf-control-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: #e6efdf;
+  font-size: 24px;
+}
+
+.pf-control-card h3 {
+  font-size: 19px;
+  color: #234632;
+}
+
+.pf-control-card p {
+  font-size: 13px;
+  color: #71806d;
+  line-height: 1.7;
+  flex: 1;
+}
+
+.pf-control-card small {
+  font-size: 11px;
+  color: #82907e;
+}
+
+.pf-control-card button {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.pf-page button:disabled,
+.pf-settlement button:disabled,
+.pf-sale-modal button:disabled,
+.pf-settlement-modal button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==================================================
+   CROP FINANCE CARDS
+================================================== */
+
+.pf-crop-grid,
+.pf-member-grid,
+.pf-settlement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pf-crop-card,
+.pf-member-card,
+.pf-settlement-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #dfe7dc;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(35, 70, 50, 0.04);
+}
+
+.pf-crop-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pf-crop-header h3 {
+  font-size: 19px;
+  color: #234632;
+}
+
+.pf-crop-metrics,
+.pf-member-metrics,
+.pf-sale-stock,
+.pf-settlement-modal-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pf-crop-metrics > div,
+.pf-member-metrics > div,
+.pf-sale-stock > div,
+.pf-settlement-modal-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+  background: #f3f6ef;
+  border: 1px solid #e6ece0;
+  border-radius: 13px;
+}
+
+.pf-crop-metrics small,
+.pf-member-metrics small,
+.pf-sale-stock small,
+.pf-settlement-modal-metrics small {
+  font-size: 11px;
+  color: #71806d;
+  line-height: 1.5;
+}
+
+.pf-crop-metrics strong,
+.pf-member-metrics strong,
+.pf-sale-stock strong,
+.pf-settlement-modal-metrics strong {
+  font-size: 16px;
+  color: #234632;
+  overflow-wrap: anywhere;
+}
+
+.pf-crop-revenue,
+.pf-settlement-amount {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 18px;
+  background: #eaf1e4;
+  border-radius: 14px;
+}
+
+.pf-crop-revenue small,
+.pf-settlement-amount small {
+  color: #71806d;
+  font-size: 12px;
+}
+
+.pf-crop-revenue strong,
+.pf-settlement-amount strong {
+  color: #234632;
+  font-size: 28px;
+  overflow-wrap: anywhere;
+}
+
+/* ==================================================
+   MEMBER PROFILE
+================================================== */
+
+.pf-member-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.pf-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: linear-gradient(
+    135deg,
+    #e0ebd7,
+    #c9ddbd
+  );
+  border-radius: 50%;
+  color: #315d3d;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.pf-member-header h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #234632;
+  overflow-wrap: anywhere;
+  margin-bottom: 5px;
+}
+
+.pf-member-header small {
+  font-size: 11px;
+  color: #71806d;
+}
+
+/* ==================================================
+   SETTLEMENT STATUS BADGES
+================================================== */
+
+.pf-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: fit-content;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: #eef1ec;
+  color: #71806d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pf-status.pending {
+  background: #fff3d9;
+  color: #9a6817;
+}
+
+.pf-status.paid {
+  background: #e2f2df;
+  color: #2f743a;
+}
+
+.pf-status.not_required {
+  background: #eaf0f4;
+  color: #587386;
+}
+
+.pf-status.not_finalized {
+  background: #f0f1ed;
+  color: #777e71;
+}
+
+/* ==================================================
+   SALES HISTORY TABLE
+================================================== */
+
+.pf-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #dfe7dc;
+  border-radius: 16px;
+}
+
+.pf-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.pf-table th {
+  padding: 16px;
+  background: #edf3e8;
+  color: #47764d;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pf-table td {
+  padding: 17px 16px;
+  border-bottom: 1px solid #e8ede4;
+  font-size: 13px;
+  color: #465b42;
+}
+
+.pf-table td strong {
+  color: #234632;
+}
+
+.pf-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.pf-table tbody tr:hover {
+  background: #f7f9f4;
+}
+
+.pf-empty-icon {
+  display: block;
+  font-size: 42px;
+  margin-bottom: 14px;
+}
+
+/* ==================================================
+   SETTLEMENT SUMMARY
+================================================== */
+
+.pf-settlement-summary {
+  background: #f6f9f2;
+}
+
+.pf-settlement-summary .pf-stats-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 22px;
+}
+
+.pf-settlement-summary > p {
+  margin-top: 20px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #71806d;
+}
+
+/* ==================================================
+   SETTLEMENT MANAGEMENT
+================================================== */
+
+.pf-settlement-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 32px;
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    #234632,
+    #54794a
+  );
+  color: #ffffff;
+}
+
+.pf-settlement-hero h2 {
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.pf-settlement-hero p {
+  color: #dce8d7;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.pf-settlement-hero-amount {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  min-width: 180px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 17px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.pf-settlement-hero-amount small {
+  color: #dce8d7;
+  font-size: 12px;
+}
+
+.pf-settlement-hero-amount strong {
+  color: #ffffff;
+  font-size: 32px;
+  overflow-wrap: anywhere;
+}
+
+.pf-settlement-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pf-settlement-filters button {
+  padding: 10px 18px;
+  border: 1px solid #dfe7dc;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #71806d;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.pf-settlement-filters button:hover {
+  background: #edf3e8;
+  color: #234632;
+}
+
+.pf-settlement-filters button.active {
+  background: #315d3d;
+  border-color: #315d3d;
+  color: #ffffff;
+}
+
+.pf-pay-button {
+  width: 100%;
+}
+
+.pf-paid-message {
+  padding: 13px;
+  background: #e8f3e4;
+  color: #397443;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pf-payment-note {
+  padding: 12px;
+  background: #fff7e5;
+  color: #92703b;
+  border-radius: 11px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==================================================
+   COMPLETION BANNER
+================================================== */
+
+.pf-completion-banner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  border: 1px solid #c7dfbd;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    #e6f3df,
+    #f4f9ef
+  );
+}
+
+.pf-completion-banner > span {
+  font-size: 35px;
+}
+
+.pf-completion-banner h3 {
+  font-size: 20px;
+  color: #315d3d;
+  margin-bottom: 7px;
+}
+
+.pf-completion-banner p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #71806d;
+}
+
+/* ==================================================
+   FINANCE MODALS
+================================================== */
+
+.pf-sale-modal,
+.pf-settlement-modal {
+  width: min(680px, calc(100vw - 32px));
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  border-radius: 24px;
+  background: #ffffff;
+}
+
+.pf-sale-modal form,
+.pf-settlement-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pf-sale-modal .jf-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.pf-sale-modal .jf-fieldset label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #234632;
+}
+
+.pf-sale-modal input,
+.pf-sale-modal select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dfe7dc;
+  border-radius: 11px;
+  background: #f8faf5;
+  color: #234632;
+  font-size: 14px;
+  outline: none;
+}
+
+.pf-sale-modal input:focus,
+.pf-sale-modal select:focus {
+  border-color: #7da171;
+  box-shadow: 0 0 0 3px rgba(125, 161, 113, 0.12);
+}
+
+.pf-sale-modal .jf-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+/* ==================================================
+   REVENUE PREVIEW
+================================================== */
+
+.pf-revenue-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 24px;
+  border-radius: 17px;
+  background: linear-gradient(
+    135deg,
+    #234632,
+    #47764d
+  );
+  color: #ffffff;
+}
+
+.pf-revenue-preview > span,
+.pf-revenue-preview > small {
+  color: #dce8d7;
+  font-size: 12px;
+}
+
+.pf-revenue-preview h2 {
+  color: #ffffff;
+  font-size: 36px;
+  font-weight: 700;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.pf-revenue-preview p {
+  color: #dce8d7;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==================================================
+   SETTLEMENT MODAL PROFILE
+================================================== */
+
+.pf-settlement-profile {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 18px;
+  margin: 18px 0;
+  background: #f3f6ef;
+  border-radius: 16px;
+}
+
+.pf-settlement-profile > div:nth-child(2) {
+  flex: 1;
+}
+
+.pf-settlement-profile h3 {
+  font-size: 17px;
+  color: #234632;
+  margin: 0 0 5px;
+}
+
+.pf-settlement-profile p {
+  font-size: 12px;
+  color: #71806d;
+  margin: 0;
+}
+
+/* ==================================================
+   CROP REVENUE BREAKDOWN
+================================================== */
+
+.pf-settlement-breakdown {
+  padding: 20px;
+  margin: 18px 0;
+  border: 1px solid #dfe7dc;
+  border-radius: 15px;
+}
+
+.pf-settlement-breakdown h3 {
+  font-size: 15px;
+  color: #234632;
+  margin: 0 0 16px;
+}
+
+.pf-breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e8ede4;
+}
+
+.pf-breakdown-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.pf-breakdown-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pf-breakdown-row strong {
+  font-size: 13px;
+  color: #234632;
+}
+
+.pf-breakdown-row small {
+  font-size: 11px;
+  color: #71806d;
+}
+
+/* ==================================================
+   PAYMENT CONFIRMATION
+================================================== */
+
+.pf-confirm-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 17px;
+  margin-top: 18px;
+  border: 1px solid #cddfc5;
+  border-radius: 13px;
+  background: #f0f6eb;
+  color: #465b42;
+  font-size: 13px;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.pf-confirm-checkbox input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  accent-color: #47764d;
+}
+
+.pf-final-payment-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 17px;
+  margin: 18px 0;
+  background: #eaf5e4;
+  border: 1px solid #c7dfbd;
+  border-radius: 14px;
+}
+
+.pf-final-payment-notice > span {
+  font-size: 25px;
+}
+
+.pf-final-payment-notice strong {
+  color: #315d3d;
+  font-size: 14px;
+}
+
+.pf-final-payment-notice p {
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #71806d;
+}
+
+/* ==================================================
+   KEYBOARD ACCESSIBILITY
+================================================== */
+
+.pf-page button:focus-visible,
+.pf-settlement button:focus-visible,
+.pf-sale-modal button:focus-visible,
+.pf-settlement-modal button:focus-visible {
+  outline: 3px solid #86a66b;
+  outline-offset: 3px;
+}
+
+/* ==================================================
+   TABLET RESPONSIVENESS
+================================================== */
+
+@media (max-width: 1100px) {
+  .pf-stats-grid,
+  .pf-settlement-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pf-hero {
+    padding: 28px;
+  }
+
+  .pf-member-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==================================================
+   MOBILE RESPONSIVENESS
+================================================== */
+
+@media (max-width: 768px) {
+  .pf-page,
+  .pf-settlement {
+    gap: 18px;
+  }
+
+  .pf-hero,
+  .pf-settlement-hero {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 25px;
+    border-radius: 20px;
+  }
+
+  .pf-hero-revenue,
+  .pf-settlement-hero-amount {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .pf-personal-grid,
+  .pf-progress-grid,
+  .pf-control-grid,
+  .pf-crop-grid,
+  .pf-member-grid,
+  .pf-settlement-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pf-section,
+  .pf-controls,
+  .pf-personal,
+  .pf-settlement-summary {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .pf-settlement-summary .pf-stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pf-stat {
+    padding: 18px;
+    min-height: 150px;
+  }
+
+  .pf-section-heading h2 {
+    font-size: 24px;
+  }
+
+  .pf-sale-modal,
+  .pf-settlement-modal {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pf-stats-grid,
+  .pf-settlement-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pf-crop-metrics,
+  .pf-member-metrics,
+  .pf-sale-stock,
+  .pf-settlement-modal-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pf-sale-modal .jf-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pf-crop-card,
+  .pf-member-card,
+  .pf-settlement-card {
+    padding: 18px;
+  }
+
+  .pf-revenue-preview h2 {
+    font-size: 28px;
+  }
+
+  .pf-progress-heading {
+    flex-wrap: wrap;
+  }
+
+  .pf-settlement-filters button {
+    padding: 9px 13px;
+    font-size: 11px;
+  }
+
+  .pf-completion-banner {
+    align-items: flex-start;
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-stat,
+  .pf-fill,
+  .pf-settlement-filters button {
+    transition: none;
+  }
+
+  .pf-stat:hover {
+    transform: none;
+  }
+}

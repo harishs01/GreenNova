@@ -8,15 +8,19 @@ import {
   ShoppingBasket,
   BookOpen,
   History,
+  Users,
   LogOut
 } from "lucide-react";
 
+import { useNavigate } from "react-router-dom";
 
 export default function GrowerSidebar({
   active,
   onNavigate,
   onLogout
 }) {
+
+  const navigate = useNavigate();
 
   const menu = [
 
@@ -72,10 +76,26 @@ export default function GrowerSidebar({
       id: "harvest",
       label: "Harvest History",
       icon: History
+    },
+
+    {
+      id: "community",
+      label: "Community",
+      icon: Users
     }
 
   ];
 
+  const handleNavigation = (id) => {
+
+    if (id === "community") {
+      navigate("/community-preview");
+      return;
+    }
+
+    onNavigate(id);
+
+  };
 
   return (
 
@@ -102,7 +122,7 @@ export default function GrowerSidebar({
             className={`gn-nav-item ${
               active === id ? "active" : ""
             }`}
-            onClick={() => onNavigate(id)}
+            onClick={() => handleNavigation(id)}
           >
 
             <Icon size={19} />
