@@ -11,6 +11,7 @@ import {
   History,
   Users,
   CloudSun,
+  Store,
   LogOut
 } from "lucide-react";
 
@@ -25,6 +26,12 @@ export default function GrowerSidebar({
   const navigate = useNavigate();
 
   const menu = [
+
+    {
+      id: "seller",
+      label: "Seller Studio",
+      icon: Store
+    },
 
     {
       id: "overview",
@@ -100,14 +107,18 @@ export default function GrowerSidebar({
 
   const handleNavigation = (id) => {
 
-    if (id === "community") {
-      navigate("/community-preview");
-      return;
-    }
+  if (id === "seller") {
+    navigate("/seller/dashboard");
+    return;
+  }
 
-    onNavigate(id);
+  if (id === "community") {
+    navigate("/community-preview");
+    return;
+  }
 
-  };
+  onNavigate(id);
+};
 
   return (
 

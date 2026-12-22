@@ -142,3 +142,48 @@ backend/test_user_notification.py
 
 # Python virtual environment
 venv312/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Frontend
+node_modules/
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Firebase credentials
+serviceAccountKey.json
+firebase-adminsdk*.json
+
+# Testing output
+.pytest_cache/
+.coverage
+htmlcov/
+coverage/
+firebase-debug.log
+firestore-debug.log
+
+# Temporary files
+temp_uploads/
+backend/GreenNova_Models - Copy.zip
+
+# Generated test artifacts
+/backend/reports/
+.coverage
+.pytest_cache/
+htmlcov/
+coverage/
+
+# Accidental files
+*.pynotepad
+/tatus --short
+
+# Duplicate archive
+/backend/GreenNova_Models - Copy.zip

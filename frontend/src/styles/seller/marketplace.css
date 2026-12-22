@@ -1,0 +1,31 @@
+.ss-market-summary {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px;
+}
+.ss-market-summary>div {background:#fff;border:1px solid var(--ss-border);border-radius:16px;padding:20px}
+.ss-market-summary span {display:block;font-size:13px;color:#657466}
+.ss-market-summary strong {display:block;font-size:25px;color:var(--ss-dark);margin-top:8px;overflow-wrap:anywhere}
+.ss-market-toolbar {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0}
+.ss-market-filters {display:flex;gap:6px;flex-wrap:wrap}
+.ss-market-filter {border:1px solid var(--ss-border);background:white;color:var(--ss-dark);padding:9px 14px;border-radius:9px;text-transform:capitalize}
+.ss-market-filter.active{background:var(--ss-dark);border-color:var(--ss-dark);color:white}
+.ss-listing-status{padding:6px 11px;border-radius:20px;font-size:12px;font-weight:600;text-transform:capitalize}
+.ss-status-active{background:#e9f2e5;color:#28603b}
+.ss-status-paused{background:#fff1d9;color:#805b17}
+.ss-status-cancelled{background:#edf0ec;color:#606b62}
+.ss-listing-card .ss-stock-value small{font-size:15px;font-weight:500;margin-left:4px}
+.ss-listing-description{white-space:pre-wrap;overflow-wrap:anywhere}
+.ss-market-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ss-market-actions button{flex:1}
+.ss-market-cancel{display:inline-flex;gap:7px;align-items:center;justify-content:center;color:#a13d2a;background:#fff4ef;border:1px solid #f0cfc5;border-radius:10px;padding:12px;font-weight:600}
+.ss-market-notice{border:1px solid #ebd7ab;background:#fff8e8;color:#73561c;padding:14px;border-radius:12px;margin:16px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ss-market-notice .ss-secondary{margin-left:auto}
+.ss-listing-source{background:#f1f6eb;border-radius:12px;padding:16px;margin-bottom:18px;overflow-wrap:anywhere}
+.ss-listing-source h3{font-size:22px;margin:10px 0 3px}
+.ss-listing-source p{margin:4px 0 12px}
+.ss-listing-source strong{font-size:13px;color:#28603b}
+.ss-listing-modal textarea{width:100%;border:1px solid var(--ss-border);border-radius:9px;background:#fafcf8;padding:12px;resize:vertical;font:inherit;color:#203b2a}
+.ss-listing-modal button:disabled{opacity:.5;cursor:not-allowed}
+.ss-market-stock-actions{display:flex;flex-direction:column;gap:8px}
+.ss-market-stock-actions .ss-secondary{width:100%}
+.ss-marketplace button:focus-visible,.ss-listing-modal button:focus-visible,.ss-listing-modal input:focus-visible,.ss-listing-modal textarea:focus-visible{outline:2px solid #32734d;outline-offset:3px}
+@media(max-width:760px){.ss-market-summary{grid-template-columns:1fr}.ss-market-summary strong{font-size:22px}.ss-market-toolbar>.ss-secondary{width:100%}.ss-market-stock-actions{gap:6px}}

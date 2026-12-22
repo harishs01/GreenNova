@@ -33,6 +33,9 @@ from schemas.community import (
     UpdateSettlementRequest
 )
 from decimal import Decimal, ROUND_HALF_UP
+from services.community_stock import (
+    community_stock_balance, ensure_no_marketplace_reservations
+)
 
 router = APIRouter(
     prefix="/communities",
@@ -392,6 +395,12 @@ def remove_member(
 
         if not member_doc.exists:
             raise HTTPException(404, "Member not found")
+
+        managed_projects = community_ref.collection("projects").where(
+            filter=FieldFilter("created_by", "==", member_uid)
+        ).stream(transaction=transaction)
+        for managed_doc in managed_projects:
+            ensure_no_marketplace_reservations(managed_doc.to_dict())
 
         transaction.delete(member_ref)
 
@@ -1495,6 +1504,9 @@ def update_project(
                     "Harvest cannot be less than delivered quantity"
                 )
 
+            if personal.get("linked_harvest_grams", 0):
+                raise HTTPException(409, "Use linked harvest allocation for this crop")
+
             old_harvest = personal["harvested_grams"]
 
             personal["harvested_grams"] = quantity
@@ -2276,10 +2288,7 @@ def record_project_sale(
                 detail="Crop not found in project"
             )
 
-        available_grams = (
-            crop.get("delivered_grams", 0)
-            - crop.get("sold_grams", 0)
-        )
+        _, _, _, available_grams = community_stock_balance(crop)
 
         if quantity_grams > available_grams:
             raise HTTPException(
@@ -2381,6 +2390,9 @@ def record_project_sale(
             ),
 
             "remaining_unsold_kg": finance_kg(
+                crop.get("delivered_grams", 0) - crop["sold_grams"]
+            ),
+            "remaining_available_kg": finance_kg(
                 available_grams - quantity_grams
             )
         }
@@ -2708,6 +2720,8 @@ def finalize_project_settlements(
                 status_code=400,
                 detail="Project deliveries are not fulfilled"
             )
+
+        ensure_no_marketplace_reservations(project)
 
         participant_docs = list(
             project_ref

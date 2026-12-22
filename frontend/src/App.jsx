@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from "react";
 
 import {
@@ -30,6 +29,9 @@ import GrowerDashboard from "./pages/grower/GrowerDashboard";
 
 import CommunityHome from "./pages/community/CommunityHome";
 import CommunityDetails from "./pages/community/CommunityDetails";
+
+import SellerDashboard from "./pages/seller/SellerDashboard";
+import ConsumerDashboard from "./pages/dashboard/ConsumerDashboard";
 
 import "./App.css";
 
@@ -634,7 +636,7 @@ export default function App() {
           path="/consumer/dashboard"
           element={
             <ProtectedRoute allowedRoles={["consumer"]}>
-              <Placeholder title="Consumer Dashboard" />
+              <ConsumerDashboard />
             </ProtectedRoute>
           }
         />
@@ -647,6 +649,17 @@ export default function App() {
           element={
             <ProtectedRoute allowedRoles={["coordinator"]}>
               <Placeholder title="Coordinator Dashboard" />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* SELLER DASHBOARD */}
+
+        <Route
+          path="/seller/dashboard"
+          element={
+            <ProtectedRoute allowedRoles={["grower"]}>
+              <SellerDashboard />
             </ProtectedRoute>
           }
         />

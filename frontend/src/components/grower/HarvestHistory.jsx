@@ -14,6 +14,8 @@ import {
 
 import { getCommunityHarvests } from "../../services/communityHarvestService";
 
+import { Link } from "react-router-dom";
+
 import "../../styles/grower/harvest-history.css";
 
 // ==========================================
@@ -104,6 +106,18 @@ function PersonalHarvestCard({ plant }) {
         <span>Actual yield</span>
 
       </div>
+
+      {!plant.community_id &&
+        plant.owner_type !== "community" &&
+        Number(plant.actual_yield_kg || 0) >= 0.001 && (
+          <Link
+            to="/seller/dashboard?tab=harvests"
+            className="uh-seller-link"
+          >
+            <Package size={18} />
+            Manage Harvest Allocation
+          </Link>
+        )}
 
     </article>
   );
@@ -310,7 +324,7 @@ export default function HarvestHistory({
   // ==========================================
 
   const personalPlants = Array.isArray(plants)
-    ? plants
+    ? plants.filter((plant) => !plant.community_id && plant.owner_type !== "community")
     : [];
 
   const communityRecords =
@@ -459,7 +473,7 @@ export default function HarvestHistory({
 
           <ShoppingBasket size={24} />
 
-          <span>Total harvested yield</span>
+          <span>Recorded yield (may overlap)</span>
 
           <strong>
 
@@ -830,7 +844,9 @@ export default function HarvestHistory({
 
           Community records represent your cumulative
           harvest per crop and project, not the
-          collective harvest of all members.
+          collective harvest of all members. Personal harvests allocated
+          to community projects may appear in both categories. The combined
+          recorded yield is not a unique physical harvest total.
 
         </p>
 

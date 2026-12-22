@@ -635,6 +635,26 @@
   text-align: center;
 }
 
+.uh-seller-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #32734d;
+  color: white;
+  text-decoration: none;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.uh-seller-link:hover {
+  background: #245b3a;
+  color: white;
+}
+
 .uh-empty > svg {
   color: #8da580;
 }

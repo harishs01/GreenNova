@@ -960,18 +960,48 @@ def remove_plant(
 
 ):
 
-    doc_ref, _ = get_owned_plant(
+    from google.cloud import firestore
 
-        plant_id,
+    doc_ref = db.collection(
+        "garden_plants"
+    ).document(plant_id)
 
-        current_user["uid"]
+    transaction = db.transaction()
 
-    )
+    @firestore.transactional
+    def execute(transaction):
 
-    doc_ref.delete()
+        doc = doc_ref.get(
+            transaction=transaction
+        )
+
+        if not doc.exists:
+
+            raise HTTPException(
+                status_code=404,
+                detail="Plant not found"
+            )
+
+        data = doc.to_dict()
+
+        if data.get("user_id") != current_user["uid"]:
+
+            raise HTTPException(
+                status_code=403,
+                detail="Access denied"
+            )
+
+        if data.get("seller_allocated") or data.get("community_allocated"):
+
+            raise HTTPException(
+                status_code=409,
+                detail="Plant is linked to seller inventory"
+            )
+
+        transaction.delete(doc_ref)
+
+    execute(transaction)
 
     return {
-
         "message": "Plant removed successfully"
-
     }

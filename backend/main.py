@@ -4,6 +4,7 @@ import shutil
 import uuid
 from datetime import datetime, timezone
 
+
 from fastapi import (
     FastAPI,
     File,
@@ -26,7 +27,11 @@ from routes import (
     treatment,
     notifications,
     locations,
-    community
+    community,
+    seller,
+    harvest_allocation,
+    marketplace,
+    community_seller
 )
 
 from dependencies.auth import require_role
@@ -88,6 +93,16 @@ app.include_router(notifications.router)
 app.include_router(locations.router)
 
 app.include_router(community.router)
+
+app.include_router(seller.router)
+
+app.include_router(community_seller.router)
+
+app.include_router(harvest_allocation.router)
+
+app.include_router(marketplace.router)
+from routes import community_marketplace
+app.include_router(community_marketplace.router)
 
 
 # ==========================================
