@@ -1,3 +1,4 @@
+
 import api from "./api";
 import { auth } from "../config/firebase";
 
@@ -38,12 +39,16 @@ export const getSellerInventory = () =>
 export const allocateSellerHarvest = (
   plantId,
   quantityGrams,
-  requestId
+  requestId,
+  pickupId,
+  radius
 ) =>
   request("POST", "/seller/harvest/allocate", {
     plant_id: plantId,
     quantity_g: quantityGrams,
     request_id: requestId,
+    pickup_id: pickupId,
+    delivery_radius_km: radius,
   });
 
 export const allocateCommunityHarvest = ({
@@ -89,3 +94,5 @@ export const sellerError = (error) => {
 
   return error.message || "Something went wrong.";
 };
+export const getPickupPoints = () => request("GET", "/seller/delivery/points");
+

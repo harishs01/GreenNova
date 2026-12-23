@@ -18,6 +18,12 @@ export default function ProductDetailsModal({ product, inCart, onClose, onAdd, r
     onCancel={event => { event.preventDefault(); onClose(); }}>
     <div className="cn-dialog-head">
       <span className="cn-seller-label">{sellerName(product)}</span>
+        {Number.isFinite(product.distance_km) && (
+          <div style={{ color: "#176342", fontSize: 14, margin: "6px 0" }}>
+            <strong>{product.distance_km < 0.01 ? "Under 10 m" : product.distance_km.toFixed(2) + " km"} away</strong>
+            {" · Straight-line distance"}
+          </div>
+        )}
       <button type="button" aria-label="Close product details" className="cn-icon-btn" onClick={onClose}><X size={22}/></button>
     </div>
     <div className="cn-dialog-image"><Leaf size={60} strokeWidth={1.3}/><span>Product photo unavailable</span></div>
@@ -41,3 +47,4 @@ export default function ProductDetailsModal({ product, inCart, onClose, onAdd, r
     </form>
   </dialog>;
 }
+

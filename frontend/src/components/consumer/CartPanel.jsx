@@ -1,8 +1,9 @@
+import { Checkout } from "../Orders";
 import { Minus, Plus, ShoppingBag, Trash2, AlertCircle } from "lucide-react";
 import { formatKg, formatPaise } from "../../services/marketplaceService";
 import { sellerName } from "../../services/consumerCart";
 
-export default function CartPanel({ details, ready, onQuantity, onRemove, onBrowse }) {
+export default function CartPanel({ details, ready, onQuantity, onRemove, onBrowse, uid, address, onPlaced, onRefresh }) {
   const { lines, invalidCount, subtotalPaise } = details;
 
   if (!lines.length) return <section className="cn-empty">
@@ -55,9 +56,7 @@ export default function CartPanel({ details, ready, onQuantity, onRemove, onBrow
       <div className="cn-summary-line"><span>Estimated subtotal</span>
         <strong>{ready ? formatPaise(subtotalPaise) : "—"}</strong></div>
       {ready && invalidCount > 0 && <p className="cn-muted">Unavailable items excluded from the subtotal.</p>}
-      <p className="cn-muted">Delivery and other charges are not included. Prices and stock may change.</p>
-      <button type="button" className="cn-primary" disabled>Checkout not available yet</button>
-      <p className="cn-muted">Your cart does not reserve stock or place an order. Checkout is coming in the next development phase.</p>
+      <Checkout {...{uid, address, details, onPlaced, onRefresh}} disabled={!ready || invalidCount > 0}/>
       <button type="button" className="cn-secondary" onClick={onBrowse}>Continue shopping</button>
     </aside>
   </section>;

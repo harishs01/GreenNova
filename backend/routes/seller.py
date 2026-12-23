@@ -39,6 +39,8 @@ def allocate_seller_harvest(
 
         quantity_g=request.quantity_g,
 
+        pickup_id=request.pickup_id,
+        delivery_radius_km=request.delivery_radius_km,
         request_id=request.request_id
     )
 

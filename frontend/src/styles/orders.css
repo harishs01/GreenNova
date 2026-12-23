@@ -1,0 +1,15 @@
+.go {color:#173e30;overflow-wrap:anywhere;line-height:1.55}
+.go-review {margin:auto;width:min(92vw,480px);max-height:88vh;overflow:auto;box-sizing:border-box;background:white;border:0;border-radius:22px;padding:24px}
+.go-review::backdrop {background:#0b241c88;backdrop-filter:blur(3px)}
+.go h2 {font-size:1.45rem;margin:0 0 14px}
+.go p {color:#52665f;margin:10px 0;font-size:.94rem}
+.go [role=alert] {color:#ad3326}
+.go-row,.go-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.go-row {justify-content:space-between;padding:10px 0;border-bottom:1px solid #e1ece4}
+.go-actions {margin-top:16px}
+.go button {background:white;color:#196845;border:1px solid #b7d2c3;border-radius:12px;cursor:pointer;padding:10px 16px;font:inherit;font-weight:600}
+.go-actions button:first-child:not(:only-child) {background:#146441;color:white}
+.go button:disabled {opacity:.55;cursor:wait}
+.go-list article {padding:18px 22px;border:1px solid #d5e6da;background:white;border-radius:18px;margin:14px 0}
+.go-state {text-transform:capitalize;background:#e4f6e8;color:#196345;border-radius:24px;padding:4px 12px;font-size:.9rem;font-weight:600}
+.cn-root .cn-nav {flex-wrap:wrap}

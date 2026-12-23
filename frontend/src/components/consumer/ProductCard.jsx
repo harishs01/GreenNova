@@ -16,6 +16,12 @@ export default function ProductCard({ product, inCart = 0, onDetails, onAdd, dis
       <div className="cn-product-body">
         <p className="cn-seller-label">{community ? <Users size={15}/> : <UserRound size={15}/>}
           {sellerName(product)}</p>
+        {Number.isFinite(product.distance_km) && (
+          <div style={{ color: "#176342", fontSize: 14, margin: "6px 0" }}>
+            <strong>{product.distance_km < 0.01 ? "Under 10 m" : product.distance_km.toFixed(2) + " km"} away</strong>
+            {" · Straight-line distance"}
+          </div>
+        )}
         <h3><button type="button" className="cn-product-link"
           onClick={() => onDetails(product.listing_id)}>{product.crop_name}</button></h3>
         <div className="cn-product-stock">{formatKg(product.remaining_quantity_g)} listed</div>
@@ -33,3 +39,4 @@ export default function ProductCard({ product, inCart = 0, onDetails, onAdd, dis
     </article>
   );
 }
+

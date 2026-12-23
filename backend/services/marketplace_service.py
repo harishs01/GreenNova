@@ -1,5 +1,10 @@
 import hashlib
 from datetime import datetime, timezone
+import math
+
+from fastapi import HTTPException
+
+from services.address_service import calculate_distance_km
 
 from fastapi import HTTPException
 from google.cloud import firestore
@@ -70,6 +75,7 @@ def create_listing(uid: str, data: CreateListingRequest):
             "owner_id": uid,
             "owner_type": "individual",
             "inventory_id": data.inventory_id,
+            **({"pickup_location": stock["pickup_location"]} if stock.get("pickup_location") else {}),
             "crop_name": stock["crop_name"],
             "category": stock.get("category", ""),
             "harvested_at": stock.get("harvested_at"),
@@ -211,3 +217,146 @@ def get_marketplace():
             listings.append(public_listing(item))
     listings.sort(key=lambda item: item["created_at"], reverse=True)
     return {"total_listings": len(listings), "listings": listings}
+
+def get_nearby_marketplace(uid, address_id):
+
+    db = seller.db
+
+    address_doc = (
+        db.collection("users")
+        .document(uid)
+        .collection("addresses")
+        .document(address_id)
+        .get()
+    )
+
+    if not address_doc.exists:
+        raise HTTPException(
+            status_code=404,
+            detail="Delivery address not found."
+        )
+
+    address = address_doc.to_dict()
+
+    consumer_lat = address["latitude"]
+    consumer_lon = address["longitude"]
+
+    docs = db.collection(
+        "marketplace_listings"
+    ).where(
+        filter=FieldFilter(
+            "status",
+            "==",
+            "active"
+        )
+    ).stream()
+
+    listings = []
+
+    location_cache = {}
+
+    for doc in docs:
+
+        item = doc.to_dict()
+
+        if item.get("remaining_quantity_g", 0) <= 0:
+            continue
+
+        owner_type = item.get("owner_type")
+
+        if owner_type == "community":
+
+            owner_id = item.get("community_id")
+
+        elif owner_type == "individual":
+
+            owner_id = item.get("owner_id")
+
+        else:
+            continue
+
+        if not owner_id:
+            continue
+
+        location_id = f"{owner_type}_{owner_id}"
+
+        if location_id not in location_cache:
+
+            location_doc = (
+                db.collection("seller_delivery_locations")
+                .document(location_id)
+                .get()
+            )
+
+            location_cache[location_id] = (
+                location_doc.to_dict()
+                if location_doc.exists
+                else None
+            )
+
+        selling_location = location_cache[location_id]
+
+        if not selling_location:
+            continue
+
+        if not selling_location.get("active", False):
+            continue
+
+        try:
+
+            # The account switch still pauses every individual listing.
+            if owner_type == "individual" and item.get("pickup_location"):
+                selling_location = item["pickup_location"]
+            seller_lat = float(
+                selling_location["latitude"]
+            )
+
+            seller_lon = float(
+                selling_location["longitude"]
+            )
+
+            radius = float(
+                selling_location.get(
+                    "delivery_radius_km",
+                    10
+                )
+            )
+
+        except (KeyError, TypeError, ValueError):
+            continue
+
+        if not (
+            math.isfinite(seller_lat)
+            and math.isfinite(seller_lon)
+            and math.isfinite(radius)
+            and -90 <= seller_lat <= 90
+            and -180 <= seller_lon <= 180
+            and radius > 0
+        ):
+            continue
+
+        distance = calculate_distance_km(
+            consumer_lat,
+            consumer_lon,
+            seller_lat,
+            seller_lon
+        )
+
+        if distance > radius:
+            continue
+
+        product = public_listing(item)
+
+        product["distance_km"] = round(distance, 2)
+
+        listings.append(product)
+
+    listings.sort(
+        key=lambda product: product["distance_km"]
+    )
+
+    return {
+        "total_listings": len(listings),
+        "address_id": address_id,
+        "listings": listings
+    }

@@ -1,8 +1,10 @@
 import { useState, useRef, useEffect } from "react";
+import GrowerAddresses from "./GrowerAddresses";
 import { X, PackagePlus } from "lucide-react";
 
 import {
   allocateSellerHarvest,
+
   sellerError,
 } from "../../services/sellerService";
 
@@ -13,6 +15,8 @@ import {
 
 export default function HarvestAllocationModal({
   plant,
+  pickup,
+
   onClose,
   onSuccess,
 }) {
@@ -34,9 +38,13 @@ export default function HarvestAllocationModal({
     return () => element?.close();
   }, []);
 
+
+  const [pointId, setPointId] = useState(pickup?.address_id || "");
+  const [radius, setRadius] = useState(String(pickup?.delivery_radius_km ?? ""));
   const grams = toGrams(quantity);
 
   const valid =
+    Boolean(pointId) && Number.isFinite(Number(radius)) && Number(radius) > 0 &&
     balance.valid &&
     grams > 0 &&
     grams <= balance.remaining;
@@ -56,7 +64,7 @@ export default function HarvestAllocationModal({
       const result = await allocateSellerHarvest(
         plant.plant_id,
         grams,
-        requestId.current
+        requestId.current, pointId, Number(radius)
       );
 
       onSuccess(result);
@@ -82,7 +90,7 @@ export default function HarvestAllocationModal({
   return (
     <dialog
       ref={dialog}
-      className="ss-modal"
+      className="ss-modal" style={{ maxHeight: "90vh", overflowY: "auto" }}
       onCancel={(event) => {
         event.preventDefault();
         if (!busy.current && !uncertain) onClose();
@@ -126,6 +134,25 @@ export default function HarvestAllocationModal({
           <strong>{balance.remaining / 1000} kg</strong>
         </p>
 
+        {pickup ? (
+          <p>Batch pickup · {pickup.formatted_address} · {pickup.delivery_radius_km} km
+            <br/>Additional stock stays at this pickup point.</p>
+        ) : <>
+          <GrowerAddresses batch selectedId={pointId} disabled={loading || uncertain}
+            onPick={point => {
+              setPointId(point?.id || "");
+              if (!point) setRadius("");
+              else if (!radius) setRadius(String(point.delivery_radius_km));
+              requestId.current = null;
+              setError("");
+            }} />
+          <label htmlFor="batch-radius">Batch delivery radius (km)</label>
+          <input id="batch-radius" type="number" min="0" step="any" required
+            value={radius} disabled={loading || uncertain || !pointId}
+            onChange={e => { setRadius(e.target.value); requestId.current = null; }}/>
+          <p className="ss-muted">The address and radius stay fixed for this harvest batch.</p>
+        </>}
+
         <label htmlFor="ss-quantity">
           Quantity to allocate (kg)
         </label>
@@ -156,7 +183,7 @@ export default function HarvestAllocationModal({
           <div>
             <span>Remaining harvest</span>
             <strong>
-              {(balance.remaining - (valid ? grams : 0)) / 1000} kg
+              {(balance.remaining - (grams <= balance.remaining ? grams : 0)) / 1000} kg
             </strong>
           </div>
         </div>
@@ -193,3 +220,6 @@ export default function HarvestAllocationModal({
     </dialog>
   );
 }
+
+
+

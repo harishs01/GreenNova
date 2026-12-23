@@ -1,10 +1,9 @@
-
 import os
 import shutil
 import uuid
 from datetime import datetime, timezone
 
-
+from routes import addresses
 from fastapi import (
     FastAPI,
     File,
@@ -92,6 +91,8 @@ app.include_router(notifications.router)
 
 app.include_router(locations.router)
 
+app.include_router(addresses.router)
+
 app.include_router(community.router)
 
 app.include_router(seller.router)
@@ -101,6 +102,8 @@ app.include_router(community_seller.router)
 app.include_router(harvest_allocation.router)
 
 app.include_router(marketplace.router)
+from routes import orders
+app.include_router(orders.router)
 from routes import community_marketplace
 app.include_router(community_marketplace.router)
 
