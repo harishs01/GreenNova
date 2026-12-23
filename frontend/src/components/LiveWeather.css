@@ -271,3 +271,13 @@
 @media (prefers-reduced-motion: reduce) {
   .lw-dashboard *, .lw-dashboard *::before, .lw-dashboard *::after { animation: none !important; transition: none !important; }
 }
+/* Full-width current weather card */
+
+.lw-hero {
+  grid-template-columns: 1fr;
+}
+
+.lw-hero-content {
+  width: 100%;
+  max-width: none;
+}

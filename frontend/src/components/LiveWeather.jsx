@@ -6,7 +6,6 @@ import {
   ChevronDown, ArrowUp, ArrowDown, Clock, CalendarDays
 } from "lucide-react";
 import { getGardenWeather } from "../services/farmingService";
-import gardenPhoto from "./weather-garden.webp";
 import sunlightPhoto from "./weather-sunlight.webp";
 import "./LiveWeather.css";
 
@@ -400,10 +399,7 @@ export default function LiveWeather({ plans = [], preferredCity = "" }) {
             </div>
           )}
         </div>
-        <div className="lw-hero-photo">
-          <img src={gardenPhoto} alt="Illustrative rooftop vegetable garden beneath a blue sky with clouds" />
-          <span className="lw-photo-caption">Illustrative garden photo</span>
-        </div>
+        
       </section>
 
       {ready && (
