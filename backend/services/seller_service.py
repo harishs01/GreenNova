@@ -12,6 +12,7 @@ from google.cloud.firestore_v1.base_query import FieldFilter
 from google.api_core.exceptions import Aborted
 
 from firebase_config import db
+from services.pickup_points import snapshot
 
 from services.inventory_service import (
     kg_to_grams,
@@ -144,7 +145,9 @@ def allocate_harvest(
     uid,
     plant_id,
     quantity_g,
-    request_id=None
+    request_id=None,
+    pickup_id=None,
+    delivery_radius_km=None
 ):
 
     if type(quantity_g) is not int or quantity_g <= 0:
@@ -385,6 +388,8 @@ def allocate_harvest(
                 or movement.get("inventory_id") != inventory_ref.id
                 or movement.get("quantity_g") != quantity_g
                 or movement.get("request_id") != request_id
+                or movement.get("pickup_id") != pickup_id
+                or movement.get("delivery_radius_km") != delivery_radius_km
             ):
 
                 raise HTTPException(
@@ -416,6 +421,15 @@ def allocate_harvest(
             )
 
         # ==================================
+        # Lock the pickup point to the plant batch across partial allocations.
+        pickup = (inventory or {}).get("pickup_location")
+        if pickup:
+            if (pickup["address_id"] != pickup_id or
+                    pickup["delivery_radius_km"] != delivery_radius_km):
+                raise HTTPException(409, "This batch already has a different pickup point or radius.")
+        else:
+            pickup = snapshot(db, transaction, uid, pickup_id, delivery_radius_km)
+
         # CHECK REMAINING HARVEST
         # ==================================
 
@@ -489,6 +503,8 @@ def allocate_harvest(
                 created_at=now
             )
 
+            inventory["pickup_location"] = pickup
+
             transaction.set(
                 allocation_ref,
                 allocation
@@ -515,6 +531,7 @@ def allocate_harvest(
             }
 
             inventory_updates = {
+                "pickup_location": pickup,
 
                 "total_quantity_g":
                     inventory["total_quantity_g"]
@@ -562,6 +579,8 @@ def allocate_harvest(
             "request_id": request_id,
 
             "movement_type": "harvest_allocation",
+            "pickup_id": pickup_id,
+            "delivery_radius_km": delivery_radius_km,
 
             "quantity_g": quantity_g,
 

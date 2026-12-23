@@ -6,6 +6,9 @@ class HarvestAllocationRequest(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    pickup_id: str = Field(pattern=r"^[a-f0-9]{64}$")
+    delivery_radius_km: float = Field(gt=0, allow_inf_nan=False)
+
     plant_id: str = Field(
         min_length=1,
         max_length=1500,

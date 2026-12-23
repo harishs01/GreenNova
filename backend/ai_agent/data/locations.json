@@ -1,0 +1,133 @@
+
+{
+  "country": "India",
+  "country_code": "IN",
+  "states": [
+    {
+      "id": "TN",
+      "name": "Tamil Nadu",
+      "cities": [
+        {
+          "id": "TN_CHENNAI",
+          "name": "Chennai",
+          "latitude": 13.0827,
+          "longitude": 80.2707
+        },
+        {
+          "id": "TN_MADURAI",
+          "name": "Madurai",
+          "latitude": 9.9252,
+          "longitude": 78.1198
+        },
+        {
+          "id": "TN_COIMBATORE",
+          "name": "Coimbatore",
+          "latitude": 11.0168,
+          "longitude": 76.9558
+        },
+        {
+          "id": "TN_KANCHIPURAM",
+          "name": "Kanchipuram",
+          "latitude": 12.8342,
+          "longitude": 79.7036
+        },
+        {
+          "id": "TN_CUDDALORE",
+          "name": "Cuddalore",
+          "latitude": 11.7480,
+          "longitude": 79.7714
+        },
+        {
+          "id": "TN_TRICHY",
+          "name": "Tiruchirappalli",
+          "latitude": 10.7905,
+          "longitude": 78.7047
+        },
+        {
+          "id": "TN_SALEM",
+          "name": "Salem",
+          "latitude": 11.6643,
+          "longitude": 78.1460
+        },
+        {
+          "id": "TN_ERODE",
+          "name": "Erode",
+          "latitude": 11.3410,
+          "longitude": 77.7172
+        },
+        {
+          "id": "TN_VELLORE",
+          "name": "Vellore",
+          "latitude": 12.9165,
+          "longitude": 79.1325
+        },
+        {
+          "id": "TN_THANJAVUR",
+          "name": "Thanjavur",
+          "latitude": 10.7870,
+          "longitude": 79.1378
+        },
+        {
+          "id": "TN_TIRUNELVELI",
+          "name": "Tirunelveli",
+          "latitude": 8.7139,
+          "longitude": 77.7567
+        },
+        {
+          "id": "TN_TIRUPPUR",
+          "name": "Tiruppur",
+          "latitude": 11.1085,
+          "longitude": 77.3411
+        },
+        {
+          "id": "TN_DINDIGUL",
+          "name": "Dindigul",
+          "latitude": 10.3673,
+          "longitude": 77.9803
+        },
+        {
+          "id": "TN_THOOTHUKUDI",
+          "name": "Thoothukudi",
+          "latitude": 8.7642,
+          "longitude": 78.1348
+        },
+        {
+          "id": "TN_KARUR",
+          "name": "Karur",
+          "latitude": 10.9601,
+          "longitude": 78.0766
+        },
+        {
+          "id": "TN_HOSUR",
+          "name": "Hosur",
+          "latitude": 12.7409,
+          "longitude": 77.8253
+        },
+        {
+          "id": "TN_NAGERCOIL",
+          "name": "Nagercoil",
+          "latitude": 8.1833,
+          "longitude": 77.4119
+        },
+        {
+          "id": "TN_SIVAKASI",
+          "name": "Sivakasi",
+          "latitude": 9.4533,
+          "longitude": 77.8024
+        },
+        {
+          "id": "TN_VILLUPURAM",
+          "name": "Villupuram",
+          "latitude": 11.9401,
+          "longitude": 79.4861
+        },
+        {
+          "id": "TN_OOTY",
+          "name": "Udhagamandalam",
+          "latitude": 11.4102,
+          "longitude": 76.6950
+        }
+      ]
+    }
+  ]
+}

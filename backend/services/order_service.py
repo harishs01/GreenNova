@@ -1,10 +1,7 @@
-"""Atomic checkout + single-listing orders.
 
-Publishing already reserves source inventory. Checkout only moves quantities
-from listing.remaining to listing.ordered. Final fulfilment converts the
-existing source reservation to sold stock. No payment gateway is invoked.
-"""
 import hashlib
+import math
+from services.address_service import calculate_distance_km
 from collections import defaultdict
 
 from fastapi import HTTPException
@@ -99,6 +96,29 @@ def public_order(order):
     return {key: value for key, value in order.items() if key != "request_payload"}
 
 
+def delivery_distance(db, tx, listing, address):
+    owner = listing["owner_type"]
+    key = listing.get("community_id") if owner == "community" else listing.get("owner_id")
+    if not key or owner not in ("individual", "community"):
+        conflict("Invalid delivery location")
+    settings = read_required(db.collection("seller_delivery_locations").document(
+        f"{owner}_{key}"), tx, "Seller delivery settings missing")
+    if settings.get("active") is not True:
+        conflict("Delivery is paused. Refresh your cart.")
+    point = (listing.get("pickup_location") if owner == "individual" else None) or settings
+    try:
+        lat, lon = float(point["latitude"]), float(point["longitude"])
+        radius = float(point.get("delivery_radius_km", 10))
+    except (TypeError, ValueError, KeyError, OverflowError):
+        conflict("Pickup point unavailable. Refresh your cart.")
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180 and 0 < radius < math.inf):
+        conflict("Invalid pickup point")
+    km = calculate_distance_km(address["latitude"], address["longitude"], lat, lon)
+    if not math.isfinite(km) or km > radius:
+        conflict("A seller no longer delivers here. Refresh your cart.")
+    return round(km, 2)
+
+
 def place_order(uid: str, data: CreateOrderRequest):
     db = seller.db
     checkout_id = digest("checkout", uid, data.request_id)
@@ -106,13 +126,15 @@ def place_order(uid: str, data: CreateOrderRequest):
     # Sort for stable idempotency, regardless of cart order.
     items = sorted(data.items, key=lambda item: item.listing_id)
     payload = [item.model_dump() for item in items]
+    expected = data.expected_address.model_dump()
+    revision = digest("delivery", data.address_id, *[str(v) for v in expected.values()])
 
     @firestore.transactional
     def execute(tx):
         prior = checkout_ref.get(transaction=tx)
         if prior.exists:
             checkout = prior.to_dict()
-            if checkout.get("consumer_id") != uid or checkout.get("items") != payload:
+            if checkout.get("consumer_id") != uid or checkout.get("items") != payload or checkout.get("delivery_revision") != revision:
                 conflict("Request ID already used with different checkout data")
             orders = [
                 read_required(db.collection("orders").document(oid), tx,
@@ -125,6 +147,14 @@ def place_order(uid: str, data: CreateOrderRequest):
                 "total_amount_paise": checkout["total_amount_paise"],
             }
 
+        user = db.collection("users").document(uid)
+        profile = read_required(user, tx, "Consumer profile missing", 404)
+        if profile.get("selected_address_id") != data.address_id:
+            conflict("Delivery address changed. Refresh your cart.")
+        saved = read_required(user.collection("addresses").document(data.address_id),
+                              tx, "Address removed. Refresh your cart.")
+        if any(saved.get(k, "" if k == "landmark" else None) != v for k, v in expected.items()):
+            conflict("Delivery address was edited. Refresh your cart.")
         records = []
         reservations = defaultdict(int)
         now = now_utc()
@@ -143,6 +173,7 @@ def place_order(uid: str, data: CreateOrderRequest):
             price = listing.get("price_per_kg_paise")
             if type(price) is not int or price != item.expected_price_per_kg_paise:
                 conflict("Price changed; refresh your cart")
+            distance = delivery_distance(db, tx, listing, expected)
             source_ref, _, crop, reserved = source_for(db, tx, listing)
             source_key = (source_ref.path, crop["crop_name"] if crop is not None else None)
             reservations[source_key] += remaining + ordered
@@ -166,6 +197,10 @@ def place_order(uid: str, data: CreateOrderRequest):
                 "quantity_g": item.quantity_g,
                 "price_per_kg_paise": price,
                 "amount_paise": amount,
+                "delivery_address": expected,
+                "distance_km": distance,
+                "payment_method": "cod",
+                "payment_status": "due",
                 "status": "pending",
                 "created_at": now,
                 "updated_at": now,
@@ -190,6 +225,7 @@ def place_order(uid: str, data: CreateOrderRequest):
             tx.create(order_ref, order)
         tx.create(checkout_ref, {
             "checkout_id": checkout_id, "consumer_id": uid, "items": payload,
+            "delivery_revision": revision,
             "order_ids": [order["order_id"] for order in orders],
             "total_amount_paise": total, "created_at": now,
         })
@@ -253,6 +289,8 @@ def _transition(uid, order_id, action, buyer=False):
         now = now_utc()
         order_updates = {"status": target, "updated_at": now,
                          f"{target}_at": now}
+        if order.get("payment_method") == "cod" and action != "accept":
+            order_updates["payment_status"] = "collected" if action == "fulfil" else "void"
         if action == "accept":
             tx.update(order_ref, order_updates)
             return public_order({**order, **order_updates})

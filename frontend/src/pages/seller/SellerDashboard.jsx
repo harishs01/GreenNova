@@ -1,3 +1,5 @@
+import { Orders } from "../../components/Orders";
+
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import CommunityAllocationModal from
@@ -44,6 +46,8 @@ import HarvestAllocationModal from
 import "../../styles/seller/seller.css";
 import "../../styles/seller/marketplace.css";
 import CreateListingModal from "../../components/seller/CreateListingModal";
+import GrowerAddresses from "../../components/seller/GrowerAddresses";
+import DeliverySettings from "../../components/seller/DeliverySettings";
 import MarketplaceListings from "../../components/seller/MarketplaceListings";
 import { readPendingListing } from "../../services/marketplaceService";
 
@@ -63,7 +67,9 @@ const individualMenu = [
   ["overview", "Overview", LayoutDashboard],
   ["harvests", "My Harvests", Sprout],
   ["inventory", "Inventory", Package],
+  ["addresses", "My Addresses", Truck],
   ["listings", "Marketplace Listings", Store],
+  ["orders", "Orders", ShoppingBasket],
 ];
 
 const communityMenu = [
@@ -71,6 +77,7 @@ const communityMenu = [
   ["contributions", "My Contributions", Sprout],
   ["inventory", "Community Stock", Package],
   ["listings", "Marketplace Listings", Store],
+  ["orders", "Orders", ShoppingBasket],
   ["finance", "Revenue & Settlements", Wallet],
 ];
 
@@ -411,6 +418,9 @@ function SellerWorkspace({ uid }) {
 
           <h3>{item.crop_name}</h3>
           <p>{item.garden_name || "My Garden"}</p>
+          <p className="ss-muted">{item.pickup_location
+            ? <>Pickup · {item.pickup_location.formatted_address} · {item.pickup_location.delivery_radius_km} km</>
+            : "Older batch · uses default pickup until assigned"}</p>
 
           <div className="ss-stock-value">
             {kg(item.available_quantity_g)}
@@ -791,7 +801,7 @@ function SellerWorkspace({ uid }) {
 
         {[
           ["Pre-Bookings", CalendarDays],
-          ["Orders", ShoppingBasket],
+
         ].map(([label, Icon]) => (
           <div className="ss-disabled-nav" key={label}>
             <Icon size={18} />
@@ -921,6 +931,14 @@ function SellerWorkspace({ uid }) {
           <div className="ss-empty" role="status">
             Loading seller workspace...
           </div>
+        )}
+
+        {page === "orders" && <Orders key={uid + mode + communityId} uid={uid} seller mode={mode}
+          communityId={communityId} onChange={() => setRefresh(n => n + 1)}/>}
+        {page === "addresses" && mode === "individual" && <GrowerAddresses key={uid} />}
+        {page === "listings" && mode === "community" && !communityLoading && !communityError && communityId && (
+          <DeliverySettings key={JSON.stringify([uid, mode, communityId])}
+            uid={uid} communityId={mode === "community" ? communityId : null} />
         )}
 
         {page === "listings" && !loading &&
@@ -1080,6 +1098,8 @@ function SellerWorkspace({ uid }) {
 
       {selectedPlant && allocationType === "individual" && (
         <HarvestAllocationModal
+          pickup={inventoryByPlant.get(selectedPlant.plant_id)?.pickup_location}
+
           plant={selectedPlant}
           onClose={() => setSelectedPlant(null)}
           onSuccess={handleAllocationSuccess}
@@ -1095,3 +1115,5 @@ function SellerWorkspace({ uid }) {
     </div>
   );
 }
+
+
