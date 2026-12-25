@@ -21,3 +21,30 @@ export const browseOffers = (uid, addressId) => request(uid, "GET", "/prebooking
 export const myBookings = uid => request(uid, "GET", "/prebookings/my");
 export const createBooking = (uid, payload) => request(uid, "POST", "/prebookings", payload);
 export const cancelBooking = (uid, id) => request(uid, "PATCH", "/prebookings/" + id + "/cancel");
+
+// Consumer-led pre-booking. Legacy methods above are kept for old bookings.
+export const discoverGrowers = (uid, sort = "nearest") =>
+  request(uid, "GET", "/prebooking/growers?sort=" + encodeURIComponent(sort));
+export const getRequestSettings = uid =>
+  request(uid, "GET", "/seller/prebooking-settings");
+export const saveRequestSettings = (uid, data) =>
+  request(uid, "PUT", "/seller/prebooking-settings", data);
+export const createProduceRequest = (uid, data) =>
+  request(uid, "POST", "/prebooking/requests", data);
+export const myProduceRequests = uid =>
+  request(uid, "GET", "/prebooking/requests/my");
+export const incomingProduceRequests = uid =>
+  request(uid, "GET", "/seller/prebooking-requests");
+export const actOnProduceRequest = (uid, id, data) =>
+  request(uid, "PATCH", "/seller/prebooking-requests/" + encodeURIComponent(id), data);
+export const cancelProduceRequest = (uid, id) =>
+  request(uid, "PATCH", "/prebooking/requests/" + encodeURIComponent(id) + "/cancel");
+export const confirmProduceRequest = (uid, id, price) =>
+  request(
+    uid,
+    "PATCH",
+    "/prebooking/requests/" + encodeURIComponent(id) + "/confirm",
+    {
+      expected_price_per_kg_paise: price,
+    }
+  );

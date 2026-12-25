@@ -324,11 +324,25 @@ def _transition(uid, order_id, action, buyer=False):
             "updated_at": now,
         }
         is_sale = action == "fulfil"
-        source_release = is_sale or listing["status"] == "cancelled"
+        # An abandoned consumer-led checkout must not strand private stock.
+        demand_ref = None
+        if listing.get("prebooking_flow") == "consumer_request" and action in {"cancel", "reject"}:
+            demand_ref = db.collection("prebookings").document(listing["prebooking_id"])
+            booking = read_required(demand_ref, tx, "Pre-booking request missing")
+            if (booking.get("flow") != "consumer_request"
+                    or booking.get("order_id") != order_id
+                    or booking.get("status") != "converted"
+                    or booking.get("checkout_listing_id") != listing_ref.id
+                    or booking.get("confirmed_quantity_g") != q
+                    or remaining or sold or ordered != q):
+                conflict("Pre-booking order reservation mismatch")
+        source_release = is_sale or listing["status"] == "cancelled" or demand_ref is not None
         if is_sale:
             listing_updates["sold_quantity_g"] = sold + q
             if remaining == 0 and ordered == q and listing["status"] != "cancelled":
                 listing_updates["status"] = "sold_out"
+        elif demand_ref is not None:
+            listing_updates.update(status="cancelled", remaining_quantity_g=0)
         elif listing["status"] != "cancelled":
             listing_updates["remaining_quantity_g"] = remaining + q
 
@@ -408,6 +422,8 @@ def _transition(uid, order_id, action, buyer=False):
             tx.create(movement_ref, movement)
         if sale_ref is not None:
             tx.create(sale_ref, sale_data)
+        if demand_ref is not None:
+            tx.update(demand_ref, {"status": target, "updated_at": now})
         tx.update(listing_ref, listing_updates)
         tx.update(order_ref, order_updates)
         return public_order({**order, **order_updates})

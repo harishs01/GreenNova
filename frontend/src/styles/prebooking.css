@@ -26,3 +26,11 @@
 .pb-workspace .pb-error{color:#a23e2b;background:#fff1ed}
 .pb-workspace .pb-notice{color:#28603b;background:#e6f3e6}
 @media(max-width:620px){.pb-form-grid{grid-template-columns:1fr}.pb-card{padding:15px}}
+.pb-workspace textarea{width:100%;min-width:0;border:1px solid #cbd8ca;border-radius:8px;padding:10px 12px;font:inherit;background:#fcfdfb;color:#193e2a;resize:vertical}
+.pb-request-form{display:grid;gap:12px;border-top:1px solid #dbe7d9;padding-top:16px}
+.pb-metrics>div{background:#f4f7f1;border-radius:10px;padding:12px;min-width:0}
+.pb-metrics span{display:block;font-size:12px;color:#627568;margin-top:4px}
+.pb-workspace .pb-toggle{display:flex;align-items:center;gap:10px}
+.pb-workspace .pb-toggle input{width:auto;accent-color:#32734d}
+.pb-legacy{margin:20px 0;border:1px solid #dbe7d9;border-radius:12px;background:#fff;padding:16px;color:#173e2b}
+.pb-legacy summary{cursor:pointer;font-weight:600}

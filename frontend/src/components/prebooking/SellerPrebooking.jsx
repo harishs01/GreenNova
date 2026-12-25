@@ -1,23 +1,29 @@
 import { useEffect, useRef, useState } from "react";
-import { CalendarDays, Sprout } from "lucide-react";
-import { getGardenPlants } from "../../services/gardenService";
-import { getCommunityInventory, sellerError } from "../../services/sellerService";
+import { CalendarDays } from "lucide-react";
+import GrowerRequestPanel from "./GrowerRequestPanel";
+import { sellerError } from "../../services/sellerService";
 import { formatKg, formatPaise, toMinorUnits } from "../../services/marketplaceService";
-import { sellerOffers, publishOffer, updateOffer, incomingBookings, sellerBookingAction } from "../../services/prebookingService";
+import { sellerOffers, updateOffer, incomingBookings, sellerBookingAction } from "../../services/prebookingService";
 import "../../styles/prebooking.css";
 
-const currentDate = () => new Intl.DateTimeFormat("en-CA", {
-  timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
-}).format(new Date());
-const blank = { source: "", quantity: "", price: "", harvest: "", deadline: "" };
 const statusText = { pending: "Awaiting acceptance", accepted: "Awaiting harvest",
   ready: "Ready for order", converted: "Order placed", rejected: "Rejected", cancelled: "Cancelled" };
 
-export default function SellerPrebooking({ uid, mode, communityId, refresh, onChange }) {
+export default function SellerPrebooking(props) {
+  const [legacy, setLegacy] = useState(false);
+  return <>
+    {props.mode === "individual" && <GrowerRequestPanel {...props}/>}
+    {props.mode === "community" && <p className="pb-notice">New consumer-led requests are available in the individual workspace. Existing community bookings can still be managed here.</p>}
+    <details className="pb-legacy" onToggle={event => setLegacy(event.currentTarget.open)}>
+      <summary>Manage existing grower-published bookings</summary>
+      {legacy && <LegacySellerPrebooking {...props}/>}
+    </details>
+  </>;
+}
+
+function LegacySellerPrebooking({ uid, mode, communityId, refresh, onChange }) {
   const [offers, setOffers] = useState([]);
   const [bookings, setBookings] = useState([]);
-  const [sources, setSources] = useState([]);
-  const [form, setForm] = useState(blank);
   const [quantities, setQuantities] = useState({});
   const [dates, setDates] = useState({});
   const [loading, setLoading] = useState(true);
@@ -32,30 +38,12 @@ export default function SellerPrebooking({ uid, mode, communityId, refresh, onCh
     setLoading(true); setError("");
     const matches = row => row.owner_type === mode &&
       (mode !== "community" || row.community_id === communityId);
-    const cropSources = mode === "individual" ? getGardenPlants().then(garden =>
-      (garden.active_plants || []).filter(p => !p.community_id && p.owner_type !== "community").map(p => ({
-        key: p.plant_id, label: p.crop_name + " · " + (p.garden_name || "My garden"),
-        harvest: p.expected_harvest_at?.slice(0,10), payload: {owner_type: mode, plant_id: p.plant_id}
-      }))) : getCommunityInventory(communityId).then(stock =>
-        (stock.inventory || []).filter(p => p.project_status === "cultivating" && p.can_manage_sales &&
-          Math.min(p.committed_g, p.target_g) > 0).map(p => ({
-          key: JSON.stringify([p.project_id,p.crop_name]), cap: Math.min(p.committed_g,p.target_g),
-          label: p.crop_name + " · " + p.project_name,
-          payload: {owner_type: mode, community_id: communityId, project_id: p.project_id, crop_name: p.crop_name}
-        })));
-    Promise.all([sellerOffers(uid), incomingBookings(uid), cropSources])
-      .then(([a,b,c]) => { if (live) { setOffers(a.offers.filter(matches)); setBookings(b.bookings.filter(matches)); setSources(c); } })
+    Promise.all([sellerOffers(uid), incomingBookings(uid)])
+      .then(([a,b]) => { if (live) { setOffers(a.offers.filter(matches)); setBookings(b.bookings.filter(matches)); } })
       .catch(err => { if (live) setError(sellerError(err)); })
       .finally(() => { if (live) setLoading(false); });
     return () => { live = false; };
   }, [uid, mode, communityId, refresh, version]);
-
-  const chosen = sources.find(s => s.key === form.source);
-  const grams = toMinorUnits(form.quantity, 3, 100000000);
-  const price = toMinorUnits(form.price, 2, 10000000);
-  const field = (key, value) => setForm(f => ({...f, [key]: value}));
-  const valid = chosen && grams && price && (!chosen.cap || grams <= chosen.cap) &&
-    form.harvest >= currentDate() && form.deadline >= currentDate() && form.deadline <= form.harvest;
 
   async function perform(callback, message) {
     if (lock.current) return;
@@ -65,45 +53,13 @@ export default function SellerPrebooking({ uid, mode, communityId, refresh, onCh
     } catch (err) { setError(sellerError(err) + " Refresh to check the latest status before trying again."); }
     finally { lock.current = false; setBusy(false); }
   }
-  function create(e) {
-    e.preventDefault();
-    if (!valid) return;
-    perform(async () => {
-      await publishOffer(uid, {...chosen.payload, quantity_g: grams,
-        price_per_kg_paise: price, expected_harvest: form.harvest, booking_deadline: form.deadline});
-      setForm(blank);
-    }, "Pre-booking offer published.");
-  }
-  const sourceAlreadyOffered = s => offers.some(o => mode === "individual" ? o.plant_id === s.key :
-    o.project_id === s.payload.project_id && o.crop_name === s.payload.crop_name);
-  const availableSources = sources.filter(s => !sourceAlreadyOffered(s));
-
   return <section className="pb-workspace">
-    <div className="pb-heading"><div><h2>Pre-Booking Management</h2>
-      <p>Offer future harvests, then reserve real inventory after harvest.</p></div>
+    <div className="pb-heading"><div><h2>Existing grower-published bookings</h2>
+      <p>Manage offers and commitments created before the workflow update.</p></div>
       <button className="pb-secondary" disabled={busy || loading} onClick={reload}>Refresh</button></div>
     {error && <p role="alert" className="pb-error">{error}</p>}
     {notice && <p role="status" className="pb-notice">{notice}</p>}
     {loading ? <p role="status">Loading pre-bookings…</p> : <>
-      <form className="pb-card pb-form" onSubmit={create}>
-        <h3><Sprout size={20}/> Publish upcoming harvest</h3>
-        <label>Growing crop<select required value={form.source} disabled={busy} onChange={e => {
-          const selected = sources.find(s => s.key === e.target.value);
-          setForm({...blank, source: e.target.value, harvest: selected?.harvest || ""});
-        }}>
-          <option value="">Select a crop</option>
-          {availableSources.map(s => <option value={s.key} key={s.key}>{s.label}</option>)}
-        </select></label>
-        {!availableSources.length && <p>No new eligible growing crops. Each crop has one offer.</p>}
-        {chosen?.cap && <p>Maximum community commitment: {formatKg(chosen.cap)}</p>}
-        <div className="pb-form-grid">
-          <label>Quantity (kg)<input type="number" min="0.001" step="0.001" required value={form.quantity} onChange={e=>field("quantity",e.target.value)} disabled={busy}/></label>
-          <label>Price (₹/kg)<input type="number" min="0.01" step="0.01" required value={form.price} onChange={e=>field("price",e.target.value)} disabled={busy}/></label>
-          <label>Expected harvest<input type="date" min={currentDate()} required value={form.harvest} onChange={e=>field("harvest",e.target.value)} disabled={busy}/></label>
-          <label>Booking deadline<input type="date" min={currentDate()} max={form.harvest || undefined} required value={form.deadline} onChange={e=>field("deadline",e.target.value)} disabled={busy}/></label>
-        </div>
-        <button className="pb-primary" disabled={!valid || busy || (chosen && sourceAlreadyOffered(chosen))} type="submit">Publish pre-booking</button>
-      </form>
       <h3>My offers</h3>
       <div className="pb-grid">
         {offers.map(o => {
@@ -120,7 +76,7 @@ export default function SellerPrebooking({ uid, mode, communityId, refresh, onCh
               <button className="pb-secondary" disabled={busy || !(draft.harvest || draft.deadline)} onClick={()=>perform(
                 ()=>updateOffer(uid,o.offer_id,{expected_harvest:draft.harvest ?? o.expected_harvest,booking_deadline:draft.deadline ?? o.booking_deadline}),"Dates updated.")}>Save dates</button>
               {o.status !== "closed" && <>
-                <button className="pb-secondary" disabled={busy} onClick={()=>perform(()=>updateOffer(uid,o.offer_id,{status:o.status==="open"?"paused":"open"}),"Offer updated.")}>{o.status==="open"?"Pause":"Open"}</button>
+                {o.status === "open" && <button className="pb-secondary" disabled={busy} onClick={()=>perform(()=>updateOffer(uid,o.offer_id,{status:"paused"}),"Offer updated.")}>Pause</button>}
                 <button className="pb-secondary" disabled={busy} onClick={()=>{if(window.confirm("Close this offer permanently? Existing bookings remain.")) perform(()=>updateOffer(uid,o.offer_id,{status:"closed"}),"Offer closed.");}}>Close</button>
               </>}
             </div>

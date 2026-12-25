@@ -225,6 +225,8 @@ def change_booking(uid, bid, action, quantity=None, consumer=False):
     @firestore.transactional
     def execute(tx):
         b = read_required(ref, tx, "Booking not found", 404)
+        if b.get("flow") == "consumer_request":
+            conflict("Use consumer request endpoints")
         if b["consumer_id" if consumer else "seller_id"] != uid:
             raise HTTPException(403, "Access denied")
         targets = {"accept": "accepted", "reject": "rejected", "ready": "ready", "cancel": "cancelled"}
@@ -335,6 +337,8 @@ def bookings(uid, seller_view=False):
     rows = []
     for doc in db.collection("prebookings").where(filter=FieldFilter(field, "==", uid)).stream():
         b = doc.to_dict()
+        if b.get("flow") == "consumer_request":
+            continue
         offer = db.collection("prebooking_listings").document(b["offer_id"]).get()
         if offer.exists:
             b["expected_harvest"] = offer.to_dict().get("expected_harvest", b["expected_harvest"])
