@@ -104,6 +104,8 @@ app.include_router(harvest_allocation.router)
 app.include_router(marketplace.router)
 from routes import orders
 app.include_router(orders.router)
+from routes import prebooking
+app.include_router(prebooking.router)
 from routes import community_marketplace
 app.include_router(community_marketplace.router)
 

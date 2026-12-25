@@ -17,6 +17,7 @@ import ProductCard from "../../components/consumer/ProductCard";
 import ProductDetailsModal from "../../components/consumer/ProductDetailsModal";
 import { Orders } from "../../components/Orders";
 import CartPanel from "../../components/consumer/CartPanel";
+import ConsumerPrebooking from "../../components/prebooking/ConsumerPrebooking";
 import "../../styles/consumer/marketplace.css";
 
 export default function ConsumerDashboard() {
@@ -150,6 +151,10 @@ function ConsumerWorkspace({ uid }) {
           onClick={browse}><Store size={18}/>Marketplace</button>
         <button type="button" className={`cn-nav-btn ${page === "cart" ? "active" : ""}`}
           onClick={() => { setPage("cart"); setNotice(""); }}><ShoppingBag size={18}/>Cart <span className="cn-count">{cart.length}</span></button>
+        <button type="button" className={`cn-nav-btn ${page === "prebooking" ? "active" : ""}`}
+          onClick={() => {setPage("prebooking");setSelectedId(null);}}>Pre-Booking</button>
+        <button type="button" className={`cn-nav-btn ${page === "bookings" ? "active" : ""}`}
+          onClick={() => {setPage("bookings");setSelectedId(null);}}>My Pre-Bookings</button>
         <button type="button" className={page === "orders" ? "cn-nav-btn active" : "cn-nav-btn"}
           onClick={() => { setPage("orders"); setNotice(""); }}>My orders</button>
         <button type="button" className="cn-nav-btn cn-logout" onClick={logout} disabled={signingOut}>
@@ -161,6 +166,10 @@ function ConsumerWorkspace({ uid }) {
       {page === "orders" ? <>
         {notice && <p className="cn-notice" role="status">{notice}</p>}
         <Orders uid={uid} onChange={reload}/>
+      </> : ["prebooking", "bookings"].includes(page) ? <>
+        <AddressSelector addresses={addresses} selectedAddress={selectedAddress} onRefresh={refreshAddresses}/>
+        <ConsumerPrebooking uid={uid} page={page} address={selectedAddress} onRefresh={reload}
+          onPlaced={() => {setPage("orders");reload();setNotice("Pre-booking order placed. Pay on delivery.");}}/>
       </> : <>
       <AddressSelector
         addresses={addresses}

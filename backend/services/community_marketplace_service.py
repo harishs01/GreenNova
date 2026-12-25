@@ -130,6 +130,8 @@ def update_community_listing(uid: str, listing_id: str, data: UpdateListingReque
             raise HTTPException(409, "Use individual listing management")
         if listing.get("owner_id") != uid:
             raise HTTPException(403, "Access denied")
+        if listing.get("prebooking_id"):
+            raise HTTPException(409, "Manage this reservation in Pre-Bookings")
 
         community_ref = db.collection("communities").document(listing["community_id"])
         project_ref = community_ref.collection("projects").document(listing["project_id"])

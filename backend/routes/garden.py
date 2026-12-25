@@ -998,6 +998,13 @@ def remove_plant(
                 detail="Plant is linked to seller inventory"
             )
 
+        from services.order_service import digest
+        offer_id = digest("prebooking", "individual", plant_id)
+        offer = db.collection("prebooking_listings").document(offer_id).get(transaction=transaction)
+        if offer.exists:
+            record = offer.to_dict()
+            if record.get("status") != "closed" or record.get("booked_g", 0) > 0:
+                raise HTTPException(409, "Close the pre-booking offer and resolve its bookings first")
         transaction.delete(doc_ref)
 
     execute(transaction)

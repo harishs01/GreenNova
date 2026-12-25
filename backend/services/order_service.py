@@ -156,6 +156,7 @@ def place_order(uid: str, data: CreateOrderRequest):
         if any(saved.get(k, "" if k == "landmark" else None) != v for k, v in expected.items()):
             conflict("Delivery address was edited. Refresh your cart.")
         records = []
+        booking_updates = []
         reservations = defaultdict(int)
         now = now_utc()
 
@@ -168,7 +169,20 @@ def place_order(uid: str, data: CreateOrderRequest):
             if listing.get("owner_id") == uid:
                 raise HTTPException(400, "Cannot order your own listing")
             remaining, ordered, sold = listing_balance(listing)
-            if listing["status"] != "active" or item.quantity_g > remaining:
+            booking_ref = None
+            if listing.get("prebooking_id"):
+                booking_ref = db.collection("prebookings").document(listing["prebooking_id"])
+                booking = read_required(booking_ref, tx, "Pre-booking not found")
+                if booking.get("consumer_id") != uid:
+                    raise HTTPException(403, "This stock is reserved for another consumer")
+                if (len(items) != 1 or booking.get("status") != "ready"
+                        or booking.get("checkout_listing_id") != item.listing_id
+                        or booking.get("seller_id") != listing["owner_id"]
+                        or booking.get("confirmed_quantity_g") != item.quantity_g
+                        or listing["status"] != "paused" or remaining != item.quantity_g
+                        or ordered or sold):
+                    conflict("Pre-booking reservation changed. Refresh My Pre-Bookings.")
+            elif listing["status"] != "active" or item.quantity_g > remaining:
                 conflict("Listing unavailable or insufficient listing stock")
             price = listing.get("price_per_kg_paise")
             if type(price) is not int or price != item.expected_price_per_kg_paise:
@@ -215,6 +229,14 @@ def place_order(uid: str, data: CreateOrderRequest):
                 "sold_quantity_g": sold,
                 "updated_at": now,
             }
+            if booking_ref is not None:
+                # Close this private listing upon conversion. Existing order
+                # cancellations then release stock instead of reopening it.
+                updates["status"] = "cancelled"
+                order["prebooking_id"] = listing["prebooking_id"]
+                booking_updates.append((booking_ref, {
+                    "status": "converted", "order_id": order_id, "updated_at": now,
+                }))
             listing_balance({**listing, **updates})
             records.append((listing_ref, updates, order_ref, order))
 
@@ -223,6 +245,8 @@ def place_order(uid: str, data: CreateOrderRequest):
         for listing_ref, updates, order_ref, order in records:
             tx.update(listing_ref, updates)
             tx.create(order_ref, order)
+        for booking_ref, updates in booking_updates:
+            tx.update(booking_ref, updates)
         tx.create(checkout_ref, {
             "checkout_id": checkout_id, "consumer_id": uid, "items": payload,
             "delivery_revision": revision,

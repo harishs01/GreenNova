@@ -127,6 +127,8 @@ def update_listing(uid: str, listing_id: str, data: UpdateListingRequest):
         listing = doc.to_dict()
         if listing.get("owner_id") != uid:
             raise HTTPException(403, "Access denied")
+        if listing.get("prebooking_id"):
+            raise HTTPException(409, "Manage this reservation in Pre-Bookings")
 
         if listing.get("owner_type") != "individual":
             raise HTTPException(409, "Use community listing management")
@@ -201,7 +203,8 @@ def get_seller_listings(uid):
     docs = seller.db.collection("marketplace_listings").where(
         filter=FieldFilter("owner_id", "==", uid)
     ).stream()
-    listings = [seller_listing(doc.to_dict()) for doc in docs]
+    listings = [seller_listing(item) for item in (doc.to_dict() for doc in docs)
+                if not item.get("prebooking_id")]
     listings.sort(key=lambda item: item["created_at"], reverse=True)
     return {"total_listings": len(listings), "listings": listings}
 
@@ -213,7 +216,7 @@ def get_marketplace():
     listings = []
     for doc in docs:
         item = doc.to_dict()
-        if item.get("remaining_quantity_g", 0) > 0:
+        if not item.get("prebooking_id") and item.get("remaining_quantity_g", 0) > 0:
             listings.append(public_listing(item))
     listings.sort(key=lambda item: item["created_at"], reverse=True)
     return {"total_listings": len(listings), "listings": listings}
@@ -259,7 +262,7 @@ def get_nearby_marketplace(uid, address_id):
 
         item = doc.to_dict()
 
-        if item.get("remaining_quantity_g", 0) <= 0:
+        if item.get("prebooking_id") or item.get("remaining_quantity_g", 0) <= 0:
             continue
 
         owner_type = item.get("owner_type")

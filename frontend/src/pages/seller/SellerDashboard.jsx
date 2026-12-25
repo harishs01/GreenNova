@@ -49,6 +49,7 @@ import CreateListingModal from "../../components/seller/CreateListingModal";
 import GrowerAddresses from "../../components/seller/GrowerAddresses";
 import DeliverySettings from "../../components/seller/DeliverySettings";
 import MarketplaceListings from "../../components/seller/MarketplaceListings";
+import SellerPrebooking from "../../components/prebooking/SellerPrebooking";
 import { readPendingListing } from "../../services/marketplaceService";
 
 const kg = (grams) =>
@@ -69,6 +70,7 @@ const individualMenu = [
   ["inventory", "Inventory", Package],
   ["addresses", "My Addresses", Truck],
   ["listings", "Marketplace Listings", Store],
+  ["prebooking", "Pre-Bookings", CalendarDays],
   ["orders", "Orders", ShoppingBasket],
 ];
 
@@ -77,6 +79,7 @@ const communityMenu = [
   ["contributions", "My Contributions", Sprout],
   ["inventory", "Community Stock", Package],
   ["listings", "Marketplace Listings", Store],
+  ["prebooking", "Pre-Bookings", CalendarDays],
   ["orders", "Orders", ShoppingBasket],
   ["finance", "Revenue & Settlements", Wallet],
 ];
@@ -933,6 +936,9 @@ function SellerWorkspace({ uid }) {
           </div>
         )}
 
+        {page === "prebooking" && (mode === "individual" || communityId) && <SellerPrebooking
+          key={JSON.stringify([uid, mode, communityId])} uid={uid} mode={mode}
+          communityId={communityId} refresh={refresh} onChange={() => setRefresh(n => n + 1)}/>}
         {page === "orders" && <Orders key={uid + mode + communityId} uid={uid} seller mode={mode}
           communityId={communityId} onChange={() => setRefresh(n => n + 1)}/>}
         {page === "addresses" && mode === "individual" && <GrowerAddresses key={uid} />}
